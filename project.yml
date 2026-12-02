@@ -1,0 +1,46 @@
+name: PianoTrainer
+options:
+  bundleIdPrefix: com.example
+  deploymentTarget:
+    iOS: "26.0"
+  createIntermediateGroups: true
+packages:
+  PianoCore:
+    path: PianoCore
+settings:
+  base:
+    SWIFT_VERSION: "6.0"
+    MARKETING_VERSION: "0.1.0"
+    CURRENT_PROJECT_VERSION: "1"
+targets:
+  PianoTrainer:
+    type: application
+    platform: iOS
+    sources:
+      - path: App/Sources
+      - path: App/Resources
+        excludes:
+          - "**/*.md"
+          - "**/*.txt"
+    dependencies:
+      - package: PianoCore
+    info:
+      path: App/Info.plist
+      properties:
+        CFBundleDisplayName: Piano Shiam
+        NSMicrophoneUsageDescription: Piano Trainer listens to your piano through the microphone to check each note you play.
+        UISupportedInterfaceOrientations: [UIInterfaceOrientationLandscapeLeft, UIInterfaceOrientationLandscapeRight]
+        UILaunchScreen: {}
+        UIFileSharingEnabled: true
+        LSSupportsOpeningDocumentsInPlace: true
+        UIApplicationSceneManifest:
+          UIApplicationSupportsMultipleScenes: false
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.example.pianotrainer
+        PRODUCT_NAME: PianoTrainer
+        TARGETED_DEVICE_FAMILY: "1"
+        CODE_SIGN_STYLE: Automatic
+        DEVELOPMENT_TEAM: ""
+        COREML_CODEGEN_LANGUAGE: None
+        ENABLE_PREVIEWS: YES

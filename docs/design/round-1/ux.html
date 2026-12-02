@@ -1,0 +1,804 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Simple Piano — Round 1 — UX: “Quiet Stand”</title>
+<style>
+/* ===== Design tokens: Quiet Stand ===== */
+.light {
+  --bg:#F4F3EF;
+  --surface:#FFFFFF;
+  --ink:#111418;
+  --ink-2:#4A5361;
+  --hairline:#E3E2DD;
+  --rh:#1F6FEB;
+  --lh:#8A3FD8;
+  --perfect:#0E9F4E;
+  --good:#86D07A;
+  --late:#F2B200;
+  --wrong:#E0303A;
+  --missed:#9AA1AB;
+  --sheet:#FFFFFF; --past:#F4F3EF; --wk:#FBFBF9; --bk:#16181C; --bkhl:#3A3E46; --kbed:#2A2D33; --felt:#8C1D2A;
+  --pill:#EAE8E2; --pill0:transparent; --pillon:#111418; --pillon-ink:#FFFFFF; --chip:#FFFFFF; --lane:#EEEDE8; --ped:#4A5361;
+  --hatch:rgba(255,255,255,.34); --on:#FFFFFF; --meter:#0E9F4E; --cta:#111418; --row:#F4F3EF; --rowon:#EAF1FE;
+  --bezel:#1B1C1F; --rim:#3C3E44; --homeind:#111418; --star:#F2B200;
+}
+.dark {
+  --bg:#0D0F12;
+  --surface:#171A1F;
+  --ink:#F3F5F8;
+  --ink-2:#A7AFBC;
+  --hairline:#2A2F37;
+  --rh:#5AA2FF;
+  --lh:#B58CFF;
+  --perfect:#32D26A;
+  --good:#A6E59A;
+  --late:#FFD23F;
+  --wrong:#FF5C63;
+  --missed:#6B7380;
+  --sheet:#14171C; --past:#101317; --wk:#D9DDE3; --bk:#08090B; --bkhl:#2A2E35; --kbed:#000000; --felt:#6E1621;
+  --pill:#22262D; --pill0:transparent; --pillon:#F3F5F8; --pillon-ink:#0D0F12; --chip:#1C2026; --lane:#1E2228; --ped:#A7AFBC;
+  --hatch:rgba(13,15,18,.30); --on:#FFFFFF; --meter:#32D26A; --cta:#F3F5F8; --row:#1E2228; --rowon:#16253C;
+  --bezel:#2A2B2F; --rim:#55575E; --homeind:#F3F5F8; --star:#FFD23F;
+}
+:root {
+  --font: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Helvetica Neue", Arial, sans-serif;
+  --mono: ui-monospace, "SF Mono", Menlo, monospace;
+}
+* { box-sizing:border-box; }
+body { margin:0; background:#E7E6E1; color:#111418; font:15px/1.55 var(--font); -webkit-font-smoothing:antialiased; }
+main { max-width:960px; margin:0 auto; padding:48px 24px 96px; }
+h1 { font-size:40px; letter-spacing:-.02em; margin:0 0 4px; }
+h2 { font-size:24px; letter-spacing:-.01em; margin:56px 0 12px; padding-top:20px; border-top:1px solid #CFCDC6; }
+h3 { font-size:16px; margin:24px 0 8px; }
+.lede { font-size:18px; color:#4A5361; max-width:720px; margin:0; }
+.tag { display:inline-block; font:600 12px/1 var(--font); letter-spacing:.08em; text-transform:uppercase; color:#4A5361; background:#fff; border-radius:99px; padding:7px 11px; margin-bottom:14px; }
+table { border-collapse:collapse; width:100%; font-size:14px; background:#fff; border-radius:14px; overflow:hidden; }
+td, th { text-align:left; padding:8px 12px; border-bottom:1px solid #EEEDE8; vertical-align:middle; }
+th { font-size:12px; text-transform:uppercase; letter-spacing:.06em; color:#4A5361; background:#FAFAF8; }
+code { font:13px var(--mono); }
+.sw { display:inline-block; width:22px; height:22px; border-radius:6px; margin-right:4px; vertical-align:middle; box-shadow:inset 0 0 0 1px rgba(0,0,0,.12); }
+.grid2 { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+.card { background:#fff; border-radius:14px; padding:16px 18px; }
+.card p, .card ul { margin:6px 0; }
+.card ul { padding-left:18px; }
+.device { margin:20px 0 8px; }
+.device svg { display:block; max-width:100%; height:auto; filter:drop-shadow(0 18px 30px rgba(0,0,0,.18)); }
+figcaption { font-size:13px; color:#4A5361; margin-top:10px; }
+.typescale div { display:flex; align-items:baseline; gap:16px; padding:6px 0; border-bottom:1px solid #EEEDE8; }
+.typescale span:first-child { width:150px; flex:none; font:12px var(--mono); color:#4A5361; }
+.legend { display:block; max-width:100%; height:auto; background:#fff; border-radius:14px; }
+.legend.dk { background:#14171C; }
+pre { background:#14171C; color:#E6E9EE; padding:16px 18px; border-radius:14px; overflow:auto; font:12.5px/1.6 var(--mono); }
+
+/* ===== SVG classes (resolved per theme) ===== */
+.f-bg{fill:var(--bg)} .f-surf{fill:var(--surface)} .f-sheet{fill:var(--sheet)} .f-past{fill:var(--past)}
+.f-ink{fill:var(--ink)} .f-ink2{fill:var(--ink-2)} .f-ink3{fill:var(--hairline)} .f-hair{fill:var(--hairline)}
+.st{stroke:var(--ink)} .stem{stroke:var(--ink-2)} .s-ink{stroke:var(--ink)} .s-ink2{stroke:var(--ink-2)} .s-hair{stroke:var(--hairline)}
+.f-rh{fill:var(--rh)} .f-lh{fill:var(--lh)} .s-rh{stroke:var(--rh)} .s-lh{stroke:var(--lh)}
+.f-ok{fill:var(--perfect)} .f-good{fill:var(--good)} .f-late{fill:var(--late)} .f-wrong{fill:var(--wrong)} .f-miss{fill:var(--missed)}
+.s-ok{stroke:var(--perfect)} .s-good{stroke:var(--good)} .s-miss{stroke:var(--missed)} .s-on{stroke:#fff} .s-ink-on-late{stroke:#111418}
+.f-on{fill:var(--on)} .f-hatch{fill:var(--hatch)} .f-meter{fill:var(--meter)}
+.f-wk{fill:var(--wk)} .f-bk{fill:var(--bk)} .f-bkhl{fill:var(--bkhl)} .f-kbed{fill:var(--kbed)} .f-felt{fill:var(--felt)}
+.f-pill{fill:var(--pill)} .f-pill0{fill:var(--pill0)} .f-pillon{fill:var(--pillon)} .f-chip{fill:var(--chip)}
+.f-lane{fill:var(--lane)} .f-ped{fill:var(--ped)} .f-sheetc{fill:var(--sheet)} .f-cta{fill:var(--cta)}
+.f-row{fill:var(--row)} .f-rowon{fill:var(--rowon)} .f-bezel{fill:var(--bezel)} .s-rim{stroke:var(--rim)} .f-homeind{fill:var(--homeind)}
+.f-star{fill:var(--star)} .s-staroff{stroke:var(--hairline)}
+svg text{font-family:var(--font)}
+.t-title{font-size:16px;font-weight:600;fill:var(--ink)} .t-sub{font-size:12px;fill:var(--ink-2)}
+.t-pill{font-size:13px;font-weight:600;fill:var(--ink)} .t-pillon{font-size:13px;font-weight:600;fill:var(--pillon-ink)}
+.t-rh{fill:var(--rh)} .t-lh{fill:var(--lh)} .t-ok{fill:var(--perfect)} .t-good{fill:var(--good)} .t-miss{fill:var(--missed)}
+.fnum{font-size:13px;font-weight:700} .knum{font-size:14px;font-weight:800}
+.t-klabel{font-size:10px;font-weight:600;fill:#7A818C} .t-bar{font-size:10px;font-weight:600;fill:var(--ink-2)}
+.t-lane{font-size:10px;font-weight:700;font-style:italic;fill:var(--ink-2)}
+.t-clef{font-size:58px;fill:var(--ink)} .t-fclef{font-size:34px;fill:var(--ink)}
+.t-micro{font-size:8px;font-weight:700;fill:var(--ink-2)} .t-micro2{font-size:11px;fill:var(--ink-2)}
+.t-heard{font-size:16px;font-weight:700;fill:var(--ink);font-variant-numeric:tabular-nums}
+.t-chip{font-size:12px;fill:var(--ink-2)} .t-chipb{font-size:13px;font-weight:800} .t-count{font-size:12px;font-weight:800;fill:var(--bg)}
+.t-h1{font-size:24px;font-weight:700;fill:var(--ink);letter-spacing:-.3px} .t-h2{font-size:22px;font-weight:700;fill:var(--ink);letter-spacing:-.3px}
+.t-eyebrow{font-size:11px;font-weight:700;letter-spacing:1px;fill:var(--ink-2)} .t-sub2{font-size:13px;fill:var(--ink-2)}
+.t-row{font-size:15px;font-weight:600;fill:var(--ink)} .t-rowdone{font-size:15px;fill:var(--ink-2)}
+.t-cta{font-size:17px;font-weight:700;fill:var(--bg)} .t-big{font-size:40px;font-weight:700;fill:var(--ink);letter-spacing:-1px}
+.t-big2{font-size:32px;font-weight:700;fill:var(--ink);letter-spacing:-.8px}
+.t-day{font-size:10px;font-weight:600;fill:var(--ink-2)} .t-dayon{font-size:10px;font-weight:800;fill:var(--rh)}
+.t-heatx{font-size:13px;font-weight:800;fill:#fff} .t-heatl{font-size:14px;font-weight:800;fill:#111418}
+.t-leg{font-size:13px;font-weight:600;fill:var(--ink)} .t-leg2{font-size:11px;fill:var(--ink-2)}
+@media (max-width:720px) { .grid2 { grid-template-columns:1fr; } }
+</style>
+</head>
+<body>
+<main>
+<span class="tag">Round 1 · UX designer</span>
+<h1>Quiet Stand</h1>
+<p class="lede">A calm, paper-and-ink system for a phone on a music stand. One job per colour, one shape per verdict, big type where the eyes land, and nothing that asks for a tap while both hands are on the keys.</p>
+
+<h2>1 · Style tokens</h2>
+<h3>Colour (light / dark)</h3>
+<table>
+<tr><th>Swatch</th><th>Token</th><th>Light</th><th>Dark</th><th>Role</th></tr>
+<tr><td><span class="sw" style="background:#F4F3EF"></span><span class="sw" style="background:#0D0F12"></span></td><td><code>bg</code></td><td><code>#F4F3EF</code></td><td><code>#0D0F12</code></td><td>App background (warm paper / near-black)</td></tr>
+<tr><td><span class="sw" style="background:#FFFFFF"></span><span class="sw" style="background:#171A1F"></span></td><td><code>surface</code></td><td><code>#FFFFFF</code></td><td><code>#171A1F</code></td><td>Cards, sheet panel</td></tr>
+<tr><td><span class="sw" style="background:#111418"></span><span class="sw" style="background:#F3F5F8"></span></td><td><code>ink</code></td><td><code>#111418</code></td><td><code>#F3F5F8</code></td><td>Primary text, staff, playhead</td></tr>
+<tr><td><span class="sw" style="background:#4A5361"></span><span class="sw" style="background:#A7AFBC"></span></td><td><code>ink-2</code></td><td><code>#4A5361</code></td><td><code>#A7AFBC</code></td><td>Secondary text, icons</td></tr>
+<tr><td><span class="sw" style="background:#E3E2DD"></span><span class="sw" style="background:#2A2F37"></span></td><td><code>hairline</code></td><td><code>#E3E2DD</code></td><td><code>#2A2F37</code></td><td>Dividers, lanes</td></tr>
+<tr><td><span class="sw" style="background:#1F6FEB"></span><span class="sw" style="background:#5AA2FF"></span></td><td><code>rh</code></td><td><code>#1F6FEB</code></td><td><code>#5AA2FF</code></td><td>Right hand (blue) — solid fill</td></tr>
+<tr><td><span class="sw" style="background:#8A3FD8"></span><span class="sw" style="background:#B58CFF"></span></td><td><code>lh</code></td><td><code>#8A3FD8</code></td><td><code>#B58CFF</code></td><td>Left hand (purple) — fill + hatch</td></tr>
+<tr><td><span class="sw" style="background:#0E9F4E"></span><span class="sw" style="background:#32D26A"></span></td><td><code>perfect</code></td><td><code>#0E9F4E</code></td><td><code>#32D26A</code></td><td>Perfect — filled check</td></tr>
+<tr><td><span class="sw" style="background:#86D07A"></span><span class="sw" style="background:#A6E59A"></span></td><td><code>good</code></td><td><code>#86D07A</code></td><td><code>#A6E59A</code></td><td>Good — outlined check</td></tr>
+<tr><td><span class="sw" style="background:#F2B200"></span><span class="sw" style="background:#FFD23F"></span></td><td><code>late</code></td><td><code>#F2B200</code></td><td><code>#FFD23F</code></td><td>Late / early — arrow ‹ ›</td></tr>
+<tr><td><span class="sw" style="background:#E0303A"></span><span class="sw" style="background:#FF5C63"></span></td><td><code>wrong</code></td><td><code>#E0303A</code></td><td><code>#FF5C63</code></td><td>Wrong — cross, on key played</td></tr>
+<tr><td><span class="sw" style="background:#9AA1AB"></span><span class="sw" style="background:#6B7380"></span></td><td><code>missed</code></td><td><code>#9AA1AB</code></td><td><code>#6B7380</code></td><td>Not heard — dashed hollow head</td></tr>
+</table>
+<p style="font-size:13px;color:#4A5361">Colour rules: <b>hands</b> are blue/purple, <b>verdicts</b> are green/yellow/red/grey, <b>chrome</b> is neutral ink. The playhead, buttons and focus are ink, never blue, so nothing competes with the right-hand colour. Verdict colour replaces hand colour once a note is judged.</p>
+
+<h3>Feedback is never colour alone</h3>
+<div class="light"><svg viewBox="0 0 700 92" width="700" height="92" class="legend">
+<defs><pattern id="hatch-leg" patternUnits="userSpaceOnUse" width="7" height="7" patternTransform="rotate(45)"><rect width="2.4" height="7" class="f-hatch"/></pattern></defs>
+<ellipse cx="50" cy="26" rx="9.4" ry="6.6" transform="rotate(-20 50 26)" class="f-rh"/>
+<rect x="66" y="14" width="16" height="26" rx="4" class="f-rh"/>
+<text x="50" y="64" text-anchor="middle" class="t-leg">Right hand</text>
+<text x="50" y="80" text-anchor="middle" class="t-leg2">solid</text>
+<ellipse cx="150" cy="26" rx="9.4" ry="6.6" transform="rotate(-20 150 26)" class="f-lh"/>
+<rect x="166" y="14" width="16" height="26" rx="4" class="f-lh"/><rect x="166" y="14" width="16" height="26" rx="4" fill="url(#hatch-leg)"/>
+<text x="150" y="64" text-anchor="middle" class="t-leg">Left hand</text>
+<text x="150" y="80" text-anchor="middle" class="t-leg2">hatched</text>
+<ellipse cx="250" cy="26" rx="9.4" ry="6.6" transform="rotate(-20 250 26)" class="f-ok"/>
+<g transform="translate(266 14)"><circle r="6" class="f-ok"/><path d="M-3 0 L-.8 2.3 L3 -2.2" class="s-on" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></g>
+<text x="250" y="64" text-anchor="middle" class="t-leg">Perfect</text>
+<text x="250" y="80" text-anchor="middle" class="t-leg2">filled ✓</text>
+<ellipse cx="350" cy="26" rx="9.4" ry="6.6" transform="rotate(-20 350 26)" class="f-good"/>
+<g transform="translate(366 14)"><circle r="5.4" class="f-surf s-good" stroke-width="1.6"/><path d="M-2.6 0 L-.7 2 L2.6 -1.9" class="s-good" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></g>
+<text x="350" y="64" text-anchor="middle" class="t-leg">Good</text>
+<text x="350" y="80" text-anchor="middle" class="t-leg2">outlined ✓</text>
+<ellipse cx="450" cy="26" rx="9.4" ry="6.6" transform="rotate(-20 450 26)" class="f-late"/>
+<g transform="translate(466 14)"><circle r="6" class="f-late"/><path d="M-3 0 H2.4 M.2 -2.4 L2.8 0 L.2 2.4" class="s-ink-on-late" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></g>
+<text x="450" y="64" text-anchor="middle" class="t-leg">Late / early</text>
+<text x="450" y="80" text-anchor="middle" class="t-leg2">arrow</text>
+<ellipse cx="550" cy="26" rx="9.4" ry="6.6" transform="rotate(-20 550 26)" class="f-wrong"/>
+<g transform="translate(566 14)"><circle r="6" class="f-wrong"/><path d="M-2.3 -2.3 L2.3 2.3 M2.3 -2.3 L-2.3 2.3" class="s-on" stroke-width="1.7" stroke-linecap="round"/></g>
+<text x="550" y="64" text-anchor="middle" class="t-leg">Wrong</text>
+<text x="550" y="80" text-anchor="middle" class="t-leg2">×</text>
+<ellipse cx="650" cy="26" rx="9" ry="6.4" transform="rotate(-20 650 26)" fill="none" class="s-miss" stroke-width="2.2" stroke-dasharray="3.4 2.4"/>
+<g transform="translate(666 14)"><circle r="5.4" class="f-surf s-miss" stroke-width="1.4" stroke-dasharray="2 1.6"/><path d="M-2.4 0 H2.4" class="s-miss" stroke-width="1.6" stroke-linecap="round"/></g>
+<text x="650" y="64" text-anchor="middle" class="t-leg">Not heard</text>
+<text x="650" y="80" text-anchor="middle" class="t-leg2">dashed</text>
+</svg></div>
+<div class="dark" style="margin-top:8px"><svg viewBox="0 0 700 92" width="700" height="92" class="legend dk">
+<defs><pattern id="hatch-legd" patternUnits="userSpaceOnUse" width="7" height="7" patternTransform="rotate(45)"><rect width="2.4" height="7" class="f-hatch"/></pattern></defs>
+<ellipse cx="50" cy="26" rx="9.4" ry="6.6" transform="rotate(-20 50 26)" class="f-rh"/>
+<rect x="66" y="14" width="16" height="26" rx="4" class="f-rh"/>
+<text x="50" y="64" text-anchor="middle" class="t-leg">Right hand</text>
+<text x="50" y="80" text-anchor="middle" class="t-leg2">solid</text>
+<ellipse cx="150" cy="26" rx="9.4" ry="6.6" transform="rotate(-20 150 26)" class="f-lh"/>
+<rect x="166" y="14" width="16" height="26" rx="4" class="f-lh"/><rect x="166" y="14" width="16" height="26" rx="4" fill="url(#hatch-legd)"/>
+<text x="150" y="64" text-anchor="middle" class="t-leg">Left hand</text>
+<text x="150" y="80" text-anchor="middle" class="t-leg2">hatched</text>
+<ellipse cx="250" cy="26" rx="9.4" ry="6.6" transform="rotate(-20 250 26)" class="f-ok"/>
+<g transform="translate(266 14)"><circle r="6" class="f-ok"/><path d="M-3 0 L-.8 2.3 L3 -2.2" class="s-on" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></g>
+<text x="250" y="64" text-anchor="middle" class="t-leg">Perfect</text>
+<text x="250" y="80" text-anchor="middle" class="t-leg2">filled ✓</text>
+<ellipse cx="350" cy="26" rx="9.4" ry="6.6" transform="rotate(-20 350 26)" class="f-good"/>
+<g transform="translate(366 14)"><circle r="5.4" class="f-surf s-good" stroke-width="1.6"/><path d="M-2.6 0 L-.7 2 L2.6 -1.9" class="s-good" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></g>
+<text x="350" y="64" text-anchor="middle" class="t-leg">Good</text>
+<text x="350" y="80" text-anchor="middle" class="t-leg2">outlined ✓</text>
+<ellipse cx="450" cy="26" rx="9.4" ry="6.6" transform="rotate(-20 450 26)" class="f-late"/>
+<g transform="translate(466 14)"><circle r="6" class="f-late"/><path d="M-3 0 H2.4 M.2 -2.4 L2.8 0 L.2 2.4" class="s-ink-on-late" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></g>
+<text x="450" y="64" text-anchor="middle" class="t-leg">Late / early</text>
+<text x="450" y="80" text-anchor="middle" class="t-leg2">arrow</text>
+<ellipse cx="550" cy="26" rx="9.4" ry="6.6" transform="rotate(-20 550 26)" class="f-wrong"/>
+<g transform="translate(566 14)"><circle r="6" class="f-wrong"/><path d="M-2.3 -2.3 L2.3 2.3 M2.3 -2.3 L-2.3 2.3" class="s-on" stroke-width="1.7" stroke-linecap="round"/></g>
+<text x="550" y="64" text-anchor="middle" class="t-leg">Wrong</text>
+<text x="550" y="80" text-anchor="middle" class="t-leg2">×</text>
+<ellipse cx="650" cy="26" rx="9" ry="6.4" transform="rotate(-20 650 26)" fill="none" class="s-miss" stroke-width="2.2" stroke-dasharray="3.4 2.4"/>
+<g transform="translate(666 14)"><circle r="5.4" class="f-surf s-miss" stroke-width="1.4" stroke-dasharray="2 1.6"/><path d="M-2.4 0 H2.4" class="s-miss" stroke-width="1.6" stroke-linecap="round"/></g>
+<text x="650" y="64" text-anchor="middle" class="t-leg">Not heard</text>
+<text x="650" y="80" text-anchor="middle" class="t-leg2">dashed</text>
+</svg></div>
+<p style="font-size:13px;color:#4A5361">Blue vs purple collapses for many colour-blind players, so the left hand also carries a diagonal hatch on keys and falling notes (and the staff position already separates the hands). Green vs red collapses for deuteranopes, so every verdict has its own glyph: filled check, outlined check, direction arrow, cross, dashed outline. Verified pairs: perfect/wrong ΔL* &gt; 20 in both themes; good/late separated by glyph and lightness.</p>
+
+<div class="grid2">
+<div class="card typescale">
+<h3 style="margin-top:0">Type scale (SF Pro, Dynamic Type-aware)</h3>
+<div><span>Display 40 / Bold</span><b style="font-size:40px;letter-spacing:-1px">12</b></div>
+<div><span>Title 22 / Bold</span><b style="font-size:22px">Ode to Joy</b></div>
+<div><span>Headline 16 / Semibold</span><b style="font-size:16px">Wait · Bar 2</b></div>
+<div><span>Key finger 14 / Heavy</span><b style="font-size:14px;font-weight:800">3</b></div>
+<div><span>Control 13 / Semibold</span><span style="font-size:13px;font-weight:600">75% · Both · Fingers</span></div>
+<div><span>Eyebrow 11 / Bold +1</span><span style="font-size:11px;font-weight:700;letter-spacing:1px">TODAY’S WORKOUT</span></div>
+<p style="font-size:13px;color:#4A5361">Staff space 10 pt (≈ 3.5 mm on device): readable at 70 cm. Numbers are tabular. Music glyphs come from SMuFL (Bravura) in the app; the mockup uses system fallbacks.</p>
+</div>
+<div class="card">
+<h3 style="margin-top:0">Spacing, radius, layout</h3>
+<ul>
+<li>4-pt grid. Steps: 4 · 8 · 12 · 16 · 24 · 32.</li>
+<li>Radius: keys 5 · chips 13 · pills 15 · cards 20 · CTA full.</li>
+<li>Safe area in landscape: 62 pt each side (Dynamic Island), 22 pt bottom (home indicator).</li>
+<li>Play screen bands: controls 8–42 · sheet 48–214 · falling 218–266 · keys 270–380.</li>
+<li>Playhead fixed at x = 291 (⅓ of 874). Beat = 70 pt → 2 bars visible after the playhead.</li>
+<li>Targets ≥ 44 pt hit area even where the drawn pill is 30 pt.</li>
+</ul>
+<h3>Iconography</h3>
+<ul>
+<li>SF Symbols, regular weight, 1.6 pt strokes, ink-2 colour. Filled only when active.</li>
+<li>Icons always paired with a short label or value (“75%”, “Off”, “1”).</li>
+<li>Verdict glyphs are custom 12 pt badges, so they stay readable on a note head.</li>
+</ul>
+</div>
+</div>
+
+<h2>2 · Play screen — Wait mode</h2>
+<p>The current chord is E4 (right hand, finger 3) with C3 (left hand, finger 2). The clock waits. Earlier notes have their verdicts: G4 not heard (dashed grey), F4 Perfect (green with a filled check), left-hand B2 Good (light green with an outlined check). D4 is next after that, so it is outlined on the key and in the falling lane. The microphone meter shows what it hears right now.</p>
+<figure class="device light">
+<svg viewBox="-13 -13 900 428" width="900" height="428" role="img" aria-label="Play · Wait mode · Light — iPhone 16 Pro landscape, 874 × 402 pt">
+<defs>
+<pattern id="hatch-light" patternUnits="userSpaceOnUse" width="7" height="7" patternTransform="rotate(45)"><rect width="2.4" height="7" class="f-hatch"/></pattern>
+<clipPath id="fallclip-light"><rect x="62" y="218" width="750" height="48"/></clipPath>
+<clipPath id="screen-light"><rect width="874" height="402" rx="44"/></clipPath>
+</defs>
+<rect x="-13" y="-13" width="900" height="428" rx="56" class="f-bezel"/>
+<rect x="-11" y="-11" width="896" height="424" rx="54" fill="none" class="s-rim" stroke-width="1.5"/>
+<g clip-path="url(#screen-light)">
+<rect width="874" height="402" class="f-bg"/>
+<rect x="58" y="48" width="758" height="166" rx="12" class="f-sheet"/>
+<rect x="104" y="48" width="187" height="166" class="f-past"/>
+<line x1="68" y1="72" x2="806" y2="72" class="st" stroke-width="1.1"/>
+<line x1="68" y1="82" x2="806" y2="82" class="st" stroke-width="1.1"/>
+<line x1="68" y1="92" x2="806" y2="92" class="st" stroke-width="1.1"/>
+<line x1="68" y1="102" x2="806" y2="102" class="st" stroke-width="1.1"/>
+<line x1="68" y1="112" x2="806" y2="112" class="st" stroke-width="1.1"/>
+<line x1="68" y1="146" x2="806" y2="146" class="st" stroke-width="1.1"/>
+<line x1="68" y1="156" x2="806" y2="156" class="st" stroke-width="1.1"/>
+<line x1="68" y1="166" x2="806" y2="166" class="st" stroke-width="1.1"/>
+<line x1="68" y1="176" x2="806" y2="176" class="st" stroke-width="1.1"/>
+<line x1="68" y1="186" x2="806" y2="186" class="st" stroke-width="1.1"/>
+<line x1="68" y1="72" x2="68" y2="186" class="st" stroke-width="2"/>
+<text x="74" y="109" class="t-clef">&#x1D11E;</text>
+<text x="75" y="173" class="t-fclef">&#x1D122;</text>
+<rect x="106" y="56" width="2" height="150" class="f-hair"/>
+<line x1="116" y1="72" x2="116" y2="186" class="st" stroke-width="1.2"/>
+<text x="120" y="68" class="t-bar">2</text>
+<line x1="396" y1="72" x2="396" y2="186" class="st" stroke-width="1.2"/>
+<text x="400" y="68" class="t-bar">3</text>
+<line x1="676" y1="72" x2="676" y2="186" class="st" stroke-width="1.2"/>
+<text x="680" y="68" class="t-bar">4</text>
+<text x="72" y="206" class="t-lane">Ped.</text>
+<rect x="110" y="198" width="694" height="10" rx="5" class="f-lane"/>
+<rect x="146" y="198" width="270" height="10" rx="5" class="f-ped"/>
+<rect x="424" y="198" width="230" height="10" rx="5" class="f-ped"/>
+<path d="M416 196 L420 203 L424 196" class="f-sheetc"/>
+<rect x="289.75" y="50" width="2.5" height="162" rx="1.25" class="f-ink"/>
+<path d="M285 48 H297 L291 55 Z" class="f-ink"/>
+<line x1="156.9" y1="101" x2="156.9" y2="71" class="stem" stroke-width="1.5"/>
+<ellipse cx="151" cy="102" rx="6.2" ry="4.4" transform="rotate(-20 151 102)" fill="none" class="s-miss" stroke-width="2" stroke-dasharray="3 2.2"/>
+<text x="151" y="62" class="t-miss fnum" text-anchor="middle">5</text>
+<g transform="translate(162 93)"><circle r="5.4" class="f-surf s-miss" stroke-width="1.4" stroke-dasharray="2 1.6"/><path d="M-2.4 0 H2.4" class="s-miss" stroke-width="1.6" stroke-linecap="round"/></g>
+<line x1="226.9" y1="106" x2="226.9" y2="76" class="stem" stroke-width="1.5"/>
+<ellipse cx="221" cy="107" rx="6.6" ry="4.7" transform="rotate(-20 221 107)" class="f-ok" />
+<text x="221" y="62" class="t-ok fnum" text-anchor="middle">4</text>
+<g transform="translate(232 98)"><circle r="6" class="f-ok"/><path d="M-3 0 L-.8 2.3 L3 -2.2" class="s-on" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></g>
+<line x1="296.9" y1="111" x2="296.9" y2="81" class="stem" stroke-width="1.5"/>
+<circle cx="291" cy="112" r="12" class="f-rh" opacity=".16"/>
+<ellipse cx="291" cy="112" rx="6.6" ry="4.7" transform="rotate(-20 291 112)" class="f-rh" />
+<circle cx="291" cy="57.5" r="8.5" class="f-rh"/>
+<text x="291" y="62" class="fnum" fill="#fff" text-anchor="middle">3</text>
+<line x1="366.9" y1="116" x2="366.9" y2="86" class="stem" stroke-width="1.5"/>
+<ellipse cx="361" cy="117" rx="6.6" ry="4.7" transform="rotate(-20 361 117)" class="f-rh" />
+<text x="361" y="62" class="t-rh fnum" text-anchor="middle">2</text>
+<line x1="421" y1="122" x2="441" y2="122" class="st" stroke-width="1.4"/>
+<line x1="436.9" y1="121" x2="436.9" y2="91" class="stem" stroke-width="1.5"/>
+<ellipse cx="431" cy="122" rx="6.6" ry="4.7" transform="rotate(-20 431 122)" class="f-rh" />
+<text x="431" y="62" class="t-rh fnum" text-anchor="middle">1</text>
+<line x1="491" y1="122" x2="511" y2="122" class="st" stroke-width="1.4"/>
+<line x1="506.9" y1="121" x2="506.9" y2="91" class="stem" stroke-width="1.5"/>
+<ellipse cx="501" cy="122" rx="6.6" ry="4.7" transform="rotate(-20 501 122)" class="f-rh" />
+<text x="501" y="62" class="t-rh fnum" text-anchor="middle">1</text>
+<line x1="576.9" y1="116" x2="576.9" y2="86" class="stem" stroke-width="1.5"/>
+<ellipse cx="571" cy="117" rx="6.6" ry="4.7" transform="rotate(-20 571 117)" class="f-rh" />
+<text x="571" y="62" class="t-rh fnum" text-anchor="middle">2</text>
+<line x1="646.9" y1="111" x2="646.9" y2="81" class="stem" stroke-width="1.5"/>
+<ellipse cx="641" cy="112" rx="6.6" ry="4.7" transform="rotate(-20 641 112)" class="f-rh" />
+<text x="641" y="62" class="t-rh fnum" text-anchor="middle">3</text>
+<line x1="716.9" y1="111" x2="716.9" y2="81" class="stem" stroke-width="1.5"/>
+<ellipse cx="711" cy="112" rx="6.6" ry="4.7" transform="rotate(-20 711 112)" class="f-rh" />
+<text x="711" y="62" class="t-rh fnum" text-anchor="middle">3</text>
+<line x1="786.9" y1="116" x2="786.9" y2="86" class="stem" stroke-width="1.5"/>
+<ellipse cx="781" cy="117" rx="6.6" ry="4.7" transform="rotate(-20 781 117)" class="f-rh" />
+<text x="781" y="62" class="t-rh fnum" text-anchor="middle">2</text>
+<line x1="156.9" y1="175" x2="156.9" y2="145" class="stem" stroke-width="1.5"/>
+<ellipse cx="151" cy="176" rx="6.6" ry="4.7" transform="rotate(-20 151 176)" class="f-good" />
+<text x="151" y="140" class="t-good fnum" text-anchor="middle">3</text>
+<g transform="translate(162 167)"><circle r="5.4" class="f-surf s-good" stroke-width="1.6"/><path d="M-2.6 0 L-.7 2 L2.6 -1.9" class="s-good" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></g>
+<line x1="296.9" y1="170" x2="296.9" y2="140" class="stem" stroke-width="1.5"/>
+<ellipse cx="291" cy="171" rx="6.4" ry="4.4" transform="rotate(-20 291 171)" class="s-lh" fill="none" stroke-width="2.4" />
+<circle cx="291" cy="135.5" r="8.5" class="f-lh"/>
+<text x="291" y="140" class="fnum" fill="#fff" text-anchor="middle">2</text>
+<line x1="436.9" y1="180" x2="436.9" y2="150" class="stem" stroke-width="1.5"/>
+<ellipse cx="431" cy="181" rx="6.4" ry="4.4" transform="rotate(-20 431 181)" class="s-lh" fill="none" stroke-width="2.4" />
+<text x="431" y="140" class="t-lh fnum" text-anchor="middle">4</text>
+<line x1="576.9" y1="185" x2="576.9" y2="155" class="stem" stroke-width="1.5"/>
+<ellipse cx="571" cy="186" rx="6.4" ry="4.4" transform="rotate(-20 571 186)" class="s-lh" fill="none" stroke-width="2.4" />
+<text x="571" y="140" class="t-lh fnum" text-anchor="middle">5</text>
+<line x1="716.9" y1="170" x2="716.9" y2="140" class="stem" stroke-width="1.5"/>
+<ellipse cx="711" cy="171" rx="6.4" ry="4.4" transform="rotate(-20 711 171)" class="s-lh" fill="none" stroke-width="2.4" />
+<text x="711" y="140" class="t-lh fnum" text-anchor="middle">2</text>
+<circle cx="291" cy="171.0" r="12" class="f-lh" opacity=".16"/>
+<line x1="169.1" y1="218" x2="169.1" y2="266" class="s-hair" stroke-width="1"/>
+<line x1="419.1" y1="218" x2="419.1" y2="266" class="s-hair" stroke-width="1"/>
+<line x1="669.1" y1="218" x2="669.1" y2="266" class="s-hair" stroke-width="1"/>
+<rect x="496.4" y="230" width="24" height="38" rx="6" class="f-rh"/>
+<rect x="175" y="226" width="24" height="42" rx="6" class="f-lh"/>
+<rect x="175" y="226" width="24" height="42" rx="6" fill="url(#hatch-light)"/>
+<rect x="460.7" y="214" width="24" height="12" rx="5" fill="none" class="s-rh" stroke-width="2.2"/>
+<rect x="305" y="226" width="118" height="26" rx="13" class="f-chip"/>
+<text x="317" y="243.5" class="t-chip">Waiting for</text>
+<text x="387" y="243.5" class="t-chipb"><tspan class="t-rh">E4</tspan> <tspan class="t-lh">C3</tspan></text>
+<rect x="674" y="226" width="138" height="26" rx="13" class="f-chip"/>
+<path d="M688 245 c0-6 2-10 5-10 s4 3 3 6 l-1 4 z" class="f-ink2"/>
+<text x="700" y="243.5" class="t-chip">Pedal change in</text>
+<circle cx="798" cy="239" r="9" class="f-ink"/><text x="798" y="243" text-anchor="middle" class="t-count">2</text>
+<rect x="58" y="266" width="758" height="118" rx="10" class="f-kbed"/>
+<rect x="62.6" y="270" width="34.5" height="110" rx="5" class="f-wk"/>
+<rect x="98.3" y="270" width="34.5" height="110" rx="5" class="f-wk"/>
+<rect x="134" y="270" width="34.5" height="110" rx="5" class="f-wk"/>
+<rect x="169.7" y="270" width="34.5" height="110" rx="5" class="f-lh"/>
+<rect x="169.7" y="270" width="34.5" height="110" rx="5" fill="url(#hatch-light)"/>
+<circle cx="187" cy="358" r="11" class="f-on"/>
+<text x="187" y="363.5" text-anchor="middle" class="t-lh knum">2</text>
+<rect x="205.5" y="270" width="34.5" height="110" rx="5" class="f-wk"/>
+<rect x="241.2" y="270" width="34.5" height="110" rx="5" class="f-wk"/>
+<rect x="276.9" y="270" width="34.5" height="110" rx="5" class="f-wk"/>
+<rect x="312.6" y="270" width="34.5" height="110" rx="5" class="f-wk"/>
+<rect x="348.3" y="270" width="34.5" height="110" rx="5" class="f-wk"/>
+<rect x="384" y="270" width="34.5" height="110" rx="5" class="f-wk"/>
+<rect x="419.7" y="270" width="34.5" height="110" rx="5" class="f-wk"/>
+<text x="437" y="370" text-anchor="middle" class="t-klabel">C4</text>
+<rect x="455.5" y="270" width="34.5" height="110" rx="5" class="f-wk"/>
+<rect x="457.3" y="271.8" width="30.9" height="106.4" rx="4" fill="none" class="s-rh" stroke-width="3.2"/>
+<circle cx="472.7" cy="358" r="11" fill="none" class="s-rh" stroke-width="1.6"/>
+<text x="472.7" y="363.5" text-anchor="middle" class="t-rh knum">2</text>
+<rect x="491.2" y="270" width="34.5" height="110" rx="5" class="f-rh"/>
+<circle cx="508.4" cy="358" r="11" class="f-on"/>
+<text x="508.4" y="363.5" text-anchor="middle" class="t-rh knum">3</text>
+<rect x="526.9" y="270" width="34.5" height="110" rx="5" class="f-wk"/>
+<rect x="562.6" y="270" width="34.5" height="110" rx="5" class="f-wk"/>
+<rect x="598.3" y="270" width="34.5" height="110" rx="5" class="f-wk"/>
+<rect x="634" y="270" width="34.5" height="110" rx="5" class="f-wk"/>
+<rect x="669.7" y="270" width="34.5" height="110" rx="5" class="f-wk"/>
+<text x="687" y="370" text-anchor="middle" class="t-klabel">C5</text>
+<rect x="705.5" y="270" width="34.5" height="110" rx="5" class="f-wk"/>
+<rect x="741.2" y="270" width="34.5" height="110" rx="5" class="f-wk"/>
+<rect x="776.9" y="270" width="34.5" height="110" rx="5" class="f-wk"/>
+<rect x="87.2" y="270" width="21" height="66" rx="3.5" class="f-bk"/>
+<rect x="89.7" y="328" width="16" height="5" rx="2" class="f-bkhl"/>
+<rect x="122.9" y="270" width="21" height="66" rx="3.5" class="f-bk"/>
+<rect x="125.4" y="328" width="16" height="5" rx="2" class="f-bkhl"/>
+<rect x="194.4" y="270" width="21" height="66" rx="3.5" class="f-bk"/>
+<rect x="196.9" y="328" width="16" height="5" rx="2" class="f-bkhl"/>
+<rect x="230.1" y="270" width="21" height="66" rx="3.5" class="f-bk"/>
+<rect x="232.6" y="328" width="16" height="5" rx="2" class="f-bkhl"/>
+<rect x="301.5" y="270" width="21" height="66" rx="3.5" class="f-bk"/>
+<rect x="304" y="328" width="16" height="5" rx="2" class="f-bkhl"/>
+<rect x="337.2" y="270" width="21" height="66" rx="3.5" class="f-bk"/>
+<rect x="339.7" y="328" width="16" height="5" rx="2" class="f-bkhl"/>
+<rect x="372.9" y="270" width="21" height="66" rx="3.5" class="f-bk"/>
+<rect x="375.4" y="328" width="16" height="5" rx="2" class="f-bkhl"/>
+<rect x="444.4" y="270" width="21" height="66" rx="3.5" class="f-bk"/>
+<rect x="446.9" y="328" width="16" height="5" rx="2" class="f-bkhl"/>
+<rect x="480.1" y="270" width="21" height="66" rx="3.5" class="f-bk"/>
+<rect x="482.6" y="328" width="16" height="5" rx="2" class="f-bkhl"/>
+<rect x="551.5" y="270" width="21" height="66" rx="3.5" class="f-bk"/>
+<rect x="554" y="328" width="16" height="5" rx="2" class="f-bkhl"/>
+<rect x="587.2" y="270" width="21" height="66" rx="3.5" class="f-bk"/>
+<rect x="589.7" y="328" width="16" height="5" rx="2" class="f-bkhl"/>
+<rect x="622.9" y="270" width="21" height="66" rx="3.5" class="f-bk"/>
+<rect x="625.4" y="328" width="16" height="5" rx="2" class="f-bkhl"/>
+<rect x="694.4" y="270" width="21" height="66" rx="3.5" class="f-bk"/>
+<rect x="696.9" y="328" width="16" height="5" rx="2" class="f-bkhl"/>
+<rect x="730.1" y="270" width="21" height="66" rx="3.5" class="f-bk"/>
+<rect x="732.6" y="328" width="16" height="5" rx="2" class="f-bkhl"/>
+<rect x="62" y="270" width="750" height="3" class="f-felt"/>
+<circle cx="77" cy="26" r="15" class="f-pill"/><path d="M72 21 L82 31 M82 21 L72 31" class="s-ink" stroke-width="1.8" stroke-linecap="round"/>
+<text x="102" y="23" class="t-title">Ode to Joy</text>
+<text x="102" y="38" class="t-sub">Wait · Bar 2 of 16</text>
+<rect x="232" y="11" width="64" height="30" rx="15" class="f-pill"/>
+<text x="264" y="30.5" text-anchor="middle" class="t-pill">75%</text>
+<rect x="302" y="11" width="132" height="30" rx="15" class="f-pill"/>
+<rect x="305" y="14" width="40" height="24" rx="12" class="f-pill"/>
+<rect x="346" y="14" width="46" height="24" rx="12" class="f-pillon"/>
+<text x="325" y="30.5" text-anchor="middle" class="t-pill"><tspan class="t-lh">L</tspan></text>
+<text x="369" y="30.5" text-anchor="middle" class="t-pillon">Both</text>
+<text x="413" y="30.5" text-anchor="middle" class="t-pill"><tspan class="t-rh">R</tspan></text>
+<rect x="440" y="11" width="62" height="30" rx="15" class="f-pill"/>
+<path d="M454 26 a6 5 0 0 1 6 -5 h6 l-2 -2.4 M470 26 a6 5 0 0 1 -6 5 h-6 l2 2.4" class="s-ink2" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="478" y="30.5" class="t-pill">Off</text>
+<rect x="508" y="11" width="62" height="30" rx="15" class="f-pill"/>
+<circle cx="521.0" cy="26" r="2.3" class="f-ink"/>
+<circle cx="527.5" cy="26" r="2.3" class="f-ink3"/>
+<circle cx="534.0" cy="26" r="2.3" class="f-ink3"/>
+<circle cx="540.5" cy="26" r="2.3" class="f-ink3"/>
+<text x="548" y="30.5" class="t-pill">1</text>
+<rect x="576" y="11" width="76" height="30" rx="15" class="f-pill"/>
+<circle cx="591" cy="26" r="6.5" fill="none" class="s-ink2" stroke-width="1.5"/><text x="591" y="29.6" text-anchor="middle" class="t-micro">3</text>
+<text x="602" y="30.5" class="t-pill">Fingers</text>
+<rect x="696" y="11" width="116" height="30" rx="15" class="f-pill"/>
+<g transform="translate(712 26)" fill="none" class="s-ink2" stroke-width="1.6" stroke-linecap="round"><rect x="-3.2" y="-7" width="6.4" height="10" rx="3.2"/><path d="M-6 0 a6 6 0 0 0 12 0 M0 6 V8.5"/></g>
+<rect x="724" y="23.5" width="3" height="5" rx="1.5" class="f-ink3"/>
+<rect x="729" y="21.5" width="3" height="9" rx="1.5" class="f-meter"/>
+<rect x="734" y="19.5" width="3" height="13" rx="1.5" class="f-meter"/>
+<rect x="739" y="18" width="3" height="16" rx="1.5" class="f-meter"/>
+<rect x="744" y="20.5" width="3" height="11" rx="1.5" class="f-meter"/>
+<rect x="749" y="22.5" width="3" height="7" rx="1.5" class="f-meter"/>
+<text x="758" y="31" class="t-heard">E4</text>
+<circle cx="796" cy="26" r="3.2" class="f-ok"/>
+<rect x="11" y="138.0" width="36" height="126" rx="18" fill="#000"/>
+<rect x="370.0" y="393" width="134" height="5" rx="2.5" class="f-homeind"/>
+</g>
+</svg>
+<figcaption>Play · Wait mode · Light — iPhone 16 Pro landscape, 874 × 402 pt</figcaption>
+</figure>
+<figure class="device dark">
+<svg viewBox="-13 -13 900 428" width="900" height="428" role="img" aria-label="Play · Wait mode · Dark — same layout; staff lines and keys keep high contrast and white keys are dimmed to about 85% so they don't glare in a dim room">
+<defs>
+<pattern id="hatch-dark" patternUnits="userSpaceOnUse" width="7" height="7" patternTransform="rotate(45)"><rect width="2.4" height="7" class="f-hatch"/></pattern>
+<clipPath id="fallclip-dark"><rect x="62" y="218" width="750" height="48"/></clipPath>
+<clipPath id="screen-dark"><rect width="874" height="402" rx="44"/></clipPath>
+</defs>
+<rect x="-13" y="-13" width="900" height="428" rx="56" class="f-bezel"/>
+<rect x="-11" y="-11" width="896" height="424" rx="54" fill="none" class="s-rim" stroke-width="1.5"/>
+<g clip-path="url(#screen-dark)">
+<rect width="874" height="402" class="f-bg"/>
+<rect x="58" y="48" width="758" height="166" rx="12" class="f-sheet"/>
+<rect x="104" y="48" width="187" height="166" class="f-past"/>
+<line x1="68" y1="72" x2="806" y2="72" class="st" stroke-width="1.1"/>
+<line x1="68" y1="82" x2="806" y2="82" class="st" stroke-width="1.1"/>
+<line x1="68" y1="92" x2="806" y2="92" class="st" stroke-width="1.1"/>
+<line x1="68" y1="102" x2="806" y2="102" class="st" stroke-width="1.1"/>
+<line x1="68" y1="112" x2="806" y2="112" class="st" stroke-width="1.1"/>
+<line x1="68" y1="146" x2="806" y2="146" class="st" stroke-width="1.1"/>
+<line x1="68" y1="156" x2="806" y2="156" class="st" stroke-width="1.1"/>
+<line x1="68" y1="166" x2="806" y2="166" class="st" stroke-width="1.1"/>
+<line x1="68" y1="176" x2="806" y2="176" class="st" stroke-width="1.1"/>
+<line x1="68" y1="186" x2="806" y2="186" class="st" stroke-width="1.1"/>
+<line x1="68" y1="72" x2="68" y2="186" class="st" stroke-width="2"/>
+<text x="74" y="109" class="t-clef">&#x1D11E;</text>
+<text x="75" y="173" class="t-fclef">&#x1D122;</text>
+<rect x="106" y="56" width="2" height="150" class="f-hair"/>
+<line x1="116" y1="72" x2="116" y2="186" class="st" stroke-width="1.2"/>
+<text x="120" y="68" class="t-bar">2</text>
+<line x1="396" y1="72" x2="396" y2="186" class="st" stroke-width="1.2"/>
+<text x="400" y="68" class="t-bar">3</text>
+<line x1="676" y1="72" x2="676" y2="186" class="st" stroke-width="1.2"/>
+<text x="680" y="68" class="t-bar">4</text>
+<text x="72" y="206" class="t-lane">Ped.</text>
+<rect x="110" y="198" width="694" height="10" rx="5" class="f-lane"/>
+<rect x="146" y="198" width="270" height="10" rx="5" class="f-ped"/>
+<rect x="424" y="198" width="230" height="10" rx="5" class="f-ped"/>
+<path d="M416 196 L420 203 L424 196" class="f-sheetc"/>
+<rect x="289.75" y="50" width="2.5" height="162" rx="1.25" class="f-ink"/>
+<path d="M285 48 H297 L291 55 Z" class="f-ink"/>
+<line x1="156.9" y1="101" x2="156.9" y2="71" class="stem" stroke-width="1.5"/>
+<ellipse cx="151" cy="102" rx="6.2" ry="4.4" transform="rotate(-20 151 102)" fill="none" class="s-miss" stroke-width="2" stroke-dasharray="3 2.2"/>
+<text x="151" y="62" class="t-miss fnum" text-anchor="middle">5</text>
+<g transform="translate(162 93)"><circle r="5.4" class="f-surf s-miss" stroke-width="1.4" stroke-dasharray="2 1.6"/><path d="M-2.4 0 H2.4" class="s-miss" stroke-width="1.6" stroke-linecap="round"/></g>
+<line x1="226.9" y1="106" x2="226.9" y2="76" class="stem" stroke-width="1.5"/>
+<ellipse cx="221" cy="107" rx="6.6" ry="4.7" transform="rotate(-20 221 107)" class="f-ok" />
+<text x="221" y="62" class="t-ok fnum" text-anchor="middle">4</text>
+<g transform="translate(232 98)"><circle r="6" class="f-ok"/><path d="M-3 0 L-.8 2.3 L3 -2.2" class="s-on" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></g>
+<line x1="296.9" y1="111" x2="296.9" y2="81" class="stem" stroke-width="1.5"/>
+<circle cx="291" cy="112" r="12" class="f-rh" opacity=".16"/>
+<ellipse cx="291" cy="112" rx="6.6" ry="4.7" transform="rotate(-20 291 112)" class="f-rh" />
+<circle cx="291" cy="57.5" r="8.5" class="f-rh"/>
+<text x="291" y="62" class="fnum" fill="#fff" text-anchor="middle">3</text>
+<line x1="366.9" y1="116" x2="366.9" y2="86" class="stem" stroke-width="1.5"/>
+<ellipse cx="361" cy="117" rx="6.6" ry="4.7" transform="rotate(-20 361 117)" class="f-rh" />
+<text x="361" y="62" class="t-rh fnum" text-anchor="middle">2</text>
+<line x1="421" y1="122" x2="441" y2="122" class="st" stroke-width="1.4"/>
+<line x1="436.9" y1="121" x2="436.9" y2="91" class="stem" stroke-width="1.5"/>
+<ellipse cx="431" cy="122" rx="6.6" ry="4.7" transform="rotate(-20 431 122)" class="f-rh" />
+<text x="431" y="62" class="t-rh fnum" text-anchor="middle">1</text>
+<line x1="491" y1="122" x2="511" y2="122" class="st" stroke-width="1.4"/>
+<line x1="506.9" y1="121" x2="506.9" y2="91" class="stem" stroke-width="1.5"/>
+<ellipse cx="501" cy="122" rx="6.6" ry="4.7" transform="rotate(-20 501 122)" class="f-rh" />
+<text x="501" y="62" class="t-rh fnum" text-anchor="middle">1</text>
+<line x1="576.9" y1="116" x2="576.9" y2="86" class="stem" stroke-width="1.5"/>
+<ellipse cx="571" cy="117" rx="6.6" ry="4.7" transform="rotate(-20 571 117)" class="f-rh" />
+<text x="571" y="62" class="t-rh fnum" text-anchor="middle">2</text>
+<line x1="646.9" y1="111" x2="646.9" y2="81" class="stem" stroke-width="1.5"/>
+<ellipse cx="641" cy="112" rx="6.6" ry="4.7" transform="rotate(-20 641 112)" class="f-rh" />
+<text x="641" y="62" class="t-rh fnum" text-anchor="middle">3</text>
+<line x1="716.9" y1="111" x2="716.9" y2="81" class="stem" stroke-width="1.5"/>
+<ellipse cx="711" cy="112" rx="6.6" ry="4.7" transform="rotate(-20 711 112)" class="f-rh" />
+<text x="711" y="62" class="t-rh fnum" text-anchor="middle">3</text>
+<line x1="786.9" y1="116" x2="786.9" y2="86" class="stem" stroke-width="1.5"/>
+<ellipse cx="781" cy="117" rx="6.6" ry="4.7" transform="rotate(-20 781 117)" class="f-rh" />
+<text x="781" y="62" class="t-rh fnum" text-anchor="middle">2</text>
+<line x1="156.9" y1="175" x2="156.9" y2="145" class="stem" stroke-width="1.5"/>
+<ellipse cx="151" cy="176" rx="6.6" ry="4.7" transform="rotate(-20 151 176)" class="f-good" />
+<text x="151" y="140" class="t-good fnum" text-anchor="middle">3</text>
+<g transform="translate(162 167)"><circle r="5.4" class="f-surf s-good" stroke-width="1.6"/><path d="M-2.6 0 L-.7 2 L2.6 -1.9" class="s-good" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></g>
+<line x1="296.9" y1="170" x2="296.9" y2="140" class="stem" stroke-width="1.5"/>
+<ellipse cx="291" cy="171" rx="6.4" ry="4.4" transform="rotate(-20 291 171)" class="s-lh" fill="none" stroke-width="2.4" />
+<circle cx="291" cy="135.5" r="8.5" class="f-lh"/>
+<text x="291" y="140" class="fnum" fill="#fff" text-anchor="middle">2</text>
+<line x1="436.9" y1="180" x2="436.9" y2="150" class="stem" stroke-width="1.5"/>
+<ellipse cx="431" cy="181" rx="6.4" ry="4.4" transform="rotate(-20 431 181)" class="s-lh" fill="none" stroke-width="2.4" />
+<text x="431" y="140" class="t-lh fnum" text-anchor="middle">4</text>
+<line x1="576.9" y1="185" x2="576.9" y2="155" class="stem" stroke-width="1.5"/>
+<ellipse cx="571" cy="186" rx="6.4" ry="4.4" transform="rotate(-20 571 186)" class="s-lh" fill="none" stroke-width="2.4" />
+<text x="571" y="140" class="t-lh fnum" text-anchor="middle">5</text>
+<line x1="716.9" y1="170" x2="716.9" y2="140" class="stem" stroke-width="1.5"/>
+<ellipse cx="711" cy="171" rx="6.4" ry="4.4" transform="rotate(-20 711 171)" class="s-lh" fill="none" stroke-width="2.4" />
+<text x="711" y="140" class="t-lh fnum" text-anchor="middle">2</text>
+<circle cx="291" cy="171.0" r="12" class="f-lh" opacity=".16"/>
+<line x1="169.1" y1="218" x2="169.1" y2="266" class="s-hair" stroke-width="1"/>
+<line x1="419.1" y1="218" x2="419.1" y2="266" class="s-hair" stroke-width="1"/>
+<line x1="669.1" y1="218" x2="669.1" y2="266" class="s-hair" stroke-width="1"/>
+<rect x="496.4" y="230" width="24" height="38" rx="6" class="f-rh"/>
+<rect x="175" y="226" width="24" height="42" rx="6" class="f-lh"/>
+<rect x="175" y="226" width="24" height="42" rx="6" fill="url(#hatch-dark)"/>
+<rect x="460.7" y="214" width="24" height="12" rx="5" fill="none" class="s-rh" stroke-width="2.2"/>
+<rect x="305" y="226" width="118" height="26" rx="13" class="f-chip"/>
+<text x="317" y="243.5" class="t-chip">Waiting for</text>
+<text x="387" y="243.5" class="t-chipb"><tspan class="t-rh">E4</tspan> <tspan class="t-lh">C3</tspan></text>
+<rect x="674" y="226" width="138" height="26" rx="13" class="f-chip"/>
+<path d="M688 245 c0-6 2-10 5-10 s4 3 3 6 l-1 4 z" class="f-ink2"/>
+<text x="700" y="243.5" class="t-chip">Pedal change in</text>
+<circle cx="798" cy="239" r="9" class="f-ink"/><text x="798" y="243" text-anchor="middle" class="t-count">2</text>
+<rect x="58" y="266" width="758" height="118" rx="10" class="f-kbed"/>
+<rect x="62.6" y="270" width="34.5" height="110" rx="5" class="f-wk"/>
+<rect x="98.3" y="270" width="34.5" height="110" rx="5" class="f-wk"/>
+<rect x="134" y="270" width="34.5" height="110" rx="5" class="f-wk"/>
+<rect x="169.7" y="270" width="34.5" height="110" rx="5" class="f-lh"/>
+<rect x="169.7" y="270" width="34.5" height="110" rx="5" fill="url(#hatch-dark)"/>
+<circle cx="187" cy="358" r="11" class="f-on"/>
+<text x="187" y="363.5" text-anchor="middle" class="t-lh knum">2</text>
+<rect x="205.5" y="270" width="34.5" height="110" rx="5" class="f-wk"/>
+<rect x="241.2" y="270" width="34.5" height="110" rx="5" class="f-wk"/>
+<rect x="276.9" y="270" width="34.5" height="110" rx="5" class="f-wk"/>
+<rect x="312.6" y="270" width="34.5" height="110" rx="5" class="f-wk"/>
+<rect x="348.3" y="270" width="34.5" height="110" rx="5" class="f-wk"/>
+<rect x="384" y="270" width="34.5" height="110" rx="5" class="f-wk"/>
+<rect x="419.7" y="270" width="34.5" height="110" rx="5" class="f-wk"/>
+<text x="437" y="370" text-anchor="middle" class="t-klabel">C4</text>
+<rect x="455.5" y="270" width="34.5" height="110" rx="5" class="f-wk"/>
+<rect x="457.3" y="271.8" width="30.9" height="106.4" rx="4" fill="none" class="s-rh" stroke-width="3.2"/>
+<circle cx="472.7" cy="358" r="11" fill="none" class="s-rh" stroke-width="1.6"/>
+<text x="472.7" y="363.5" text-anchor="middle" class="t-rh knum">2</text>
+<rect x="491.2" y="270" width="34.5" height="110" rx="5" class="f-rh"/>
+<circle cx="508.4" cy="358" r="11" class="f-on"/>
+<text x="508.4" y="363.5" text-anchor="middle" class="t-rh knum">3</text>
+<rect x="526.9" y="270" width="34.5" height="110" rx="5" class="f-wk"/>
+<rect x="562.6" y="270" width="34.5" height="110" rx="5" class="f-wk"/>
+<rect x="598.3" y="270" width="34.5" height="110" rx="5" class="f-wk"/>
+<rect x="634" y="270" width="34.5" height="110" rx="5" class="f-wk"/>
+<rect x="669.7" y="270" width="34.5" height="110" rx="5" class="f-wk"/>
+<text x="687" y="370" text-anchor="middle" class="t-klabel">C5</text>
+<rect x="705.5" y="270" width="34.5" height="110" rx="5" class="f-wk"/>
+<rect x="741.2" y="270" width="34.5" height="110" rx="5" class="f-wk"/>
+<rect x="776.9" y="270" width="34.5" height="110" rx="5" class="f-wk"/>
+<rect x="87.2" y="270" width="21" height="66" rx="3.5" class="f-bk"/>
+<rect x="89.7" y="328" width="16" height="5" rx="2" class="f-bkhl"/>
+<rect x="122.9" y="270" width="21" height="66" rx="3.5" class="f-bk"/>
+<rect x="125.4" y="328" width="16" height="5" rx="2" class="f-bkhl"/>
+<rect x="194.4" y="270" width="21" height="66" rx="3.5" class="f-bk"/>
+<rect x="196.9" y="328" width="16" height="5" rx="2" class="f-bkhl"/>
+<rect x="230.1" y="270" width="21" height="66" rx="3.5" class="f-bk"/>
+<rect x="232.6" y="328" width="16" height="5" rx="2" class="f-bkhl"/>
+<rect x="301.5" y="270" width="21" height="66" rx="3.5" class="f-bk"/>
+<rect x="304" y="328" width="16" height="5" rx="2" class="f-bkhl"/>
+<rect x="337.2" y="270" width="21" height="66" rx="3.5" class="f-bk"/>
+<rect x="339.7" y="328" width="16" height="5" rx="2" class="f-bkhl"/>
+<rect x="372.9" y="270" width="21" height="66" rx="3.5" class="f-bk"/>
+<rect x="375.4" y="328" width="16" height="5" rx="2" class="f-bkhl"/>
+<rect x="444.4" y="270" width="21" height="66" rx="3.5" class="f-bk"/>
+<rect x="446.9" y="328" width="16" height="5" rx="2" class="f-bkhl"/>
+<rect x="480.1" y="270" width="21" height="66" rx="3.5" class="f-bk"/>
+<rect x="482.6" y="328" width="16" height="5" rx="2" class="f-bkhl"/>
+<rect x="551.5" y="270" width="21" height="66" rx="3.5" class="f-bk"/>
+<rect x="554" y="328" width="16" height="5" rx="2" class="f-bkhl"/>
+<rect x="587.2" y="270" width="21" height="66" rx="3.5" class="f-bk"/>
+<rect x="589.7" y="328" width="16" height="5" rx="2" class="f-bkhl"/>
+<rect x="622.9" y="270" width="21" height="66" rx="3.5" class="f-bk"/>
+<rect x="625.4" y="328" width="16" height="5" rx="2" class="f-bkhl"/>
+<rect x="694.4" y="270" width="21" height="66" rx="3.5" class="f-bk"/>
+<rect x="696.9" y="328" width="16" height="5" rx="2" class="f-bkhl"/>
+<rect x="730.1" y="270" width="21" height="66" rx="3.5" class="f-bk"/>
+<rect x="732.6" y="328" width="16" height="5" rx="2" class="f-bkhl"/>
+<rect x="62" y="270" width="750" height="3" class="f-felt"/>
+<circle cx="77" cy="26" r="15" class="f-pill"/><path d="M72 21 L82 31 M82 21 L72 31" class="s-ink" stroke-width="1.8" stroke-linecap="round"/>
+<text x="102" y="23" class="t-title">Ode to Joy</text>
+<text x="102" y="38" class="t-sub">Wait · Bar 2 of 16</text>
+<rect x="232" y="11" width="64" height="30" rx="15" class="f-pill"/>
+<text x="264" y="30.5" text-anchor="middle" class="t-pill">75%</text>
+<rect x="302" y="11" width="132" height="30" rx="15" class="f-pill"/>
+<rect x="305" y="14" width="40" height="24" rx="12" class="f-pill"/>
+<rect x="346" y="14" width="46" height="24" rx="12" class="f-pillon"/>
+<text x="325" y="30.5" text-anchor="middle" class="t-pill"><tspan class="t-lh">L</tspan></text>
+<text x="369" y="30.5" text-anchor="middle" class="t-pillon">Both</text>
+<text x="413" y="30.5" text-anchor="middle" class="t-pill"><tspan class="t-rh">R</tspan></text>
+<rect x="440" y="11" width="62" height="30" rx="15" class="f-pill"/>
+<path d="M454 26 a6 5 0 0 1 6 -5 h6 l-2 -2.4 M470 26 a6 5 0 0 1 -6 5 h-6 l2 2.4" class="s-ink2" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="478" y="30.5" class="t-pill">Off</text>
+<rect x="508" y="11" width="62" height="30" rx="15" class="f-pill"/>
+<circle cx="521.0" cy="26" r="2.3" class="f-ink"/>
+<circle cx="527.5" cy="26" r="2.3" class="f-ink3"/>
+<circle cx="534.0" cy="26" r="2.3" class="f-ink3"/>
+<circle cx="540.5" cy="26" r="2.3" class="f-ink3"/>
+<text x="548" y="30.5" class="t-pill">1</text>
+<rect x="576" y="11" width="76" height="30" rx="15" class="f-pill"/>
+<circle cx="591" cy="26" r="6.5" fill="none" class="s-ink2" stroke-width="1.5"/><text x="591" y="29.6" text-anchor="middle" class="t-micro">3</text>
+<text x="602" y="30.5" class="t-pill">Fingers</text>
+<rect x="696" y="11" width="116" height="30" rx="15" class="f-pill"/>
+<g transform="translate(712 26)" fill="none" class="s-ink2" stroke-width="1.6" stroke-linecap="round"><rect x="-3.2" y="-7" width="6.4" height="10" rx="3.2"/><path d="M-6 0 a6 6 0 0 0 12 0 M0 6 V8.5"/></g>
+<rect x="724" y="23.5" width="3" height="5" rx="1.5" class="f-ink3"/>
+<rect x="729" y="21.5" width="3" height="9" rx="1.5" class="f-meter"/>
+<rect x="734" y="19.5" width="3" height="13" rx="1.5" class="f-meter"/>
+<rect x="739" y="18" width="3" height="16" rx="1.5" class="f-meter"/>
+<rect x="744" y="20.5" width="3" height="11" rx="1.5" class="f-meter"/>
+<rect x="749" y="22.5" width="3" height="7" rx="1.5" class="f-meter"/>
+<text x="758" y="31" class="t-heard">E4</text>
+<circle cx="796" cy="26" r="3.2" class="f-ok"/>
+<rect x="11" y="138.0" width="36" height="126" rx="18" fill="#000"/>
+<rect x="370.0" y="393" width="134" height="5" rx="2.5" class="f-homeind"/>
+</g>
+</svg>
+<figcaption>Play · Wait mode · Dark — same layout; staff lines and keys keep high contrast and white keys are dimmed to about 85% so they don't glare in a dim room</figcaption>
+</figure>
+
+<div class="grid2">
+<div class="card">
+<h3 style="margin-top:0">Reading the screen at 70 cm</h3>
+<ul>
+<li><b>Three bands, three jobs.</b> Read (sheet), anticipate (falling), act (keys). Hierarchy comes from size and contrast, not decoration.</li>
+<li><b>One focal line.</b> The ink playhead and the soft halo on the current notes are the only emphasis on the sheet.</li>
+<li><b>“Waiting for E4 C3”</b> chip next to the playhead. In Wait mode this tells you why the music has stopped, in hand colours.</li>
+<li><b>Past is tinted</b> (left of the playhead), so the eyes go right.</li>
+<li><b>Sticky clefs.</b> The clefs stay pinned while the bars scroll underneath.</li>
+</ul>
+</div>
+<div class="card">
+<h3 style="margin-top:0">Controls are quiet on purpose</h3>
+<ul>
+<li>The top bar is neutral and small. You set it before playing and don't touch it during a run.</li>
+<li>Hands toggle: the L and R letters use the hand colours, so the toggle also works as a legend.</li>
+<li>Mic meter: six level bars, the note name it hears, and a green dot when the pitch is confident. If it shows nothing while you play, you know straight away that detection is the problem.</li>
+<li>Pedal: a lane under the bass staff (a bar per press, a notch per change) and a countdown chip by the keys.</li>
+</ul>
+</div>
+</div>
+
+<h2>3 · Home</h2>
+<figure class="device light">
+<svg viewBox="-13 -13 900 428" width="900" height="428" role="img" aria-label="Home · Light — today's workout first, one big Continue, streak and progress on the side">
+<defs>
+<pattern id="hatch-light" patternUnits="userSpaceOnUse" width="7" height="7" patternTransform="rotate(45)"><rect width="2.4" height="7" class="f-hatch"/></pattern>
+<clipPath id="fallclip-light"><rect x="62" y="218" width="750" height="48"/></clipPath>
+<clipPath id="screen-light"><rect width="874" height="402" rx="44"/></clipPath>
+</defs>
+<rect x="-13" y="-13" width="900" height="428" rx="56" class="f-bezel"/>
+<rect x="-11" y="-11" width="896" height="424" rx="54" fill="none" class="s-rim" stroke-width="1.5"/>
+<g clip-path="url(#screen-light)">
+<rect width="874" height="402" class="f-bg"/>
+<text x="62" y="36" class="t-h1">Good evening</text>
+<rect x="318" y="15" width="43.6" height="30" rx="15" class="f-pillon"/>
+<text x="339.8" y="34.5" text-anchor="middle" class="t-pillon">Home</text>
+<rect x="367.6" y="15" width="58.4" height="30" rx="15" class="f-pill0"/>
+<text x="396.8" y="34.5" text-anchor="middle" class="t-pill">Course</text>
+<rect x="432" y="15" width="65.8" height="30" rx="15" class="f-pill0"/>
+<text x="464.9" y="34.5" text-anchor="middle" class="t-pill">Library</text>
+<rect x="503.8" y="15" width="58.4" height="30" rx="15" class="f-pill0"/>
+<text x="533" y="34.5" text-anchor="middle" class="t-pill">Theory</text>
+<rect x="568.2" y="15" width="88" height="30" rx="15" class="f-pill0"/>
+<text x="612.2" y="34.5" text-anchor="middle" class="t-pill">Recordings</text>
+<circle cx="797" cy="30" r="15" class="f-pill"/>
+<circle cx="797" cy="30" r="5.5" fill="none" class="s-ink2" stroke-width="1.8"/><circle cx="797" cy="30" r="9" fill="none" class="s-ink2" stroke-width="2.4" stroke-dasharray="2.6 2.1"/>
+<rect x="62" y="60" width="472" height="320" rx="20" class="f-surf"/>
+<text x="84" y="94" class="t-eyebrow">TODAY’S WORKOUT · 12 MIN</text>
+<text x="84" y="124" class="t-h2">Ode to Joy, both hands</text>
+<text x="84" y="146" class="t-sub2">Level 1 · Piece 4 · Wait mode, then Practice at 75%</text>
+<rect x="84" y="172" width="428" height="40" rx="12" class="f-row"/>
+<g transform="translate(106 192)"><circle r="9" class="f-ok"/><path d="M-4 0 L-1 3 L4 -3" class="s-on" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></g>
+<text x="126" y="197" class="t-rowdone">Warm-up: C five-finger scale</text>
+<text x="498" y="197" text-anchor="end" class="t-sub2">3 min</text>
+<rect x="84" y="218" width="428" height="40" rx="12" class="f-row"/>
+<g transform="translate(106 238)"><circle r="9" class="f-ok"/><path d="M-4 0 L-1 3 L4 -3" class="s-on" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></g>
+<text x="126" y="243" class="t-rowdone">Theory: thirds on the staff</text>
+<text x="498" y="243" text-anchor="end" class="t-sub2">4 min</text>
+<rect x="84" y="264" width="428" height="40" rx="12" class="f-rowon"/>
+<circle cx="106" cy="284" r="9" fill="none" class="s-rh" stroke-width="2.2"/><circle cx="106" cy="284" r="3.6" class="f-rh"/>
+<text x="126" y="289" class="t-row">Ode to Joy · Wait mode</text>
+<text x="498" y="289" text-anchor="end" class="t-sub2">5 min</text>
+<rect x="84" y="314" width="428" height="48" rx="24" class="f-cta"/>
+<path d="M210.0 330 l12 8 l-12 8 z" class="f-on"/>
+<text x="306.0" y="344.5" text-anchor="middle" class="t-cta">Continue · bar 2</text>
+<rect x="548" y="60" width="264" height="118" rx="20" class="f-surf"/>
+<text x="566" y="88" class="t-eyebrow">STREAK</text>
+<text x="566" y="124" class="t-big">12</text><text x="614" y="124" class="t-sub2">days</text>
+<text x="794" y="88" text-anchor="end" class="t-sub2">1 freeze left</text>
+<circle cx="572" cy="152" r="10" class="f-ok"/><path d="M568 152 l3 3 l5 -5.5" class="s-on" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="608" cy="152" r="10" class="f-ok"/><path d="M604 152 l3 3 l5 -5.5" class="s-on" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="644" cy="152" r="10" fill="none" class="s-rh" stroke-width="2.2"/><text x="644" y="156" text-anchor="middle" class="t-dayon">W</text>
+<circle cx="680" cy="152" r="10" class="f-row"/><text x="680" y="156" text-anchor="middle" class="t-day">T</text>
+<circle cx="716" cy="152" r="10" class="f-row"/><text x="716" y="156" text-anchor="middle" class="t-day">F</text>
+<circle cx="752" cy="152" r="10" class="f-row"/><text x="752" y="156" text-anchor="middle" class="t-day">S</text>
+<circle cx="788" cy="152" r="10" class="f-row"/><text x="788" y="156" text-anchor="middle" class="t-day">S</text>
+<rect x="548" y="188" width="264" height="74" rx="20" class="f-surf"/>
+<text x="566" y="214" class="t-eyebrow">LEVEL 4</text>
+<text x="794" y="214" text-anchor="end" class="t-sub2">340 / 500 XP</text>
+<rect x="566" y="230" width="228" height="10" rx="5" class="f-row"/>
+<rect x="566" y="230" width="155" height="10" rx="5" class="f-ink"/>
+<text x="566" y="254" class="t-micro2">XP shows progress; stars unlock the course</text>
+<rect x="548" y="272" width="264" height="108" rx="20" class="f-surf"/>
+<text x="566" y="298" class="t-eyebrow">LAST RUN · LITTLE LAMB</text>
+<text x="566" y="332" class="t-big2">91%</text>
+<path transform="translate(652 324)" d="M0 -9 L2.6 -3 L9 -2.8 L4 1.4 L5.6 8 L0 4.4 L-5.6 8 L-4 1.4 L-9 -2.8 L-2.6 -3 Z" class="f-star" />
+<path transform="translate(674 324)" d="M0 -9 L2.6 -3 L9 -2.8 L4 1.4 L5.6 8 L0 4.4 L-5.6 8 L-4 1.4 L-9 -2.8 L-2.6 -3 Z" class="f-star" />
+<path transform="translate(696 324)" d="M0 -9 L2.6 -3 L9 -2.8 L4 1.4 L5.6 8 L0 4.4 L-5.6 8 L-4 1.4 L-9 -2.8 L-2.6 -3 Z" class="s-staroff" fill="none" stroke-width="1.6"/>
+<text x="794" y="331" text-anchor="end" class="t-sub2">timing +18 ms</text>
+<rect x="566" y="348" width="16" height="16" rx="4" class="f-ok"/>
+<rect x="585" y="348" width="16" height="16" rx="4" class="f-ok"/>
+<rect x="604" y="348" width="16" height="16" rx="4" class="f-good"/>
+<rect x="623" y="348" width="16" height="16" rx="4" class="f-ok"/>
+<rect x="642" y="348" width="16" height="16" rx="4" class="f-late"/>
+<rect x="661" y="348" width="16" height="16" rx="4" class="f-ok"/>
+<rect x="680" y="348" width="16" height="16" rx="4" class="f-ok"/>
+<rect x="699" y="348" width="16" height="16" rx="4" class="f-wrong"/>
+<rect x="718" y="348" width="16" height="16" rx="4" class="f-ok"/>
+<rect x="737" y="348" width="16" height="16" rx="4" class="f-ok"/>
+<rect x="756" y="348" width="16" height="16" rx="4" class="f-good"/>
+<rect x="775" y="348" width="16" height="16" rx="4" class="f-ok"/>
+<text x="707" y="360" text-anchor="middle" class="t-heatx">×</text>
+<text x="650" y="360" text-anchor="middle" class="t-heatl">›</text>
+<rect x="11" y="138.0" width="36" height="126" rx="18" fill="#000"/>
+<rect x="370.0" y="393" width="134" height="5" rx="2.5" class="f-homeind"/>
+</g>
+</svg>
+<figcaption>Home · Light — today's workout first, one big Continue, streak and progress on the side</figcaption>
+</figure>
+<p style="font-size:14px;color:#4A5361">The phone is already on the stand, so the main action has to be one large target you can reach easily: <b>Continue · bar 2</b>. The workout list shows that two of three steps are done. The last-run card reuses the per-bar heat strip from Results (each bar has a glyph as well as a colour), so the player starts the session knowing where it went wrong last time.</p>
+
+<h2>4 · Rationale</h2>
+<div class="grid2">
+<div class="card">
+<h3 style="margin-top:0">Why Quiet Stand fits</h3>
+<ul>
+<li><b>Distance.</b> At 60–80 cm, contrast and size matter more than detail. Ink staff on paper white (and the inverse in dark mode), 10 pt staff spaces and 14 pt heavy finger numbers on keys.</li>
+<li><b>Divided attention.</b> Your hands are busy and your eyes keep moving between the page and the keys. Every colour has one meaning and all chrome is neutral, so a quick glance is enough.</li>
+<li><b>Accessibility.</b> No verdict depends on hue alone. The two hands differ by hatch and staff, and verdicts differ by glyph. Dark mode suits evening practice next to a piano lamp.</li>
+<li><b>Calm builds habit.</b> No confetti or busy textures, so a wrong note looks like information rather than a failure. That matches the daily-streak, short-workout model.</li>
+</ul>
+</div>
+<div class="card">
+<h3 style="margin-top:0">Trade-offs</h3>
+<ul>
+<li>The spec says Wait mode shows notes grey until played. This mockup keeps the hand colours on unplayed notes, as the brief asks. A setting could switch to “grey until played” for the reading course.</li>
+<li>Good (light green) is close in lightness to Late (yellow), so the arrow glyph is required, not optional.</li>
+<li>The falling lane is only 48 pt tall in Wait mode. In Game mode the sheet shrinks and the lane grows.</li>
+</ul>
+</div>
+</div>
+
+<h2>SwiftUI build notes</h2>
+<div class="grid2">
+<div class="card">
+<ul>
+<li><b>Tokens:</b> put them in an Asset Catalog with Any/Dark appearances (<code>Color("rh")</code> …), wrapped in a <code>Theme</code> enum. Use no raw hex in views.</li>
+<li><b>Layout:</b> <code>.persistentSystemOverlays(.hidden)</code>, landscape only in Info.plist, and a root <code>GeometryReader</code> that splits the height into fixed ratios (0.41 / 0.12 / 0.28 + controls). Respect <code>safeAreaInsets</code>.</li>
+<li><b>Sheet:</b> one <code>Canvas</code> driven by <code>TimelineView(.animation)</code>. Scroll offset = transport time × pt-per-beat. Draw note heads from SMuFL glyphs with <code>context.draw(Text)</code>. Keep the clefs in a separate pinned layer.</li>
+<li><b>Keyboard:</b> a <code>Canvas</code> as well (21 white keys, 15 black). The lit and outlined keys come from the transport's next and next+1 events. Fill the left hand with an <code>ImagePaint</code> hatch.</li>
+</ul>
+</div>
+<div class="card">
+<ul>
+<li><b>Verdict glyphs:</b> a tiny <code>Shape</code> per verdict, the same set on the staff, the keys and the Results heat strip.</li>
+<li><b>Mic meter:</b> an <code>@Observable</code> <code>InputMonitor</code> updated at 30 Hz with throttled publishing, so the meter never re-renders the sheet.</li>
+<li><b>Motion:</b> verdict colour cross-fades in 120 ms and the halo pulses once on arrival. Honour Reduce Motion (no pulse, hard swap).</li>
+<li><b>Accessibility:</b> Increase Contrast raises the hatch opacity to 0.5 and thickens staff lines to 1.4 pt. Dynamic Type scales only the chrome; the music scales through a separate “staff size” setting.</li>
+<li><b>Idle timer:</b> <code>isIdleTimerDisabled = true</code> while the play screen is visible.</li>
+</ul>
+</div>
+</div>
+</main>
+</body>
+</html>

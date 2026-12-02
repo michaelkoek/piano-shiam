@@ -1,0 +1,257 @@
+{
+ "id": "ode-to-joy",
+ "title": "Ode to Joy",
+ "composer": "Ludwig van Beethoven",
+ "license": "public-domain",
+ "genre": "classical",
+ "level": 1,
+ "skills": [
+  "right-hand",
+  "c-position",
+  "steps"
+ ],
+ "micFriendly": "high",
+ "bpm": 100,
+ "timeSignature": [
+  4,
+  4
+ ],
+ "keySignature": "C",
+ "tracks": [
+  {
+   "hand": "R",
+   "notes": [
+    {
+     "midi": 64,
+     "start": 0.0,
+     "dur": 1,
+     "finger": 3
+    },
+    {
+     "midi": 64,
+     "start": 1.0,
+     "dur": 1,
+     "finger": 3
+    },
+    {
+     "midi": 65,
+     "start": 2.0,
+     "dur": 1,
+     "finger": 4
+    },
+    {
+     "midi": 67,
+     "start": 3.0,
+     "dur": 1,
+     "finger": 5
+    },
+    {
+     "midi": 67,
+     "start": 4.0,
+     "dur": 1,
+     "finger": 5
+    },
+    {
+     "midi": 65,
+     "start": 5.0,
+     "dur": 1,
+     "finger": 4
+    },
+    {
+     "midi": 64,
+     "start": 6.0,
+     "dur": 1,
+     "finger": 3
+    },
+    {
+     "midi": 62,
+     "start": 7.0,
+     "dur": 1,
+     "finger": 2
+    },
+    {
+     "midi": 60,
+     "start": 8.0,
+     "dur": 1,
+     "finger": 1
+    },
+    {
+     "midi": 60,
+     "start": 9.0,
+     "dur": 1,
+     "finger": 1
+    },
+    {
+     "midi": 62,
+     "start": 10.0,
+     "dur": 1,
+     "finger": 2
+    },
+    {
+     "midi": 64,
+     "start": 11.0,
+     "dur": 1,
+     "finger": 3
+    },
+    {
+     "midi": 64,
+     "start": 12.0,
+     "dur": 1.5,
+     "finger": 3
+    },
+    {
+     "midi": 62,
+     "start": 13.5,
+     "dur": 0.5,
+     "finger": 2
+    },
+    {
+     "midi": 62,
+     "start": 14.0,
+     "dur": 2,
+     "finger": 2
+    },
+    {
+     "midi": 64,
+     "start": 16.0,
+     "dur": 1,
+     "finger": 3
+    },
+    {
+     "midi": 64,
+     "start": 17.0,
+     "dur": 1,
+     "finger": 3
+    },
+    {
+     "midi": 65,
+     "start": 18.0,
+     "dur": 1,
+     "finger": 4
+    },
+    {
+     "midi": 67,
+     "start": 19.0,
+     "dur": 1,
+     "finger": 5
+    },
+    {
+     "midi": 67,
+     "start": 20.0,
+     "dur": 1,
+     "finger": 5
+    },
+    {
+     "midi": 65,
+     "start": 21.0,
+     "dur": 1,
+     "finger": 4
+    },
+    {
+     "midi": 64,
+     "start": 22.0,
+     "dur": 1,
+     "finger": 3
+    },
+    {
+     "midi": 62,
+     "start": 23.0,
+     "dur": 1,
+     "finger": 2
+    },
+    {
+     "midi": 60,
+     "start": 24.0,
+     "dur": 1,
+     "finger": 1
+    },
+    {
+     "midi": 60,
+     "start": 25.0,
+     "dur": 1,
+     "finger": 1
+    },
+    {
+     "midi": 62,
+     "start": 26.0,
+     "dur": 1,
+     "finger": 2
+    },
+    {
+     "midi": 64,
+     "start": 27.0,
+     "dur": 1,
+     "finger": 3
+    },
+    {
+     "midi": 62,
+     "start": 28.0,
+     "dur": 1.5,
+     "finger": 2
+    },
+    {
+     "midi": 60,
+     "start": 29.5,
+     "dur": 0.5,
+     "finger": 1
+    },
+    {
+     "midi": 60,
+     "start": 30.0,
+     "dur": 2,
+     "finger": 1
+    }
+   ]
+  }
+ ],
+ "chords": [
+  {
+   "beat": 0,
+   "symbol": "C"
+  },
+  {
+   "beat": 4,
+   "symbol": "G"
+  },
+  {
+   "beat": 8,
+   "symbol": "C"
+  },
+  {
+   "beat": 12,
+   "symbol": "G"
+  },
+  {
+   "beat": 16,
+   "symbol": "C"
+  },
+  {
+   "beat": 20,
+   "symbol": "G"
+  },
+  {
+   "beat": 24,
+   "symbol": "C"
+  },
+  {
+   "beat": 28,
+   "symbol": "G"
+  },
+  {
+   "beat": 30,
+   "symbol": "C"
+  }
+ ],
+ "sections": [
+  {
+   "name": "A",
+   "fromBeat": 0,
+   "toBeat": 16
+  },
+  {
+   "name": "A'",
+   "fromBeat": 16,
+   "toBeat": 32
+  }
+ ]
+}

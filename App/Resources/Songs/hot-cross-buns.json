@@ -1,0 +1,136 @@
+{
+ "id": "hot-cross-buns",
+ "title": "Hot Cross Buns",
+ "composer": "Traditional",
+ "license": "public-domain",
+ "genre": "traditional",
+ "level": 1,
+ "skills": [
+  "right-hand",
+  "c-position",
+  "repeated-notes"
+ ],
+ "micFriendly": "high",
+ "bpm": 90,
+ "timeSignature": [
+  4,
+  4
+ ],
+ "keySignature": "C",
+ "tracks": [
+  {
+   "hand": "R",
+   "notes": [
+    {
+     "midi": 64,
+     "start": 0.0,
+     "dur": 1,
+     "finger": 3
+    },
+    {
+     "midi": 62,
+     "start": 1.0,
+     "dur": 1,
+     "finger": 2
+    },
+    {
+     "midi": 60,
+     "start": 2.0,
+     "dur": 2,
+     "finger": 1
+    },
+    {
+     "midi": 64,
+     "start": 4.0,
+     "dur": 1,
+     "finger": 3
+    },
+    {
+     "midi": 62,
+     "start": 5.0,
+     "dur": 1,
+     "finger": 2
+    },
+    {
+     "midi": 60,
+     "start": 6.0,
+     "dur": 2,
+     "finger": 1
+    },
+    {
+     "midi": 60,
+     "start": 8.0,
+     "dur": 0.5,
+     "finger": 1
+    },
+    {
+     "midi": 60,
+     "start": 8.5,
+     "dur": 0.5,
+     "finger": 1
+    },
+    {
+     "midi": 60,
+     "start": 9.0,
+     "dur": 0.5,
+     "finger": 1
+    },
+    {
+     "midi": 60,
+     "start": 9.5,
+     "dur": 0.5,
+     "finger": 1
+    },
+    {
+     "midi": 62,
+     "start": 10.0,
+     "dur": 0.5,
+     "finger": 2
+    },
+    {
+     "midi": 62,
+     "start": 10.5,
+     "dur": 0.5,
+     "finger": 2
+    },
+    {
+     "midi": 62,
+     "start": 11.0,
+     "dur": 0.5,
+     "finger": 2
+    },
+    {
+     "midi": 62,
+     "start": 11.5,
+     "dur": 0.5,
+     "finger": 2
+    },
+    {
+     "midi": 64,
+     "start": 12.0,
+     "dur": 1,
+     "finger": 3
+    },
+    {
+     "midi": 62,
+     "start": 13.0,
+     "dur": 1,
+     "finger": 2
+    },
+    {
+     "midi": 60,
+     "start": 14.0,
+     "dur": 2,
+     "finger": 1
+    }
+   ]
+  }
+ ],
+ "sections": [
+  {
+   "name": "A",
+   "fromBeat": 0,
+   "toBeat": 16
+  }
+ ]
+}

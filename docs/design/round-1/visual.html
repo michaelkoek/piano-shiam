@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nocturne — Simple Piano visual direction (round 1)</title>
+<style>
+/* ============ THEME TOKENS ============ */
+.t-light{
+  --paper:#FAF5EB; --sheet:#FFFDF7; --fall:#F2EADB; --card:#FFFFFF;
+  --ink:#241C17; --ink2:#6B5D51; --ink3:#A6978A; --line:#E4D8C6; --staff:#3A2F27;
+  --brass:#B07A35; --brassSoft:#F4E5C9; --walnut:#2E211A;
+  --rh:#2563EB; --rhSoft:#E1E9FD; --lh:#8B3FD9; --lhSoft:#F0E4FC;
+  --perfect:#15A34A; --good:#8BC34A; --late:#E8A800; --wrong:#DC2B26; --miss:#A0968C;
+  --keyW:#FFFDF8; --keyEdge:#D9CEBE; --keyB:#1E1714; --felt:#7A2B34; --wood:#3A281E;
+  --playhead:#241C17; --shadow:rgba(60,40,20,.10);
+}
+.t-dark{
+  --paper:#14100D; --sheet:#1C1713; --fall:#100C0A; --card:#251E19;
+  --ink:#F3EADB; --ink2:#BBAC9A; --ink3:#7A6D61; --line:#3A3029; --staff:#D9CDBB;
+  --brass:#D9A55B; --brassSoft:#3A2C1A; --walnut:#0E0B09;
+  --rh:#5B8CFF; --rhSoft:#1C2948; --lh:#B37CF4; --lhSoft:#2D2141;
+  --perfect:#34D17A; --good:#B4E36B; --late:#FFC93D; --wrong:#FF5A4E; --miss:#776C63;
+  --keyW:#EEE5D5; --keyEdge:#B9AD9C; --keyB:#0A0807; --felt:#5E2028; --wood:#0C0907;
+  --playhead:#F3EADB; --shadow:rgba(0,0,0,.35);
+}
+
+/* ============ PAGE ============ */
+:root{
+  --serif: "New York", ui-serif, "Iowan Old Style", "Palatino", Georgia, serif;
+  --sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Arial, sans-serif;
+  --round: ui-rounded, "SF Pro Rounded", system-ui, -apple-system, "Helvetica Neue", sans-serif;
+  --mono: ui-monospace, "SF Mono", Menlo, monospace;
+}
+*{box-sizing:border-box}
+body{margin:0;background:#EFE7D8;color:#241C17;font-family:var(--sans);-webkit-font-smoothing:antialiased}
+.page{max-width:1000px;margin:0 auto;padding:56px 32px 96px}
+.hero{display:grid;grid-template-columns:1fr auto;gap:24px;align-items:end;border-bottom:1px solid #D7C9B3;padding-bottom:28px;margin-bottom:40px}
+.hero .eyebrow{font:600 11px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:#B07A35}
+.hero h1{font:600 64px/1 var(--serif);margin:12px 0 10px;letter-spacing:-.02em}
+.hero h1 em{font-style:italic;font-weight:400;color:#B07A35}
+.hero p{font:17px/1.5 var(--serif);color:#5C4F44;max-width:620px;margin:0}
+.hero .mark{width:120px;height:120px}
+h2{font:600 28px/1.15 var(--serif);margin:64px 0 6px;letter-spacing:-.01em}
+h2 small{display:block;font:600 11px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:#B07A35;margin-bottom:10px}
+.lede{font:15px/1.55 var(--serif);color:#5C4F44;margin:0 0 24px;max-width:720px}
+h3{font:600 12px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:#6B5D51;margin:32px 0 12px}
+.grid{display:grid;gap:12px}
+.g2{grid-template-columns:repeat(2,1fr)} .g3{grid-template-columns:repeat(3,1fr)} .g4{grid-template-columns:repeat(4,1fr)} .g6{grid-template-columns:repeat(6,1fr)}
+.sw{background:#FFFDF8;border:1px solid #E4D8C6;border-radius:14px;overflow:hidden}
+.sw .chips{display:grid;grid-template-columns:1fr 1fr;height:64px}
+.sw .chips div{display:flex;align-items:flex-end;padding:6px 8px;font:600 9px/1 var(--mono);letter-spacing:.02em}
+.sw .meta{padding:9px 10px 10px}
+.sw .meta b{display:block;font:600 13px/1.2 var(--sans)}
+.sw .meta span{font:11px/1.35 var(--sans);color:#7A6B5E}
+.card{background:#FFFDF8;border:1px solid #E4D8C6;border-radius:16px;padding:18px 20px}
+.type-row{display:grid;grid-template-columns:150px 1fr;align-items:baseline;gap:16px;padding:10px 0;border-bottom:1px solid #EFE5D5}
+.type-row:last-child{border:0}
+.type-row code{font:11px/1.3 var(--mono);color:#8A7B6D}
+.legend{display:flex;gap:18px;flex-wrap:wrap;align-items:center}
+.legend figure{margin:0;text-align:center;font:11px/1.3 var(--sans);color:#6B5D51}
+.legend figure svg{display:block;margin:0 auto 6px}
+.notes p,.notes li{font:15px/1.6 var(--serif);color:#3E332B}
+.notes ul{padding-left:20px}
+pre{background:#241C17;color:#F3EADB;border-radius:14px;padding:16px 18px;font:12px/1.55 var(--mono);overflow:auto}
+pre .c{color:#9C8E7E} pre .k{color:#D9A55B}
+.stage{display:flex;flex-direction:column;align-items:center;gap:14px;margin:18px 0 8px}
+.caption{font:12px/1.4 var(--sans);color:#7A6B5E;letter-spacing:.02em}
+
+/* ============ PHONE FRAME (iPhone 16 Pro, landscape 874x402) ============ */
+.phone{position:relative;padding:11px;border-radius:62px;
+  background:linear-gradient(135deg,#8C857C,#4C4741 30%,#6E675F 60%,#3B3732);
+  box-shadow:0 1px 0 1px rgba(255,255,255,.25) inset,0 30px 60px -20px rgba(40,25,10,.45),0 10px 20px -10px rgba(40,25,10,.3)}
+.phone::before{content:"";position:absolute;inset:4px;border-radius:58px;background:#0A0908}
+.screen{position:relative;width:874px;height:402px;border-radius:52px;overflow:hidden;background:var(--paper);color:var(--ink);font-family:var(--sans)}
+.island{position:absolute;left:11px;top:50%;width:36px;height:124px;margin-top:-62px;border-radius:18px;background:#000;z-index:20}
+.btn-side{position:absolute;background:#5A544D;border-radius:2px}
+.screen svg{display:block}
+
+@keyframes wait{0%,100%{opacity:.10}50%{opacity:.22}}
+@keyframes halo{0%,100%{opacity:.18}50%{opacity:.34}}
+.pulse{animation:wait 1.6s ease-in-out infinite}
+.halo{animation:halo 1.6s ease-in-out infinite}
+
+/* ============ HOME SCREEN ============ */
+.home{position:absolute;inset:0;padding:14px 62px 22px;display:flex;flex-direction:column;gap:12px}
+.home header{display:flex;align-items:center;height:34px}
+.wordmark{display:flex;align-items:center;gap:8px;font:italic 500 20px/1 var(--serif);letter-spacing:-.01em}
+.tabs{display:flex;gap:2px;margin:0 auto;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:3px}
+.tabs span{font:500 12.5px/1 var(--sans);padding:8px 13px;border-radius:14px;color:var(--ink2)}
+.tabs span.on{background:var(--ink);color:var(--paper);font-weight:600}
+.avatar{display:flex;align-items:center;gap:8px;font:600 12px/1 var(--sans);color:var(--ink2)}
+.body{flex:1;display:grid;grid-template-columns:332px 1fr 196px;gap:12px;min-height:0}
+.workout{background:var(--walnut);color:#F6ECDC;border-radius:22px;padding:18px 20px 16px;display:flex;flex-direction:column;position:relative;overflow:hidden}
+.workout .eb{font:600 10px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:#D9A55B}
+.workout h4{font:600 25px/1.05 var(--serif);margin:8px 0 12px;letter-spacing:-.01em}
+.step{display:grid;grid-template-columns:24px 1fr auto;gap:10px;align-items:center;padding:7px 0;border-top:1px solid rgba(246,236,220,.10)}
+.step i{width:22px;height:22px;border-radius:11px;display:grid;place-items:center;font:700 11px/1 var(--round);font-style:normal}
+.step b{display:block;font:600 13px/1.2 var(--sans)}
+.step span{font:11.5px/1.3 var(--sans);color:#B8A892}
+.step em{font:600 11px/1 var(--round);font-style:normal;color:#B8A892}
+.cta{margin-top:auto;display:flex;align-items:center;justify-content:space-between;background:#D9A55B;color:#22170F;border-radius:16px;padding:11px 14px 11px 16px}
+.cta b{font:700 15px/1.1 var(--sans)} .cta span{display:block;font:500 11px/1.3 var(--sans);opacity:.75}
+.cta .play{width:34px;height:34px;border-radius:17px;background:#22170F;display:grid;place-items:center}
+.col{display:flex;flex-direction:column;gap:10px;min-height:0}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:12px 16px;box-shadow:0 6px 16px -10px var(--shadow)}
+.tile .eb{font:600 10px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--ink3)}
+.streak{display:flex;align-items:flex-end;gap:10px;margin:6px 0 8px}
+.streak .n{font:600 46px/.85 var(--serif);letter-spacing:-.03em}
+.streak .l{font:500 13px/1.25 var(--sans);color:var(--ink2);padding-bottom:4px}
+.week{display:flex;gap:6px}
+.week div{flex:1;text-align:center;font:600 9.5px/1 var(--sans);color:var(--ink3)}
+.week div i{display:block;height:16px;border-radius:7px;margin-bottom:5px;background:var(--paper);border:1px solid var(--line)}
+.week div.d i{background:var(--brass);border-color:var(--brass)}
+.week div.t i{background:var(--paper);border:2px dashed var(--brass)}
+.week div.f i{background:#DCEBF7;border-color:#B9D4EA}
+.xp{display:flex;align-items:center;gap:12px}
+.bar{height:8px;border-radius:4px;background:var(--paper);border:1px solid var(--line);overflow:hidden;margin-top:6px}
+.bar i{display:block;height:100%;width:68%;background:linear-gradient(90deg,var(--brass),#D9A55B);border-radius:4px}
+.song h5{font:600 18px/1.1 var(--serif);margin:8px 0 2px}
+.song .s{font:12px/1.3 var(--sans);color:var(--ink2)}
+.stars{display:flex;gap:3px;margin:8px 0}
+.heat{display:grid;grid-template-columns:repeat(8,1fr);gap:3px;margin-top:4px}
+.heat i{height:14px;border-radius:3px}
+.mini{font:11px/1.3 var(--sans);color:var(--ink3);margin-top:6px;display:flex;justify-content:space-between}
+</style>
+</head>
+<body>
+<div class="page">
+
+<!-- ================= HERO ================= -->
+<section class="hero">
+  <div>
+    <div class="eyebrow">Simple Piano · Visual direction · Round 1</div>
+    <h1>Nocturne <em>— ivory, ink &amp; brass</em></h1>
+    <p>A warm, crafted look borrowed from the instrument itself: ivory paper, engraved black ink, a walnut keybed with the red felt strip, and a single brass accent for chrome. Colour is reserved for meaning — blue and purple for hands, green-to-red for verdicts — so the eye at 70&nbsp;cm only ever chases what matters.</p>
+  </div>
+  <svg class="mark" viewBox="0 0 120 120" aria-hidden="true">
+    <rect x="4" y="4" width="112" height="112" rx="28" fill="#2E211A"/>
+    <rect x="22" y="30" width="76" height="62" rx="8" fill="#FAF5EB"/>
+    <rect x="22" y="30" width="76" height="5" fill="#7A2B34"/>
+    <g stroke="#D9CEBE" stroke-width="1.2"><line x1="41" y1="35" x2="41" y2="92"/><line x1="60" y1="35" x2="60" y2="92"/><line x1="79" y1="35" x2="79" y2="92"/></g>
+    <rect x="34" y="35" width="12" height="32" rx="2.5" fill="#241C17"/>
+    <rect x="73" y="35" width="12" height="32" rx="2.5" fill="#241C17"/>
+    <rect x="43" y="35" width="15" height="57" rx="3" fill="#2563EB" opacity=".95"/>
+    <circle cx="50.5" cy="81" r="5.5" fill="#fff"/><text x="50.5" y="84.5" font-family="ui-rounded,system-ui,-apple-system,sans-serif" font-weight="800" font-size="9" text-anchor="middle" fill="#2563EB">3</text>
+    <path d="M86 22 l4 -6 l4 6 z" fill="#D9A55B"/>
+  </svg>
+</section>
+
+<!-- ================= 1. TOKENS ================= -->
+<h2><small>01 · Style tokens</small>The palette</h2>
+<p class="lede">Every swatch shows <b>light</b> (left) and <b>dark</b> (right). Chrome stays in warm neutrals and brass; the six semantic colours never appear as decoration, so a coloured note head always means something.</p>
+
+<h3>Brand &amp; surfaces</h3>
+<div class="grid g4" id="sw-brand"></div>
+<h3>Hands (before a note is judged)</h3>
+<div class="grid g4" id="sw-hands"></div>
+<h3>Verdicts (replace the hand colour once judged)</h3>
+<div class="grid g6" id="sw-verdict"></div>
+
+<h3>Verdict glyphs — colour is never the only signal</h3>
+<div class="card">
+  <div class="legend" id="legend"></div>
+</div>
+
+<h3>Type scale</h3>
+<div class="card">
+  <div class="type-row"><code>Display · New York 600<br>28 / 32 · −1%</code><span style="font:600 28px/1.15 var(--serif)">Today’s workout</span></div>
+  <div class="type-row"><code>Title · New York 600<br>18 / 22</code><span style="font:600 18px/1.2 var(--serif)">Mary Had a Little Lamb</span></div>
+  <div class="type-row"><code>Headline · SF Pro 600<br>15 / 20</code><span style="font:600 15px/1.3 var(--sans)">Continue · Wait mode</span></div>
+  <div class="type-row"><code>Body · SF Pro 400<br>13 / 18</code><span style="font:13px/1.4 var(--sans)">Play each note when it lights up. The music waits for you.</span></div>
+  <div class="type-row"><code>Eyebrow · SF Pro 600<br>10 / 12 · +16% caps</code><span style="font:600 10px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:#B07A35">Wait · Bar 2 of 8</span></div>
+  <div class="type-row"><code>Numerals · SF Rounded 700<br>finger 11–13 · readout 17</code><span style="font:700 17px/1 var(--round)">1 2 3 4 5 &nbsp;·&nbsp; E4 &nbsp;·&nbsp; 75% &nbsp;·&nbsp; 12</span></div>
+  <div class="type-row"><code>Marks · New York italic<br>bar numbers, Ped., dynamics</code><span style="font:italic 15px/1 var(--serif);color:#B07A35">2 &nbsp; 3 &nbsp; Ped. &nbsp; mf</span></div>
+</div>
+
+<div class="grid g2" style="margin-top:12px">
+  <div class="card">
+    <h3 style="margin-top:0">Spacing &amp; radius</h3>
+    <p style="font:13px/1.55 var(--sans);color:#5C4F44;margin:0">4-pt grid: <b>4 · 8 · 12 · 16 · 24 · 32</b>. Staff space <b>8 pt</b> (a 32-pt staff, readable at 70 cm). Radii: <b>6</b> keys &amp; falling notes, <b>14</b> pills, <b>20–22</b> cards, <b>52</b> screen. Safe area 62 pt left/right in landscape, 21 pt bottom for the home indicator. Touch targets ≥ 28 pt tall in the play bar (it is glanced at, rarely tapped mid-piece), ≥ 44 pt elsewhere.</p>
+  </div>
+  <div class="card">
+    <h3 style="margin-top:0">Iconography</h3>
+    <p style="font:13px/1.55 var(--sans);color:#5C4F44;margin:0">SF Symbols, <b>regular weight, 15 pt</b>, monochrome in <code>ink2</code>: <code>metronome</code>, <code>repeat</code>, <code>mic.fill</code>, <code>hand.raised</code>, <code>flame.fill</code>, <code>snowflake</code>. Musical marks (clefs, rests, Ped.) are engraved, never iconified. Brass is used for one glyph per screen at most — the playhead cap, the primary button, the streak.</p>
+  </div>
+</div>
+
+<!-- ================= 2. PLAY SCREEN ================= -->
+<h2><small>02 · Play screen</small>Wait mode, light &amp; dark</h2>
+<p class="lede">Sheet on top with a fixed playhead at one third, falling notes in the middle, a 2-octave keyboard (C3–C5) at the bottom resting on a walnut keybed and a felt strip. The music has stopped on the half-note E4: the key is fully lit with finger 3, the next chord (D4 + G3) is outlined. Bar 2 shows one Perfect and one Not-heard note already judged.</p>
+
+<div class="stage t-light">
+  <div class="phone"><div class="screen" id="play-light"><div class="island"></div></div></div>
+  <div class="caption">Light · daytime practice, music-stand glare</div>
+</div>
+<div class="stage t-dark" style="margin-top:28px">
+  <div class="phone"><div class="screen" id="play-dark"><div class="island"></div></div></div>
+  <div class="caption">Dark · evening practice, lamp-lit room</div>
+</div>
+
+<!-- ================= 3. HOME ================= -->
+<h2><small>03 · Home</small>Today, streak, continue</h2>
+<p class="lede">One dominant walnut card says what to do now; everything else is quiet. The only bright element is the brass Continue button, reachable with a thumb from the piano bench.</p>
+
+<div class="stage t-light">
+  <div class="phone"><div class="screen"><div class="island"></div>
+    <div class="home">
+      <header>
+        <div class="wordmark">
+          <svg width="24" height="24" viewBox="0 0 24 24"><rect width="24" height="24" rx="7" fill="#2E211A"/><rect x="5" y="7" width="14" height="11" rx="2" fill="#FAF5EB"/><rect x="5" y="7" width="14" height="1.6" fill="#7A2B34"/><rect x="8.3" y="8.6" width="2.4" height="5" rx=".6" fill="#241C17"/><rect x="13.3" y="8.6" width="2.4" height="5" rx=".6" fill="#241C17"/></svg>
+          simple piano
+        </div>
+        <nav class="tabs"><span class="on">Home</span><span>Course</span><span>Library</span><span>Theory</span><span>Recordings</span></nav>
+        <div class="avatar">
+          <svg width="30" height="30" viewBox="0 0 30 30"><circle cx="15" cy="15" r="12.5" fill="none" stroke="var(--line)" stroke-width="3"/><circle cx="15" cy="15" r="12.5" fill="none" stroke="var(--brass)" stroke-width="3" stroke-linecap="round" stroke-dasharray="53.4 78.5" transform="rotate(-90 15 15)"/><text x="15" y="19" text-anchor="middle" font-family="ui-rounded,system-ui,-apple-system,sans-serif" font-weight="800" font-size="11" fill="var(--ink)">7</text></svg>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--ink2)" stroke-width="1.8"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/></svg>
+        </div>
+      </header>
+      <div class="body">
+        <div class="workout">
+          <svg style="position:absolute;right:-18px;top:-12px;opacity:.10" width="150" height="110" viewBox="0 0 150 110"><g stroke="#F6ECDC" stroke-width="1.4"><line x1="0" y1="20" x2="150" y2="20"/><line x1="0" y1="32" x2="150" y2="32"/><line x1="0" y1="44" x2="150" y2="44"/><line x1="0" y1="56" x2="150" y2="56"/><line x1="0" y1="68" x2="150" y2="68"/></g><g fill="#F6ECDC"><ellipse cx="40" cy="62" rx="7" ry="5.4" transform="rotate(-22 40 62)"/><ellipse cx="78" cy="50" rx="7" ry="5.4" transform="rotate(-22 78 50)"/><ellipse cx="116" cy="38" rx="7" ry="5.4" transform="rotate(-22 116 38)"/></g></svg>
+          <div class="eb">Tuesday · 15 min · 2 of 3</div>
+          <h4>Today’s workout</h4>
+          <div class="step"><i style="background:#D9A55B;color:#22170F">✓</i><div><b>Warm-up · C five-finger</b><span>Both hands, 75%</span></div><em>3 min</em></div>
+          <div class="step"><i style="background:#F6ECDC;color:#22170F">2</i><div><b>Ode to Joy · bars 1–8</b><span>Wait mode, then Practice</span></div><em>8 min</em></div>
+          <div class="step"><i style="border:1.5px solid rgba(246,236,220,.35);color:#B8A892">3</i><div><b>Theory · The bass clef</b><span>Lesson card, 6 notes</span></div><em>4 min</em></div>
+          <div class="cta"><div><b>Continue</b><span>Ode to Joy · Wait mode</span></div><div class="play"><svg width="14" height="14" viewBox="0 0 14 14"><path d="M3 1.5v11l9.5-5.5z" fill="#D9A55B"/></svg></div></div>
+        </div>
+        <div class="col">
+          <div class="tile">
+            <div class="eb">Daily streak</div>
+            <div class="streak"><span class="n">12</span><span class="l">day streak<br><span style="color:var(--brass);font-weight:600">Best: 19</span></span>
+              <svg style="margin-left:auto" width="34" height="40" viewBox="0 0 34 40"><path d="M17 2c2 7 11 11 11 22a11 11 0 0 1-22 0c0-6 3-9 5-11 0 4 2 6 4 6-1-6 0-12 2-17z" fill="var(--brass)"/><path d="M17 22c3 3 5 5 5 9a5 5 0 0 1-10 0c0-3 2-5 5-9z" fill="#F4E5C9"/></svg></div>
+            <div class="week">
+              <div class="d"><i></i>M</div><div class="d"><i></i>T</div><div class="f"><i></i>W</div><div class="d"><i></i>T</div><div class="d"><i></i>F</div><div class="d"><i></i>S</div><div class="t"><i></i>S</div>
+            </div>
+            <div class="mini"><span>❄︎ Freeze used Wed</span><span>1 step left</span></div>
+          </div>
+          <div class="tile">
+            <div class="xp">
+              <div style="flex:1">
+                <div class="eb">Level 7 · Reader</div>
+                <div class="bar"><i></i></div>
+                <div class="mini" style="margin-top:7px"><span><b style="color:var(--ink);font-family:var(--round)">340</b> / 500 XP</span><span>160 to Lv 8</span></div>
+              </div>
+            </div>
+          </div>
+          <div class="tile" style="flex:1;display:flex;align-items:center;gap:12px;padding:10px 14px">
+            <div style="width:34px;height:34px;border-radius:10px;background:var(--brassSoft);display:grid;place-items:center;font:28px/1 'Apple Symbols',serif;color:var(--walnut)">𝄢</div>
+            <div style="flex:1"><div class="eb">Next lesson</div><div style="font:600 13px/1.3 var(--sans);margin-top:4px">Left hand C–G</div></div>
+            <svg width="8" height="14" viewBox="0 0 8 14"><path d="M1 1l6 6-6 6" fill="none" stroke="var(--ink3)" stroke-width="1.8" stroke-linecap="round"/></svg>
+          </div>
+        </div>
+        <div class="col">
+          <div class="tile song" style="flex:1">
+            <div class="eb">Last played</div>
+            <svg width="100%" height="44" viewBox="0 0 160 44" style="margin-top:8px"><rect width="160" height="44" rx="10" fill="var(--paper)"/><g stroke="var(--staff)" stroke-opacity=".45" stroke-width=".8"><line x1="8" y1="10" x2="152" y2="10"/><line x1="8" y1="16" x2="152" y2="16"/><line x1="8" y1="22" x2="152" y2="22"/><line x1="8" y1="28" x2="152" y2="28"/><line x1="8" y1="34" x2="152" y2="34"/></g><g fill="var(--perfect)"><ellipse cx="30" cy="31" rx="4" ry="3" transform="rotate(-22 30 31)"/><ellipse cx="50" cy="31" rx="4" ry="3" transform="rotate(-22 50 31)"/><ellipse cx="70" cy="28" rx="4" ry="3" transform="rotate(-22 70 28)"/></g><ellipse cx="90" cy="25" rx="4" ry="3" transform="rotate(-22 90 25)" fill="var(--late)"/><g fill="var(--rh)"><ellipse cx="110" cy="25" rx="4" ry="3" transform="rotate(-22 110 25)"/><ellipse cx="130" cy="28" rx="4" ry="3" transform="rotate(-22 130 28)"/></g><line x1="100" y1="4" x2="100" y2="40" stroke="var(--brass)" stroke-width="1.5"/></svg>
+            <h5>Ode to Joy</h5>
+            <div class="s">Level 2 · Both hands · bar 5</div>
+            <div class="stars">
+              <svg width="16" height="16" viewBox="0 0 24 24"><path d="M12 2.5l2.9 6 6.6.8-4.9 4.5 1.3 6.6L12 17.1l-5.9 3.3 1.3-6.6L2.5 9.3l6.6-.8z" fill="var(--brass)"/></svg>
+              <svg width="16" height="16" viewBox="0 0 24 24"><path d="M12 2.5l2.9 6 6.6.8-4.9 4.5 1.3 6.6L12 17.1l-5.9 3.3 1.3-6.6L2.5 9.3l6.6-.8z" fill="var(--brass)"/></svg>
+              <svg width="16" height="16" viewBox="0 0 24 24"><path d="M12 2.5l2.9 6 6.6.8-4.9 4.5 1.3 6.6L12 17.1l-5.9 3.3 1.3-6.6L2.5 9.3l6.6-.8z" fill="none" stroke="var(--ink3)" stroke-width="1.6"/></svg>
+              <span style="font:600 11px/16px var(--round);color:var(--ink2);margin-left:6px">88%</span>
+            </div>
+            <div class="eb" style="font-size:9px">Last run · per bar</div>
+            <div class="heat">
+              <i style="background:var(--perfect)"></i><i style="background:var(--perfect)"></i><i style="background:var(--good)"></i><i style="background:var(--late)"></i><i style="background:var(--wrong)"></i><i style="background:var(--good)"></i><i style="background:var(--perfect)"></i><i style="background:var(--perfect)"></i>
+            </div>
+            <div class="mini"><span>Tap bar 5 to loop it</span><span>+6 ms</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div></div>
+  <div class="caption">Home · light</div>
+</div>
+
+<!-- ================= 4. RATIONALE ================= -->
+<h2><small>04 · Rationale</small>Why Nocturne works on a music stand</h2>
+<div class="notes">
+  <ul>
+    <li><b>The phone becomes part of the piano.</b> Ivory paper, black engraving, a walnut keybed and the red felt strip make the screen read as a continuation of the instrument rather than a game sitting on it. It feels like a nice object you want to open daily — that warmth is the brand.</li>
+    <li><b>Colour means one thing only.</b> Chrome uses warm neutrals plus a single brass accent. Blue/purple appear only on unplayed notes, falling notes and key highlights; green/lime/amber/red/grey only on judged notes. At 60–80 cm, anything saturated on screen is a signal, never ornament.</li>
+    <li><b>Sized for distance.</b> An 8-pt staff space (32-pt staff) on a 402-pt-tall screen, finger numbers in SF Rounded bold on solid discs, the heard note in 17-pt rounded numerals. The playhead has a brass cap and a pulsing tint so the eye finds “now” in one glance.</li>
+    <li><b>Verdicts survive colour-blindness and glare.</b> Perfect is a solid head, Good adds a light ring, Late/early carries an arrow, Wrong lives on the key you actually pressed with a ×, Not-heard is a hollow-feeling grey. Brass is deliberately browner than the Late amber and never touches notes.</li>
+    <li><b>Dark is “lamp-lit”, not black.</b> Dark mode uses warm walnut blacks (#14100D) so a phone in a dim room doesn’t glare, while the keys stay ivory so the keyboard is still recognisable as a keyboard.</li>
+    <li><b>Spec note.</b> The mode table says Wait shows “notes grey until played”, while Visual guidance says hand colours before judging. This direction follows Visual guidance (hand colour), because grey is already the Not-heard verdict; grey-until-played would make the two indistinguishable.</li>
+  </ul>
+</div>
+
+<h2><small>05 · SwiftUI build notes</small>How to build it</h2>
+<div class="notes">
+  <ul>
+    <li><b>Colours</b> as an asset catalog with Any/Dark appearances, wrapped in a <code>Palette</code> enum (<code>.rh</code>, <code>.lh</code>, <code>.verdict(.perfect)</code>…). Add High-Contrast variants for RH/LH and verdicts.</li>
+    <li><b>Type</b>: <code>.font(.system(.title2, design: .serif, weight: .semibold))</code> gives New York for titles; <code>.system(size: 12, weight: .bold, design: .rounded).monospacedDigit()</code> for finger numbers and the mic readout. No bundled fonts needed.</li>
+    <li><b>Play screen</b>: one <code>TimelineView(.animation)</code> driving three <code>Canvas</code> layers (staff, falling notes, keyboard) from the same transport time — they must never drift. The playhead is fixed at <code>width / 3</code>; the staff draws with an x offset. Clefs come from a SMuFL font (Bravura, OFL) drawn via <code>context.draw(Text)</code>.</li>
+    <li><b>Layout</b>: <code>.ignoresSafeArea()</code> for the keybed/wood and backgrounds, but inset all content by <code>safeAreaInsets.leading/trailing</code> (Dynamic Island side). Lock orientation to landscape; <code>.persistentSystemOverlays(.hidden)</code> and <code>.statusBarHidden()</code> on the play screen.</li>
+    <li><b>Wait pulse</b>: <code>.phaseAnimator</code> on the playhead tint and the lit key glow, 1.6 s ease-in-out; disabled under Reduce Motion (static tint instead).</li>
+    <li><b>Keys</b>: white key = <code>UnevenRoundedRectangle(bottomLeading: 6, bottomTrailing: 6)</code>; lit = linear gradient of hand colour, outlined = 2.5-pt inner stroke on a soft tint; finger disc overlay at 80% key height.</li>
+  </ul>
+<pre><span class="k">enum</span> Verdict { <span class="k">case</span> perfect, good, late(early: Bool), wrong, notHeard }
+<span class="k">extension</span> Color {
+  <span class="k">static func</span> note(hand: Hand, verdict: Verdict?) -> Color {
+    <span class="k">guard let</span> v = verdict <span class="k">else</span> { <span class="k">return</span> hand == .right ? .rh : .lh }  <span class="c">// hand colour until judged</span>
+    <span class="k">switch</span> v { <span class="k">case</span> .perfect: .perfect; <span class="k">case</span> .good: .good; <span class="k">case</span> .late: .late
+             <span class="k">case</span> .wrong: .wrong; <span class="k">case</span> .notHeard: .miss }        <span class="c">// replaces, never mixes</span>
+  }
+}</pre>
+</div>
+
+</div>
+
+<script>
+/* ---------- swatches ---------- */
+const SW = {
+  brand:[["Paper","#FAF5EB","#14100D","Screen background"],["Sheet","#FFFDF7","#1C1713","Staff area"],["Ink","#241C17","#F3EADB","Text, staff, playhead"],["Ink 2","#6B5D51","#BBAC9A","Secondary text, icons"],["Brass","#B07A35","#D9A55B","Accent — chrome only"],["Walnut","#2E211A","#0E0B09","Hero card, keybed"],["Felt","#7A2B34","#5E2028","Key felt strip"],["Line","#E4D8C6","#3A3029","Hairlines, pill borders"]],
+  hands:[["Right hand","#2563EB","#5B8CFF","Notes, falling bars, keys"],["RH tint","#E1E9FD","#1C2948","Outlined-next fill"],["Left hand","#8B3FD9","#B37CF4","Notes, falling bars, keys"],["LH tint","#F0E4FC","#2D2141","Outlined-next fill"]],
+  verdict:[["Perfect","#15A34A","#34D17A","≤ 80 ms"],["Good","#8BC34A","#B4E36B","≤ 160 ms"],["Late / early","#E8A800","#FFC93D","≤ 300 ms + arrow"],["Wrong","#DC2B26","#FF5A4E","On key played"],["Not heard","#A0968C","#776C63","Grey head"],["Pedal","#6B5D51","#BBAC9A","Lane bars"]]
+};
+const lum=h=>{const n=parseInt(h.slice(1),16);return (0.299*(n>>16)+0.587*((n>>8)&255)+0.114*(n&255))/255};
+for(const k in SW){document.getElementById("sw-"+k).innerHTML=SW[k].map(([n,l,d,u])=>
+ `<div class="sw"><div class="chips"><div style="background:${l};color:${lum(l)>.6?'#241C17':'#fff'}">${l}</div><div style="background:${d};color:${lum(d)>.6?'#241C17':'#F3EADB'}">${d}</div></div><div class="meta"><b>${n}</b><span>${u}</span></div></div>`).join("")}
+
+/* ---------- verdict legend ---------- */
+(function(){
+  const head=(c,extra="")=>`<ellipse cx="22" cy="22" rx="8" ry="6.2" transform="rotate(-22 22 22)" fill="${c}"/>${extra}`;
+  const items=[
+    ["Right hand · next",head("#2563EB",`<circle cx="22" cy="22" r="13" fill="#2563EB" opacity=".18"/>`)],
+    ["Left hand",head("#8B3FD9")],
+    ["Perfect",head("#15A34A")],
+    ["Good",head("#8BC34A",`<circle cx="22" cy="22" r="12" fill="none" stroke="#8BC34A" stroke-width="1.5"/>`)],
+    ["Late →",head("#E8A800",`<path d="M34 22h7m-3-3 3 3-3 3" stroke="#E8A800" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`)],
+    ["← Early",head("#E8A800",`<path d="M10 22H3m3-3-3 3 3 3" stroke="#E8A800" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`)],
+    ["Wrong (on key)",`<rect x="10" y="2" width="24" height="40" rx="4" fill="#DC2B26"/><path d="M17 27l10 10m0-10-10 10" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/>`],
+    ["Not heard",`<ellipse cx="22" cy="22" rx="8" ry="6.2" transform="rotate(-22 22 22)" fill="#A0968C"/><ellipse cx="22" cy="22" rx="4" ry="2" transform="rotate(-30 22 22)" fill="#FFFDF8" opacity=".7"/>`],
+  ];
+  document.getElementById("legend").innerHTML=items.map(([l,s])=>`<figure><svg width="44" height="44" viewBox="0 0 44 44"><line x1="0" y1="22" x2="44" y2="22" stroke="#3A2F27" stroke-opacity=".35"/>${s}</svg>${l}</figure>`).join("");
+})();
+
+/* ---------- PLAY SCREEN (one builder, themed by CSS vars) ---------- */
+function playScreen(P){
+  const W=874, L=62, R=812, PH=312, BEAT=72;
+  const X=b=>PH+(b-6)*BEAT;
+  const TY={C5:72,B4:76,A4:80,G4:84,F4:88,E4:92,D4:96,C4:100}, BY={A3:116,G3:120,F3:124,E3:128,D3:132,C3:136};
+  const KI={C3:0,D3:1,E3:2,F3:3,G3:4,A3:5,B3:6,C4:7,D4:8,E4:9,F4:10,G4:11,A4:12,B4:13,C5:14};
+  const notes=[
+    {b:3,p:"D4",h:"R",f:2,st:"good",d:1},
+    {b:4,p:"E4",h:"R",f:3,st:"perfect",d:1},
+    {b:5,p:"E4",h:"R",f:3,st:"miss",d:1},
+    {b:6,p:"E4",h:"R",f:3,st:"current",d:2},
+    {b:8,p:"D4",h:"R",f:2,st:"next",d:1},
+    {b:9,p:"D4",h:"R",f:2,d:1},
+    {b:10,p:"D4",h:"R",f:2,d:2},
+    {b:12,p:"E4",h:"R",f:3,d:1},
+    {b:4,p:"C3",h:"L",f:5,st:"perfect",d:2},
+    {b:8,p:"G3",h:"L",f:1,st:"next",d:2},
+    {b:10,p:"C3",h:"L",f:5,d:2},
+    {b:12,p:"C3",h:"L",f:5,d:4},
+  ];
+  const col=n=>({perfect:"var(--perfect)",good:"var(--good)",miss:"var(--miss)",late:"var(--late)"}[n.st]||(n.h==="R"?"var(--rh)":"var(--lh)"));
+  const judged=n=>["perfect","good","miss","late"].includes(n.st);
+  let s=`<svg width="${W}" height="402" viewBox="0 0 ${W} 402" font-family="-apple-system,BlinkMacSystemFont,sans-serif">
+  <defs>
+    <clipPath id="${P}staff"><rect x="${L}" y="40" width="${R-L}" height="140"/></clipPath>
+    <clipPath id="${P}fall"><rect x="${L}" y="180" width="${R-L}" height="80"/></clipPath>
+    <linearGradient id="${P}fade" x1="0" x2="1"><stop offset="0" style="stop-color:var(--sheet)"/><stop offset=".62" style="stop-color:var(--sheet)"/><stop offset="1" style="stop-color:var(--sheet);stop-opacity:0"/></linearGradient>
+    <linearGradient id="${P}rhKey" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--rh);stop-opacity:.75"/><stop offset=".35" style="stop-color:var(--rh)"/><stop offset="1" style="stop-color:var(--rh)"/></linearGradient>
+    <linearGradient id="${P}rhBar" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--rh);stop-opacity:.55"/><stop offset="1" style="stop-color:var(--rh)"/></linearGradient>
+    <linearGradient id="${P}lhBar" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--lh);stop-opacity:.55"/><stop offset="1" style="stop-color:var(--lh)"/></linearGradient>
+    <linearGradient id="${P}black" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a302a"/><stop offset=".12" style="stop-color:var(--keyB)"/><stop offset="1" style="stop-color:var(--keyB)"/></linearGradient>
+    <linearGradient id="${P}white" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--keyEdge);stop-opacity:.55"/><stop offset=".08" style="stop-color:var(--keyW)"/><stop offset="1" style="stop-color:var(--keyW)"/></linearGradient>
+    <filter id="${P}blur" x="-50%" y="-200%" width="200%" height="500%"><feGaussianBlur stdDeviation="6"/></filter>
+  </defs>
+  <rect width="${W}" height="402" style="fill:var(--paper)"/>`;
+
+  /* ---- controls bar ---- */
+  const pill=(x,w,inner,on)=>`<rect x="${x}" y="10" width="${w}" height="28" rx="14" style="fill:${on?'var(--ink)':'var(--card)'};stroke:var(--line)"/>${inner}`;
+  s+=`<g>
+    <circle cx="${L+14}" cy="24" r="14" style="fill:var(--card);stroke:var(--line)"/>
+    <path d="M${L+17} 18l-6 6 6 6" fill="none" style="stroke:var(--ink)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="${L+38}" y="22" font-family="'New York',ui-serif,Georgia,serif" font-weight="600" font-size="15" style="fill:var(--ink)">Mary Had a Little Lamb</text>
+    <text x="${L+38}" y="35" font-weight="600" font-size="8.5" letter-spacing="1.3" style="fill:var(--brass)">WAIT · BAR 2 OF 8</text>
+    ${pill(292,72,`<text x="328" y="28.5" text-anchor="middle" font-size="12.5" font-weight="600" style="fill:var(--ink)"><tspan style="fill:var(--ink2)">♩</tspan> 75%</text>`)}
+    <rect x="370" y="10" width="110" height="28" rx="14" style="fill:var(--card);stroke:var(--line)"/>
+    <circle cx="384" cy="24" r="3.5" style="fill:var(--rh)"/><text x="394" y="28.5" font-size="12" font-weight="600" style="fill:var(--ink2)">R</text>
+    <circle cx="414" cy="24" r="3.5" style="fill:var(--lh)"/><text x="424" y="28.5" font-size="12" font-weight="600" style="fill:var(--ink2)">L</text>
+    <rect x="436" y="13" width="41" height="22" rx="11" style="fill:var(--ink)"/>
+    <text x="456.5" y="28" text-anchor="middle" font-size="11.5" font-weight="700" style="fill:var(--paper)">Both</text>
+    ${pill(486,30,`<path d="M494 22.5a5 5 0 0 1 5-5h8m-2.5-2.5 2.5 2.5-2.5 2.5M508 25.5a5 5 0 0 1-5 5h-8m2.5 2.5-2.5-2.5 2.5-2.5" fill="none" style="stroke:var(--ink2)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>`)}
+    ${pill(522,30,`<path d="M531 32l3.8-15h4.4l3.8 15z M537 29l4.5-8.5" fill="none" style="stroke:var(--ink2)" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>`)}
+    ${pill(558,84,`<text x="572" y="28.5" font-size="12" font-weight="600" style="fill:var(--ink2)">Hints</text><circle cx="619" cy="24" r="9" style="fill:var(--rh)"/><text x="619" y="28" text-anchor="middle" font-family="ui-rounded,system-ui,-apple-system,sans-serif" font-size="11" font-weight="800" fill="#fff">1–5</text>`)}
+    <rect x="652" y="10" width="160" height="28" rx="14" style="fill:var(--card);stroke:var(--line)"/>
+    <rect x="664" y="15" width="7" height="11" rx="3.5" style="fill:var(--ink2)"/>
+    <path d="M661.5 22.5a6 6 0 0 0 12 0M667.5 28.5v3.5" fill="none" style="stroke:var(--ink2)" stroke-width="1.5" stroke-linecap="round"/>
+    ${[5,9,13,16,12,15,10,6,4].map((h,i)=>`<rect x="${682+i*5}" y="${24-h/2}" width="3" height="${h}" rx="1.5" style="fill:var(--ink2)" opacity="${i<7?1:.3}"/>`).join("")}
+    <line x1="734" y1="16" x2="734" y2="32" style="stroke:var(--line)"/>
+    <text x="742" y="29.5" font-family="ui-rounded,system-ui,-apple-system,sans-serif" font-size="17" font-weight="800" style="fill:var(--ink)">E4</text>
+    <text x="770" y="22" font-size="7.5" font-weight="700" letter-spacing=".8" style="fill:var(--ink3)">HEARD</text>
+    <text x="770" y="31" font-family="ui-rounded,system-ui,-apple-system,sans-serif" font-size="9.5" font-weight="700" style="fill:var(--ink2)">+3¢</text>
+    <circle cx="801" cy="24" r="3" style="fill:var(--brass)" class="halo"/>
+  </g>`;
+
+  /* ---- sheet ---- */
+  s+=`<rect x="0" y="44" width="${W}" height="136" style="fill:var(--sheet)"/>
+  <line x1="0" y1="44.5" x2="${W}" y2="44.5" style="stroke:var(--line)"/>
+  <rect x="${PH-16}" y="45" width="32" height="134" style="fill:var(--rh)" class="pulse"/>
+  <g clip-path="url(#${P}staff)">`;
+  for(const y0 of [60,116]) for(let i=0;i<5;i++) s+=`<line x1="${L}" y1="${y0+i*8}" x2="${R}" y2="${y0+i*8}" style="stroke:var(--staff)" stroke-opacity=".5"/>`;
+  for(const [b,n] of [[4,2],[8,3],[12,4]]){const x=X(b)-36;
+    s+=`<line x1="${x}" y1="60" x2="${x}" y2="148" style="stroke:var(--staff)" stroke-opacity=".7" stroke-width="1.2"/>
+    <text x="${x+4}" y="55" font-family="'New York',ui-serif,Georgia,serif" font-style="italic" font-size="10.5" style="fill:var(--brass)">${n}</text>`;}
+  // LH half rest in beat 6-7
+  s+=`<rect x="${X(6)-5}" y="128" width="11" height="4" style="fill:var(--staff)" opacity=".75"/>`;
+  // pedal lane
+  s+=`<rect x="${L}" y="166" width="${R-L}" height="8" rx="4" style="fill:var(--line)" opacity=".55"/>
+    <rect x="${X(4)-32}" y="166" width="${X(8)-36-3-(X(4)-32)}" height="8" rx="4" style="fill:var(--ink2)"/>
+    <rect x="${X(8)-33}" y="166" width="${X(12)-36-3-(X(8)-33)}" height="8" rx="4" style="fill:var(--ink2)"/>
+    <rect x="${X(12)-33}" y="166" width="120" height="8" rx="4" style="fill:var(--ink2)"/>
+    <path d="M${X(8)-41} 177l5-6 5 6" fill="none" style="stroke:var(--brass)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M${X(12)-41} 177l5-6 5 6" fill="none" style="stroke:var(--ink3)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>`;
+  // notes
+  for(const n of notes){
+    const x=X(n.b), tre=n.h==="R", y=tre?TY[n.p]:BY[n.p], c=col(n);
+    const up = tre ? y>=76 : y>=132;
+    if(n.st==="current") s+=`<circle cx="${x}" cy="${y}" r="15" style="fill:var(--rh)" class="halo"/>`;
+    s+=`<ellipse cx="${x}" cy="${y}" rx="${n.d===4?6.6:5.7}" ry="${n.d===4?4.5:4.4}" transform="rotate(${n.d===4?0:-22} ${x} ${y})" style="fill:${c}"/>`;
+    if(n.d>=2) s+=`<ellipse cx="${x}" cy="${y}" rx="${n.d===4?3.1:3.9}" ry="${n.d===4?2.3:1.8}" transform="rotate(${n.d===4?-50:-32} ${x} ${y})" style="fill:var(--sheet)"/>`;
+    if(n.d<4) s+= up ? `<line x1="${x+5.1}" y1="${y-1}" x2="${x+5.1}" y2="${y-27}" style="stroke:${c}" stroke-width="1.4"/>`
+                     : `<line x1="${x-5.1}" y1="${y+1}" x2="${x-5.1}" y2="${y+27}" style="stroke:${c}" stroke-width="1.4"/>`;
+    if(n.st==="miss") s+=`<ellipse cx="${x}" cy="${y}" rx="2.6" ry="1.3" transform="rotate(-30 ${x} ${y})" style="fill:var(--sheet)" opacity=".75"/>`;
+    if(n.st==="good") s+=`<circle cx="${x}" cy="${y}" r="9" fill="none" style="stroke:var(--good)" stroke-width="1.3"/>`;
+    // finger numbers
+    const fy = tre ? 51 : 161;
+    if(n.st==="current") s+=`<circle cx="${x}" cy="${fy-4}" r="7.5" style="fill:var(--rh)"/><text x="${x}" y="${fy}" text-anchor="middle" font-family="ui-rounded,system-ui,-apple-system,sans-serif" font-size="11" font-weight="800" fill="#fff">${n.f}</text>`;
+    else s+=`<text x="${x}" y="${fy}" text-anchor="middle" font-family="ui-rounded,system-ui,-apple-system,sans-serif" font-size="11.5" font-weight="800" style="fill:${judged(n)?'var(--ink3)':c}" opacity="${judged(n)?.8:n.st==='next'?1:.7}">${n.f}</text>`;
+  }
+  s+=`</g>
+  <rect x="${L}" y="45" width="66" height="134" fill="url(#${P}fade)"/>
+  <line x1="${L}" y1="60" x2="${L}" y2="148" style="stroke:var(--staff)" stroke-width="1.6"/>
+  <text x="${L+4}" y="98" font-family="'Apple Symbols','Noto Music','Bravura',serif" font-size="50" style="fill:var(--staff)">𝄞</text>
+  <text x="${L+6}" y="141" font-family="'Apple Symbols','Noto Music','Bravura',serif" font-size="34" style="fill:var(--staff)">𝄢</text>
+  <text x="${L+4}" y="174" font-family="'New York',ui-serif,Georgia,serif" font-style="italic" font-size="11" style="fill:var(--ink2)">Ped.</text>
+  <line x1="${PH}" y1="56" x2="${PH}" y2="179" style="stroke:var(--playhead)" stroke-width="1.6"/>
+  <circle cx="${PH}" cy="47" r="8.5" fill="none" style="stroke:var(--brass)" stroke-width="1.5"/>
+  <path d="M${PH-5} 179l5-5 5 5z" style="fill:var(--brass)"/>`;
+
+  /* ---- falling notes ---- */
+  const HIT=260, PX=24, kx=i=>L+i*50;
+  s+=`<rect x="0" y="180" width="${W}" height="80" style="fill:var(--fall)"/>
+  <line x1="0" y1="180.5" x2="${W}" y2="180.5" style="stroke:var(--line)"/>
+  <g clip-path="url(#${P}fall)">`;
+  for(let i=0;i<=15;i++) s+=`<line x1="${kx(i)}" y1="180" x2="${kx(i)}" y2="${HIT}" style="stroke:var(--line)" stroke-opacity="${i%7===0?1:.45}"/>`;
+  for(const k of [1,3]) s+=`<line x1="${L}" y1="${HIT-k*PX}" x2="${R}" y2="${HIT-k*PX}" style="stroke:var(--line)" stroke-dasharray="2 4"/>`;
+  s+=`<line x1="${L}" y1="${HIT-2*PX}" x2="${R}" y2="${HIT-2*PX}" style="stroke:var(--brass)" stroke-opacity=".55"/>
+      <text x="${R-6}" y="${HIT-2*PX-4}" text-anchor="end" font-family="'New York',ui-serif,Georgia,serif" font-style="italic" font-size="10" style="fill:var(--brass)">3</text>`;
+  for(const n of notes.filter(n=>n.b>=6 && n.b<=11)){
+    const bot=HIT-(n.b-6)*PX, top=bot-n.d*PX+2, x=kx(KI[n.p])+7, w=36, cur=n.st==="current";
+    if(cur) s+=`<ellipse cx="${x+w/2}" cy="${HIT}" rx="34" ry="8" style="fill:var(--rh)" filter="url(#${P}blur)" opacity=".9"/>`;
+    s+=`<rect x="${x}" y="${top}" width="${w}" height="${bot-top-1}" rx="7" fill="url(#${P}${n.h==="R"?"rhBar":"lhBar"})" ${cur?'':'opacity=".92"'}/>`;
+    if(bot-180>16) s+=`<text x="${x+w/2}" y="${bot-7}" text-anchor="middle" font-family="ui-rounded,system-ui,-apple-system,sans-serif" font-size="11" font-weight="800" fill="#fff">${n.f}</text>`;
+  }
+  s+=`</g>
+  <g transform="translate(${L+8} 190)">
+    <rect width="128" height="24" rx="12" style="fill:var(--card);stroke:var(--line)"/>
+    <path d="M10 16h11l2-7-4-1-2 5h-7z" style="fill:var(--ink2)"/>
+    <text x="30" y="16" font-size="10.5" font-weight="600" style="fill:var(--ink)">Pedal change</text>
+    <circle cx="112" cy="12" r="8" style="fill:var(--brass)"/><text x="112" y="15.5" text-anchor="middle" font-family="ui-rounded,system-ui,-apple-system,sans-serif" font-size="10" font-weight="800" fill="#fff">2</text>
+  </g>
+  <g transform="translate(${kx(10)+4} 226)">
+    <rect width="112" height="24" rx="12" style="fill:var(--ink)"/>
+    <circle cx="13" cy="12" r="3.5" style="fill:var(--rh)" /><circle cx="13" cy="12" r="7" style="fill:var(--rh)" class="halo"/>
+    <text x="24" y="16" font-size="10.5" font-weight="600" style="fill:var(--paper)">Waiting for <tspan font-family="ui-rounded,system-ui,-apple-system,sans-serif" font-weight="800">E4</tspan></text>
+  </g>`;
+
+  /* ---- keyboard ---- */
+  s+=`<rect x="0" y="256" width="${W}" height="146" style="fill:var(--wood)"/>`;
+  const lit={E4:"rh"}, outl={D4:"rh",G3:"lh"}, fing={E4:3,D4:2,G3:1};
+  const order=["C3","D3","E3","F3","G3","A3","B3","C4","D4","E4","F4","G4","A4","B4","C5"];
+  order.forEach((p,i)=>{
+    const x=kx(i);
+    if(lit[p]){
+      s+=`<rect x="${x+.5}" y="258" width="49" height="126" rx="6" fill="url(#${P}rhKey)"/>
+          <circle cx="${x+25}" cy="356" r="12" fill="#fff"/><text x="${x+25}" y="360.5" text-anchor="middle" font-family="ui-rounded,system-ui,-apple-system,sans-serif" font-size="13" font-weight="800" style="fill:var(--rh)">${fing[p]}</text>`;
+    } else if(outl[p]){
+      const c=`var(--${outl[p]})`;
+      s+=`<rect x="${x+.5}" y="258" width="49" height="126" rx="6" style="fill:var(--${outl[p]}Soft);stroke:var(--keyEdge)"/>
+          <rect x="${x+3.5}" y="268" width="43" height="113" rx="5" fill="none" style="stroke:${c}" stroke-width="2.5"/>
+          <circle cx="${x+25}" cy="356" r="11" fill="none" style="stroke:${c}" stroke-width="1.6"/><text x="${x+25}" y="360.5" text-anchor="middle" font-family="ui-rounded,system-ui,-apple-system,sans-serif" font-size="12.5" font-weight="800" style="fill:${c}">${fing[p]}</text>`;
+    } else {
+      s+=`<rect x="${x+.5}" y="258" width="49" height="126" rx="6" fill="url(#${P}white)" style="stroke:var(--keyEdge)"/>
+          <rect x="${x+3}" y="377" width="44" height="5" rx="2.5" style="fill:var(--keyEdge)" opacity=".45"/>`;
+    }
+    if(p[0]==="C") s+=`<text x="${x+25}" y="372" text-anchor="middle" font-size="9.5" font-weight="600" style="fill:var(--ink3)" opacity=".85">${p}</text>`;
+  });
+  order.forEach((p,i)=>{ if(i<14 && [0,1,3,4,5].includes(i%7)){
+    const x=kx(i+1)-15;
+    s+=`<rect x="${x}" y="258" width="30" height="76" rx="4" fill="url(#${P}black)"/>
+        <rect x="${x+3}" y="320" width="24" height="10" rx="2.5" fill="#fff" opacity=".07"/>`; }});
+  s+=`<rect x="0" y="256" width="${W}" height="6" style="fill:var(--felt)"/>
+      <rect x="${kx(9)+4}" y="256" width="42" height="6" rx="2" style="fill:var(--rh)"/>
+      <rect x="${W/2-70}" y="393" width="140" height="5" rx="2.5" fill="#fff" opacity=".55"/>
+  </svg>`;
+  return s;
+}
+for(const [id,p] of [["play-light","L"],["play-dark","D"]]){
+  const el=document.getElementById(id); el.insertAdjacentHTML("beforeend",playScreen(p));
+}
+</script>
+</body>
+</html>

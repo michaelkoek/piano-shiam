@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Recital Stand: Simple Piano visual direction (round 3)</title>
+<style>
+/* ================= THEME TOKENS (one source for light + dark) ================= */
+.t-light{
+  --paper:#F7F2E8; --sheet:#FDFAF3; --fall:#F0E9DC; --card:#FFFDF8; --chip:#EDE6D9;
+  --ink:#1E1A17; --ink2:#5E544B; --ink3:#978B7F; --line:#E2D9C9; --staff:#26201B;
+  --walnut:#2E2119; --walnut2:#3D2C21; --felt:#4A2A22;
+  --keyW:#FFFDF7; --keyEdge:#D3C8B7; --keyB:#1B1613; --keyB2:#3B322C;
+  --rh:#2F6BEA; --rhSoft:#E2EAFD; --lh:#8A43D6; --lhSoft:#EFE4FB; --rhKey:#2F6BEA; --lhKey:#8A43D6;
+  --perfect:#1E9E4A; --good:#7CB83A; --goodInk:#3F7D16; --late:#E39A00; --wrong:#D7372B; --miss:#8F857C;
+  --brass:#A8742F; --brassHi:#C99549; --shadow:rgba(60,40,20,.13);
+}
+.t-dark{
+  --paper:#15120F; --sheet:#1B1713; --fall:#110E0C; --card:#241E19; --chip:#2A231D;
+  --ink:#F2EADC; --ink2:#B9AC9B; --ink3:#7A6E62; --line:#362E27; --staff:#D8CDBC;
+  --walnut:#0F0B09; --walnut2:#1B140F; --felt:#3A211B;
+  --keyW:#E8DECD; --keyEdge:#A99D8C; --keyB:#0B0908; --keyB2:#2A231E;
+  --rh:#6E9BFF; --rhSoft:#1D2944; --lh:#B98AF5; --lhSoft:#2C2140; --rhKey:#4A7BF0; --lhKey:#9B5BE6;
+  --perfect:#3DD47F; --good:#B6E36A; --goodInk:#B6E36A; --late:#FFC23A; --wrong:#FF5B4C; --miss:#8A7F75;
+  --brass:#D9A55B; --brassHi:#E8BC78; --shadow:rgba(0,0,0,.45);
+}
+:root{
+  --serif:"New York", ui-serif, "Iowan Old Style", Palatino, Georgia, serif;
+  --sans:-apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Arial, sans-serif;
+  --round:ui-rounded, "SF Pro Rounded", -apple-system, "Helvetica Neue", sans-serif;
+  --mono:ui-monospace, "SF Mono", Menlo, monospace;
+}
+*{box-sizing:border-box}
+body{margin:0;background:#ECE4D6;color:#1E1A17;font-family:var(--sans);-webkit-font-smoothing:antialiased}
+.page{max-width:1010px;margin:0 auto;padding:56px 32px 96px}
+.hero{border-bottom:1px solid #D5C8B3;padding-bottom:28px;margin-bottom:36px}
+.eyebrow{font:600 11px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:#8A6A3E}
+.hero h1{font:600 62px/1 var(--serif);margin:14px 0 12px;letter-spacing:-.02em}
+.hero h1 em{font-style:italic;font-weight:400;color:#5E544B}
+.hero p{font:17px/1.55 var(--serif);color:#4A4038;max-width:740px;margin:0}
+h2{font:600 28px/1.15 var(--serif);margin:64px 0 8px;letter-spacing:-.01em}
+h2 small{display:block;font:600 11px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:#8A6A3E;margin-bottom:10px}
+h3{font:600 12px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:#5E544B;margin:30px 0 12px}
+.lede{font:15px/1.6 var(--serif);color:#4A4038;margin:0 0 22px;max-width:780px}
+.grid{display:grid;gap:12px}
+.g3{grid-template-columns:repeat(3,1fr)} .g4{grid-template-columns:repeat(4,1fr)}
+.card{background:#FFFDF8;border:1px solid #E1D8C8;border-radius:16px;padding:18px 20px}
+.sw{background:#FFFDF8;border:1px solid #E1D8C8;border-radius:14px;overflow:hidden}
+.sw .chips{display:grid;grid-template-columns:1fr 1fr;height:58px}
+.sw .chips div{display:flex;align-items:flex-end;padding:6px 8px;font:600 10px/1 var(--mono)}
+.sw .meta{padding:9px 11px 11px}
+.sw .meta b{display:block;font:600 13px/1.2 var(--sans)}
+.sw .meta span{font:11.5px/1.35 var(--sans);color:#6E6257}
+.type-row{display:grid;grid-template-columns:250px 1fr;align-items:baseline;gap:16px;padding:10px 0;border-bottom:1px solid #EFE6D7}
+.type-row:last-child{border:0}
+.type-row code{font:11px/1.35 var(--mono);color:#7A6E62}
+.legend{display:flex;gap:18px;flex-wrap:wrap;align-items:flex-start}
+.legend figure{margin:0;text-align:center;font:12px/1.35 var(--sans);color:#5E544B;width:84px}
+.legend figure b{display:block;color:#1E1A17;font-weight:600}
+.legend svg{display:block;margin:0 auto 6px}
+.notes p,.notes li{font:15px/1.6 var(--serif);color:#352C25}
+.notes ul{padding-left:20px}
+.notes li{margin-bottom:7px}
+.notes li b{font-family:var(--sans);font-size:14px}
+code{font:12.5px var(--mono);background:#F1EADD;border-radius:5px;padding:1px 5px}
+.stage{display:flex;flex-direction:column;align-items:center;gap:12px;margin:22px 0 8px}
+.caption{font:12.5px/1.45 var(--sans);color:#6E6257;max-width:880px;text-align:center}
+table.map{width:100%;border-collapse:collapse;font:13.5px/1.45 var(--sans);background:#FFFDF8;border:1px solid #E1D8C8;border-radius:14px;overflow:hidden}
+table.map td,table.map th{text-align:left;vertical-align:top;padding:9px 12px;border-bottom:1px solid #EDE4D5}
+table.map th{font:600 11px/1 var(--sans);letter-spacing:.1em;text-transform:uppercase;color:#5E544B;background:#F6F0E4}
+table.map td:first-child{color:#6E6257;width:38%}
+
+/* ================= PHONE FRAME ================= */
+.phone{position:relative;padding:11px;border-radius:63px;
+  background:linear-gradient(135deg,#8B857D,#4A453F 30%,#6C665E 60%,#3A3631);
+  box-shadow:0 1px 0 1px rgba(255,255,255,.25) inset,0 30px 60px -20px rgba(40,25,10,.45),0 10px 20px -10px rgba(40,25,10,.3)}
+.phone::before{content:"";position:absolute;inset:4px;border-radius:59px;background:#090807}
+.screen{position:relative;width:874px;height:402px;border-radius:52px;overflow:hidden;background:var(--paper);color:var(--ink);font-family:var(--sans)}
+.island{position:absolute;left:10px;top:50%;width:37px;height:126px;margin-top:-63px;border-radius:19px;background:#000;z-index:30}
+.screen > svg{display:block}
+/* the band has a fixed base fill-opacity (.07); motion only modulates it */
+@keyframes breathe{0%,100%{opacity:.7}50%{opacity:1}}
+.ph-band{animation:breathe 1.8s ease-in-out infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.35}}
+.wait-dot{animation:blink 1.2s ease-in-out infinite}
+@media (prefers-reduced-motion:reduce){.ph-band,.wait-dot{animation:none}}
+
+/* ================= HOME ================= */
+.home{position:absolute;inset:0;background:var(--paper)}
+.home .top{position:absolute;left:62px;right:62px;top:10px;height:46px;display:flex;align-items:center;justify-content:space-between}
+.wordmark{font:italic 500 21px/1 var(--serif);letter-spacing:-.01em;display:flex;align-items:center;gap:9px;white-space:nowrap}
+.wordmark i{display:inline-block;width:24px;height:24px;border-radius:7px;background:var(--walnut);position:relative;overflow:hidden}
+.wordmark i::before{content:"";position:absolute;left:0;right:0;top:6px;height:2px;background:var(--felt)}
+.wordmark i::after{content:"";position:absolute;left:3px;right:3px;top:8px;bottom:3px;border-radius:0 0 2px 2px;
+  background:repeating-linear-gradient(90deg,#FFFDF7 0 5px,#2E2119 5px 6px)}
+.tabs{display:flex;background:var(--card);border:1px solid var(--line);border-radius:23px;padding:3px;box-shadow:0 1px 2px var(--shadow)}
+.tabs span{font:600 13.5px/1 var(--sans);color:var(--ink2);padding:0 15px;height:38px;display:flex;align-items:center;gap:6px;border-radius:19px}
+.tabs span.on{background:var(--ink);color:var(--paper)}
+.iconbtn{width:44px;height:44px;border-radius:22px;background:var(--card);border:1px solid var(--line);display:grid;place-items:center}
+.hgrid{position:absolute;left:62px;right:62px;top:66px;bottom:24px;display:grid;grid-template-columns:428px 1fr;gap:14px}
+.workout{position:relative;border-radius:24px;background:linear-gradient(160deg,var(--walnut2),var(--walnut));color:#F4EBDD;padding:19px 22px 16px;overflow:hidden;display:flex;flex-direction:column;
+  box-shadow:0 14px 28px -16px rgba(40,20,10,.55)}
+.workout::before{content:"";position:absolute;left:0;right:0;top:0;height:5px;background:var(--felt)}
+.workout .ey{font:600 11px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:#CDBFAA}
+.workout h4{font:600 26px/1.08 var(--serif);margin:8px 0 10px;letter-spacing:-.01em}
+.workout h4 em{font-style:italic;font-weight:400;color:#CDBFAA}
+.step{display:grid;grid-template-columns:26px 1fr auto;gap:10px;align-items:center;padding:6px 0;border-top:1px solid rgba(244,235,221,.1)}
+.step i{width:24px;height:24px;border-radius:12px;display:grid;place-items:center;font:700 12px/1 var(--round);font-style:normal}
+.step b{display:block;font:600 14px/1.2 var(--sans)}
+.step span{font:12px/1.3 var(--sans);color:#B9AA95}
+.step em{font:600 12px/1 var(--round);font-style:normal;color:#B9AA95}
+.cta{margin-top:auto;height:58px;border-radius:18px;background:linear-gradient(180deg,var(--brassHi),var(--brass));color:#1E1408;display:flex;align-items:center;justify-content:space-between;padding:0 8px 0 20px;
+  box-shadow:0 1px 0 rgba(255,255,255,.38) inset,0 -1px 0 rgba(0,0,0,.15) inset,0 10px 20px -8px rgba(0,0,0,.65)}
+.cta b{font:700 17px/1 var(--sans)}
+.cta small{display:block;font:500 12px/1.2 var(--sans);opacity:.78;margin-top:4px}
+.cta .play{width:44px;height:44px;border-radius:14px;background:#1E1408;display:grid;place-items:center;box-shadow:0 1px 0 rgba(255,255,255,.12) inset}
+.col{display:flex;flex-direction:column;gap:10px}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:13px 16px;box-shadow:0 1px 2px var(--shadow)}
+.tile .lbl{font:600 11px/1 var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--ink2)}
+.duo{display:grid;grid-template-columns:1.25fr 1fr;gap:10px}
+.streak{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:center}
+.streak .num{font:600 38px/1 var(--serif);color:var(--brass);letter-spacing:-.02em;display:flex;align-items:center;gap:4px}
+.week{display:flex;gap:9px;margin-top:8px}
+.week span{display:flex;flex-direction:column;align-items:center;gap:4px;font:600 11px/1 var(--round);color:var(--ink3)}
+.week i{width:16px;height:16px;border-radius:8px;border:1.5px solid var(--line)}
+.week i.d{background:var(--brass);border-color:var(--brass)}
+.week i.t{border:2px solid var(--ink)}
+.xp{height:6px;border-radius:3px;background:var(--chip);margin-top:10px;overflow:hidden}
+.xp i{display:block;height:100%;width:68%;background:var(--ink);border-radius:3px}
+.mini{display:flex;justify-content:space-between;font:12px/1.2 var(--sans);color:var(--ink2);margin-top:8px}
+.mini b{color:var(--ink);font-family:var(--round)}
+.last h5{font:600 18px/1.1 var(--serif);margin:7px 0 0}
+.heat{display:grid;grid-template-columns:repeat(8,1fr);gap:4px;margin-top:10px}
+.heat div{height:30px;border-radius:7px;display:grid;place-items:center}
+.homeind{position:absolute;bottom:8px;left:50%;width:134px;height:5px;margin-left:-67px;border-radius:3px;background:var(--ink);opacity:.4}
+</style>
+</head>
+<body>
+<div class="page">
+
+<header class="hero">
+  <div class="eyebrow">Simple Piano · Round 3 · Visual direction</div>
+  <h1>Recital <em>Stand</em></h1>
+  <p>Round 2 settled the style (ivory paper, warm ink, walnut and brown felt, New York titles, ink-only play chrome, brass only for rewards). The votes split on execution. This round I'm not adding anything new to the style. I put the best-voted parts of each file into one screen and fixed every drawing bug the panel named: <b>UX's fixed verdict row</b> and chord-progress chip, <b>Mobile's lane-matches-keys grammar</b>, RH/LH labels and plain upcoming numerals, and <b>Recital's Home craft</b>. The rule underneath is the same: <b>on the play screen, a saturated colour always means a hand or a verdict.</b></p>
+</header>
+
+<!-- ================= 1. TOKENS ================= -->
+<h2><small>1 · Style tokens</small>Palette, type, spacing</h2>
+<p class="lede">There are three colour layers, and no layer borrows from another. <b>Neutrals</b> are used for all chrome. <b>Hands</b> mark music that hasn't been played yet. <b>Verdicts</b> replace the hand colour once a note is judged. Keys are always ivory in both themes, so they get their own key-surface hand tokens. That keeps the dark-mode outline on an ivory key strong, never a navy hole.</p>
+
+<h3>Neutrals (light / dark)</h3>
+<div class="grid g4">
+  <div class="sw"><div class="chips"><div style="background:#F7F2E8">#F7F2E8</div><div style="background:#15120F;color:#B9AC9B">#15120F</div></div><div class="meta"><b>Paper</b><span>Chrome, controls bar, Home</span></div></div>
+  <div class="sw"><div class="chips"><div style="background:#FDFAF3">#FDFAF3</div><div style="background:#1B1713;color:#B9AC9B">#1B1713</div></div><div class="meta"><b>Sheet</b><span>Staff surface, the lightest plane</span></div></div>
+  <div class="sw"><div class="chips"><div style="background:#1E1A17;color:#F2EADC">#1E1A17</div><div style="background:#F2EADC">#F2EADC</div></div><div class="meta"><b>Ink</b><span>Notation, playhead, selected state</span></div></div>
+  <div class="sw"><div class="chips"><div style="background:#5E544B;color:#fff">#5E544B</div><div style="background:#B9AC9B">#B9AC9B</div></div><div class="meta"><b>Ink 2</b><span>Labels, bar numbers, Ped., pedal lane</span></div></div>
+  <div class="sw"><div class="chips"><div style="background:#2E2119;color:#E8DCCB">#2E2119</div><div style="background:#0F0B09;color:#B9AC9B">#0F0B09</div></div><div class="meta"><b>Walnut</b><span>Keybed, cheeks, lip, workout card</span></div></div>
+  <div class="sw"><div class="chips"><div style="background:#4A2A22;color:#E8DCCB">#4A2A22</div><div style="background:#3A211B;color:#B9AC9B">#3A211B</div></div><div class="meta"><b>Felt</b><span>5 pt strip above the keys, never over them</span></div></div>
+  <div class="sw"><div class="chips"><div style="background:#F0E9DC">#F0E9DC</div><div style="background:#110E0C;color:#B9AC9B">#110E0C</div></div><div class="meta"><b>Fall lane</b><span>Falling-notes background</span></div></div>
+  <div class="sw"><div class="chips"><div style="background:linear-gradient(180deg,#C99549,#A8742F);color:#fff">#A8742F</div><div style="background:#D9A55B">#D9A55B</div></div><div class="meta"><b>Brass (reward)</b><span>Home/Results only: CTA, streak, stars</span></div></div>
+</div>
+
+<h3>Hands (before a note is judged)</h3>
+<div class="grid g4">
+  <div class="sw"><div class="chips"><div style="background:#2F6BEA;color:#fff">#2F6BEA</div><div style="background:#6E9BFF">#6E9BFF</div></div><div class="meta"><b>Right hand · blue</b><span>Solid fill: keys, bars, toggle dot</span></div></div>
+  <div class="sw"><div class="chips"><div style="background:#8A43D6;color:#fff">#8A43D6</div><div style="background:#B98AF5">#B98AF5</div></div><div class="meta"><b>Left hand · purple</b><span>Fill + 45° hatch on keys, bars, dot</span></div></div>
+  <div class="sw"><div class="chips"><div style="background:#E2EAFD">#E2EAFD</div><div style="background:#1D2944;color:#B9AC9B">#1D2944</div></div><div class="meta"><b>RH soft / LH soft</b><span>Waiting-chip pills (#EFE4FB / #2C2140)</span></div></div>
+  <div class="sw"><div class="chips"><div style="background:#2F6BEA;color:#fff">key</div><div style="background:#4A7BF0;color:#fff">#4A7BF0</div></div><div class="meta"><b>Key-surface hands</b><span>On ivory keys in both themes (LH #9B5BE6 dark)</span></div></div>
+</div>
+
+<h3>Verdicts (replace the hand colour)</h3>
+<div class="grid g3">
+  <div class="sw"><div class="chips"><div style="background:#1E9E4A;color:#fff">#1E9E4A</div><div style="background:#3DD47F">#3DD47F</div></div><div class="meta"><b>Perfect</b><span>Filled disc + white check</span></div></div>
+  <div class="sw"><div class="chips"><div style="background:#7CB83A">#7CB83A</div><div style="background:#B6E36A">#B6E36A</div></div><div class="meta"><b>Good</b><span>Ring + check in #3F7D16 (5.3:1 on paper)</span></div></div>
+  <div class="sw"><div class="chips"><div style="background:#E39A00">#E39A00</div><div style="background:#FFC23A">#FFC23A</div></div><div class="meta"><b>Late / early</b><span>Filled disc + ink arrow → late, ← early</span></div></div>
+  <div class="sw"><div class="chips"><div style="background:#D7372B;color:#fff">#D7372B</div><div style="background:#FF5B4C">#FF5B4C</div></div><div class="meta"><b>Wrong</b><span>× on the key actually played</span></div></div>
+  <div class="sw"><div class="chips"><div style="background:#8F857C;color:#fff">#8F857C</div><div style="background:#8A7F75;color:#fff">#8A7F75</div></div><div class="meta"><b>Not heard</b><span>Filled grey head (never hollow) + dash disc</span></div></div>
+  <div class="sw"><div class="chips"><div style="background:#1E1A17;color:#fff">ink</div><div style="background:#F2EADC">ink</div></div><div class="meta"><b>Sheet-only mode</b><span>Unplayed notes in ink, not grey</span></div></div>
+</div>
+
+<h3>Shape grammar: one meaning, one shape, everywhere</h3>
+<div class="card"><div class="legend" id="legend"></div>
+<p style="font:13px/1.55 var(--sans);color:#5E544B;margin:14px 0 0"><b>Verdicts live in the finger row</b>, not beside note heads. They replace the finger numeral in the row above the treble staff (RH) or below the bass staff (LH), so a whole bar can be judged in one horizontal glance. Every chip is a round disc. Hands are told apart by <b>row position plus an RH/LH label</b>, and on keys, falling bars, the hands toggle and the waiting chip by <b>solid versus 45° hatch</b>. Upcoming fingers are plain numerals with no chip. Only the current note, the after-next note (an outlined ring) and the verdicts get a disc. <b>Lit means play now, outlined means after that.</b> That grammar is the same in the finger row, the falling lane and on the keys.</p></div>
+
+<h3>Type scale (play-screen floor 11 pt)</h3>
+<div class="card">
+  <div class="type-row"><code>Display · NY Semibold 26 / Italic</code><span style="font:600 26px/1 var(--serif)">Hands together, <em style="font-weight:400">gently.</em></span></div>
+  <div class="type-row"><code>Song · NY Semibold 16</code><span style="font:600 16px/1 var(--serif)">Ode to Joy</span></div>
+  <div class="type-row"><code>Bar no. / Ped. · NY Italic 12</code><span style="font:italic 12px/1 var(--serif);color:#5E544B">2 &nbsp; 3 &nbsp; Ped.</span></div>
+  <div class="type-row"><code>Heard note · SF Rounded Bold 16</code><span style="font:700 16px/1 var(--round)">G4 <span style="font-weight:500;font-size:11px;color:#5E544B">−4¢</span></span></div>
+  <div class="type-row"><code>Finger · Rounded Bold 11 row / 15 key</code><span style="font:700 15px/1 var(--round)">1 2 3 4 5</span></div>
+  <div class="type-row"><code>Control · SF Pro Semibold 13</code><span style="font:600 13px/1 var(--sans)">75% · Both · Loop · Count 4 · Hints 2</span></div>
+  <div class="type-row"><code>Label floor · SF Pro Semibold 11 caps</code><span style="font:600 11px/1 var(--sans);letter-spacing:.1em;color:#5E544B">WAIT · BAR 2 OF 8 · RH · LH</span></div>
+</div>
+
+<h3>Spacing, radius, icons</h3>
+<div class="grid g3">
+  <div class="card"><b style="font:600 14px var(--sans)">Grid & bands</b><p style="font:13px/1.5 var(--sans);color:#5E544B;margin:6px 0 0">The grid is 4 pt. Safe insets are 62 pt left and right. The play bands are controls 44, staff 168, lane 72, felt 5, keys 95 and walnut lip 18, which holds the home indicator. The staff space is 10 pt. Only wood, felt and staff lines bleed into the insets.</p></div>
+  <div class="card"><b style="font:600 14px var(--sans)">Radius & targets</b><p style="font:13px/1.5 var(--sans);color:#5E544B;margin:6px 0 0">Controls are 32 pt capsules inside a <b>44 pt hit area</b> (the full bar height). Home tabs are 38 pt, inside a 44 pt header. Cards are 20 to 24 pt, keys 5 pt (bottom only) and chips fully round. All corners are <code>.continuous</code>.</p></div>
+  <div class="card"><b style="font:600 14px var(--sans)">Icons</b><p style="font:13px/1.5 var(--sans);color:#5E544B;margin:6px 0 0">SF Symbols, regular, 15 pt, in ink2: <code>metronome</code>, <code>repeat</code>, <code>mic.fill</code>, <code>pause.fill</code>, <code>flame.fill</code>. Every icon on the play screen also has a text label. Clefs, rests and Ped. come from Bravura, not from icons.</p></div>
+</div>
+
+<!-- ================= 2. PLAY SCREEN ================= -->
+<h2><small>2 · Play screen · Wait mode</small>Ode to Joy, bar 2: half-way through a chord</h2>
+<p class="lede">In bar 1 the player got E4 <b>Perfect</b>, F4 <b>late</b> (→) and G4 <b>Good</b>. The LH G3 was <b>Perfect</b> and the last LH E3 was <b>not heard</b>. The pinned clef column now ends at 124 pt with a 10 pt fade, so three judged beats of bar 1 are clear of it. Now the app waits on the G4 + G3 chord. G4 has been heard: its head and chip turn green, its key gets a green tint, and the waiting chip ticks it off. <b>G3 is lit</b>, so it's what to play now. <b>F4 is outlined</b>, so it comes after that. The outline shows in the finger row, the falling lane and on the key.</p>
+<div class="stage"><div class="phone"><div class="screen t-light" id="play-light"><div class="island"></div></div></div><div class="caption">Light · iPhone 16 Pro landscape, 874 × 402 pt, Dynamic Island on the left. Walnut cheeks fill the unsafe corners beside the keys.</div></div>
+<div class="stage"><div class="phone"><div class="screen t-dark" id="play-dark"><div class="island"></div></div></div><div class="caption">Dark, for evening practice under a lamp. Keys stay ivory (#E8DECD), so the outlined next key is an ivory key with a blue ring, never a dark hole.</div></div>
+
+<!-- ================= 3. HOME ================= -->
+<h2><small>3 · Home</small>One decision: Continue</h2>
+<p class="lede">The phone is already on the stand, so Home answers <i>what do I play now?</i> The walnut workout card is the only dark mass on the screen. In it sits one brass Continue button, 58 pt tall, with a dark play tile so it reads as a button. The tabs sit in the header at 38 pt inside a 44 pt band, which leaves the full height for content. The streak appears <b>once</b>, as a tile with week dots. The heat strip uses ink glyphs on the light verdict cells (Good, Late) and white glyphs only on the dark cells (Perfect, Wrong).</p>
+<div class="stage"><div class="phone"><div class="screen t-light">
+  <div class="island"></div>
+  <div class="home">
+    <div class="top">
+      <div class="wordmark"><i></i>Simple Piano</div>
+      <div class="tabs">
+        <span class="on"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 11l9-7 9 7v9H3z"/></svg>Today</span>
+        <span>Course</span><span>Library</span><span>Theory</span><span>Recordings</span>
+      </div>
+      <div class="iconbtn"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="var(--ink2)" stroke-width="1.7"><circle cx="10" cy="10" r="3"/><path d="M10 1.8v2.4M10 15.8v2.4M1.8 10h2.4M15.8 10h2.4M4.2 4.2l1.7 1.7M14.1 14.1l1.7 1.7M4.2 15.8l1.7-1.7M14.1 5.9l1.7-1.7"/></svg></div>
+    </div>
+    <div class="hgrid">
+      <div class="workout">
+        <div class="ey">Today's workout · 18 min · week 3</div>
+        <h4>Hands together, <em>gently.</em></h4>
+        <div class="step"><i style="background:#F4EBDD;color:#2E2119">✓</i><div><b>Warm-up · C position, both hands</b><span>Five-finger pattern at 60%</span></div><em>3 min</em></div>
+        <div class="step"><i style="border:2px solid #F4EBDD;color:#F4EBDD">2</i><div><b>Ode to Joy · bars 1–8</b><span>Wait mode · 75% · Hints 2</span></div><em>11 min</em></div>
+        <div class="step"><i style="border:1.5px solid rgba(244,235,221,.3);color:#B9AA95">3</i><div><b>Theory · Reading the bass clef</b><span>Name six notes</span></div><em>4 min</em></div>
+        <div class="cta"><div><b>Continue</b><small>Ode to Joy · picks up at bar 2</small></div>
+          <div class="play"><svg width="16" height="18" viewBox="0 0 16 18"><path d="M2.5 1.8v14.4L14.5 9z" fill="#E8BC78"/></svg></div></div>
+      </div>
+      <div class="col">
+        <div class="tile">
+          <div class="streak">
+            <div class="num"><svg width="20" height="24" viewBox="0 0 24 26"><path d="M12 1c1 5 7 7 7 14a7 7 0 0 1-14 0c0-4 2-6 3-8 .5 2 1.5 3 3 3-1-3 0-6 1-9z" fill="var(--brass)"/></svg>12</div>
+            <div><div class="lbl">Day streak · best 19</div>
+              <div class="week"><span><i class="d"></i>M</span><span><i class="d"></i>T</span><span><i class="d"></i>W</span><span><i class="d"></i>T</span><span><i class="d"></i>F</span><span><i class="t"></i>S</span><span><i></i>S</span></div></div>
+          </div>
+          <div class="mini" style="margin-top:10px"><span class="lbl" style="font-size:11px">Level 2 · Hands together</span><span><b>340</b> / 500 XP</span></div>
+          <div class="xp" style="margin-top:6px"><i></i></div>
+        </div>
+        <div class="tile last" style="flex:1">
+          <div style="display:flex;justify-content:space-between;align-items:center"><div class="lbl">Last run · yesterday</div>
+            <svg width="66" height="18" viewBox="0 0 66 18" id="stars"></svg></div>
+          <h5>Ode to Joy · bars 1–8</h5>
+          <div class="mini"><span>Accuracy <b>86%</b></span><span>Timing <b>+18 ms</b> late</span><span>Tempo <b>75%</b></span></div>
+          <div class="heat" id="heat"></div>
+          <div class="mini" style="margin-top:5px;font-size:11px;color:var(--ink3)"><span>Bar 1</span><span>Bar 6 needs work</span><span>Bar 8</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="homeind"></div>
+  </div>
+</div></div><div class="caption">Home · light · 874 × 402 pt. Brass appears only here and on Results, for Continue, the streak and stars.</div></div>
+
+<!-- ================= 4. RATIONALE ================= -->
+<h2><small>4 · Rationale</small>Why this works on a music stand</h2>
+<div class="notes"><ul>
+  <li><b>Reading at 60–80 cm comes first.</b> The staff space is 10 pt, so heads are about 13 × 10 pt. Staff lines are full-contrast ink at 1.1 pt, with no opacity. Nothing on the play screen is smaller than 11 pt. The heard note is 16 pt and the finger numbers on keys are 15 pt on a 24 pt disc.</li>
+  <li><b>One row for judgement.</b> Verdict glyphs replace the finger numeral in a fixed row. Note heads stay honest notation, and a whole bar's results read as one line of discs: ✓ → ○✓ above, ✓ – below.</li>
+  <li><b>One grammar for "now" and "next".</b> Lit means play now and an outlined ring means after that. The grammar is identical in the finger row, the falling lane and on the keys, so the eye can jump between bands without translating.</li>
+  <li><b>Hands busy, the screen explains itself.</b> The waiting chip names each chord note with its hand cue (a solid dot or a hatched square) and ticks off the ones already heard. The mic capsule beside it answers "did it hear me?" with the note, the cents and a 5-step level.</li>
+  <li><b>Colour means music, never chrome.</b> The playhead, its band, the selected segment, the meter, the pedal lane and the countdown are all ink or ink2. Brass is a reward and stays off the play screen, so it can never be read as Late. The felt is brown, so the only red near the keys is a Wrong.</li>
+  <li><b>Character at the edges, calm in the middle.</b> The walnut cheeks, lip and felt make the phone feel like part of the instrument. The italic serif bar numbers and Ped. add an engraved touch. The reading area stays plain paper and ink.</li>
+  <li><b>Spec conflict, kept as agreed.</b> In Wait mode, unplayed notes are hand-coloured. The spec's "grey until played" reading test lives in Sheet-only mode, where unplayed notes are ink, so grey keeps one meaning: Not heard.</li>
+</ul></div>
+
+<h3>Round-2 review points and how this file answers them</h3>
+<table class="map">
+  <tr><th>Feedback</th><th>Round 3</th></tr>
+  <tr><td>The playhead band was solid ink without animation (UX)</td><td>The band has a base <code>fill-opacity: .07</code>. Motion only breathes the group between 70% and 100% of that, and Reduce Motion stops it at the base.</td></tr>
+  <tr><td>The after-next bar was filled in the lane but outlined on its key</td><td>The F4 bar is outlined in the lane, F4's finger chip is a ring and the F4 key is outlined. All three agree.</td></tr>
+  <tr><td>Upcoming bars were clipped into slivers at the top of the lane</td><td>The lane shows exactly 3 beats. Bars start on beat boundaries, and a 14 pt fade at the top softens new arrivals.</td></tr>
+  <tr><td>The pinned clef column hid bar 1 (UX); the clef fade washed over notes (Recital)</td><td>The pinned column ends at 124 pt with a 10 pt fade. The first visible judged note is at 147.</td></tr>
+  <tr><td>Bar numbers crashed into the finger row (Recital)</td><td>Bar numbers moved to the gap between the staves, as italic ink2 numerals just after each barline. The current bar's number is in the controls bar (BAR 2 OF 8), so nothing sits under the playhead.</td></tr>
+  <tr><td>Badges beside heads were clutter; small 12 pt badges (Mobile, Recital)</td><td>Verdicts are 15 pt discs in the fixed finger row.</td></tr>
+  <tr><td>Square LH chips read like checkboxes (UX)</td><td>All chips are round. The hand is shown by row, the RH/LH label and the hatch.</td></tr>
+  <tr><td>Every upcoming finger had a circle, which made the row busy</td><td>Upcoming fingers are plain rounded numerals in ink2.</td></tr>
+  <tr><td>Controls were ambiguous ('1–5', a bare '4', an unlabelled dot)</td><td>The controls read Loop, Count 4 and Hints 2, and the mic capsule shows a 5-step level. Every control fills the 44 pt bar height.</td></tr>
+  <tr><td>The playhead ran into the key-aligned lane</td><td>The playhead stops at the bottom of the staff band.</td></tr>
+  <tr><td>The waiting chip used text colour only to tell hands apart; it showed no chord progress</td><td>The chip shows a solid dot for G4 and a hatched square for G3, and a ✓ on the note already heard.</td></tr>
+  <tr><td>The felt overlapped the keys; the home indicator sat on the keys</td><td>The felt sits above the keys, and an 18 pt walnut lip below the keys carries the home indicator.</td></tr>
+  <tr><td>Dark-mode next key turned navy</td><td>Keys stay ivory in dark mode. The key-surface hand tokens keep the ring strong.</td></tr>
+  <tr><td>Only C4 was labelled; 'Pedal press' read awkwardly</td><td>C3, C4 and C5 are labelled. The pedal chip reads "Pedal change · in 2 beats".</td></tr>
+  <tr><td>Home showed the streak twice; flat CTA; low-contrast heat glyphs</td><td>The streak appears once. Continue has a brass gradient and a dark play tile. Heat glyphs are ink on light cells.</td></tr>
+</table>
+
+<h3>SwiftUI build notes</h3>
+<div class="notes"><ul>
+  <li><b>Tokens:</b> one Asset Catalog colour set per token (Any / Dark / High Contrast), exposed as <code>Color.Piano.ink</code>, <code>.hand(.right, surface: .key)</code> and <code>.verdict(.late)</code>. Chrome views may only import the neutral namespace. A lint rule blocks hand and verdict colours outside the three music renderers.</li>
+  <li><b>Layout:</b> a <code>VStack(spacing: 0)</code> of <code>ControlsBar</code> (real views, each <code>.frame(height: 44).contentShape(Rectangle())</code>), <code>StaffCanvas</code>, <code>FallingCanvas</code> and <code>KeyboardCanvas</code>. All three canvases read one <code>@Observable Transport</code> clock. <code>TimelineView(.animation(paused: transport.isWaiting))</code> pauses the redraw in Wait mode.</li>
+  <li><b>Staff:</b> <code>Canvas</code> with <code>staffSpace = 10</code> (12 on iPad). Glyphs come from Bravura via <code>context.resolve(Text)</code>, cached once. The pinned clef, brace and time-signature layer is 124 pt wide with a 10 pt gradient mask. The finger/verdict rows are drawn at <code>trebleTop − 14</code> and <code>bassBottom + 14</code>. Bar numbers go in the inter-staff gap.</li>
+  <li><b>One pure function</b> <code>noteStyle(hand, state, verdict) → (fill, chip, keyStyle)</code> drives the heads, chips, bars and keys, so the lit/outlined/verdict grammar can't drift between bands. Unit-test it as a table.</li>
+  <li><b>Hatch:</b> a 6 pt diagonal <code>ImagePaint</code> tile at 38% white over LH fills. It gets stronger under <code>accessibilityDifferentiateWithoutColor</code>.</li>
+  <li><b>Playhead:</b> an ink <code>Rectangle</code> plus a band at <code>.opacity(0.07)</code>. The pulse is a <code>phaseAnimator</code> between 0.7× and 1× and is disabled under Reduce Motion.</li>
+  <li><b>Mic meter:</b> lives outside the TimelineView and is fed at 30 Hz from the pitch detector's <code>AsyncStream</code>. The note name only shows once the pitch has been stable for 60 ms; otherwise it shows "–".</li>
+  <li><b>Wood:</b> walnut cheeks and lip are backgrounds with <code>.ignoresSafeArea()</code>. Content uses the 62 pt insets. Use <code>.persistentSystemOverlays(.hidden)</code> while playing and lock the app to landscape.</li>
+</ul></div>
+
+</div>
+
+<script>
+/* ================= GLYPHS + CHIPS ================= */
+const G={
+  check:'M-3.6 0.3 L-1.1 2.9 L3.8 -2.6',
+  late:'M-3.8 0 H3 M0.2 -3 L3.4 0 L0.2 3',
+  early:'M3.8 0 H-3 M-0.2 -3 L-3.4 0 L-0.2 3',
+  wrong:'M-3 -3 L3 3 M3 -3 L-3 3',
+  miss:'M-3.4 0 H3.4'
+};
+const VCOL={perfect:'var(--perfect)',good:'var(--good)',late:'var(--late)',early:'var(--late)',wrong:'var(--wrong)',miss:'var(--miss)'};
+function chip(x,y,hand,kind,label,r=7.5,fs=11){
+  const hc=hand==='R'?'var(--rh)':'var(--lh)';
+  const ty=y+fs*0.36;
+  if(kind==='up') return `<text x="${x}" y="${ty}" text-anchor="middle" style="font:700 ${fs+1}px var(--round);fill:var(--ink2)">${label}</text>`;
+  if(kind==='now') return `<circle cx="${x}" cy="${y}" r="${r}" style="fill:${hc}"/><text x="${x}" y="${ty}" text-anchor="middle" style="font:700 ${fs}px var(--round);fill:#fff">${label}</text>`;
+  if(kind==='next') return `<circle cx="${x}" cy="${y}" r="${r-0.8}" style="fill:var(--sheet);stroke:${hc};stroke-width:1.7"/><text x="${x}" y="${ty}" text-anchor="middle" style="font:700 ${fs}px var(--round);fill:${hc}">${label}</text>`;
+  const m={perfect:['#fff',G.check,1],good:['var(--goodInk)',G.check,0],late:['#1E1A17',G.late,1],early:['#1E1A17',G.early,1],wrong:['#fff',G.wrong,1],miss:['#fff',G.miss,1]}[kind];
+  const sc=r/7.5;
+  let s= m[2] ? `<circle cx="${x}" cy="${y}" r="${r}" style="fill:${VCOL[kind]}"/>`
+              : `<circle cx="${x}" cy="${y}" r="${r-1}" style="fill:var(--sheet);stroke:var(--good);stroke-width:${2.2*sc}"/>`;
+  return s+`<path d="${m[1]}" transform="translate(${x} ${y}) scale(${sc})" style="fill:none;stroke:${m[0]};stroke-width:2;stroke-linecap:round;stroke-linejoin:round"/>`;
+}
+
+/* ================= MUSIC MODEL ================= */
+const STEP={C:0,D:1,E:2,F:3,G:4,A:5,B:6};
+const st=p=>STEP[p[0]]+7*(+p[p.length-1]);
+const yOf=(p,h)=>h==='R'?110-(st(p)-30)*5:138-(st(p)-26)*5;
+const keyX=p=>62+(st(p)-st('C3'))*50;
+// barlines at 88, 280, 472, 664 ; beats at bar+11+48k
+const NOTES=[
+  // bar 1 (judged); beat 1 sits under the pinned column
+  {x:99,p:'E4',h:'R',d:'q',v:'perfect',f:3},{x:147,p:'E4',h:'R',d:'q',v:'perfect',f:3},
+  {x:195,p:'F4',h:'R',d:'q',v:'late',f:4},{x:243,p:'G4',h:'R',d:'q',v:'good',f:5},
+  {x:99,p:'C3',h:'L',d:'h',v:'perfect',f:5},{x:195,p:'G3',h:'L',d:'q',v:'perfect',f:1},{x:243,p:'E3',h:'L',d:'q',v:'miss',f:3},
+  // bar 2: chord G4 (heard) + G3 (waiting), then F4 after-next
+  {x:291,p:'G4',h:'R',d:'q',v:'perfect',f:5,heard:1},{x:339,p:'F4',h:'R',d:'q',s:'next',f:4},
+  {x:387,p:'E4',h:'R',d:'q',f:3},{x:435,p:'D4',h:'R',d:'q',f:2},
+  {x:291,p:'G3',h:'L',d:'h',s:'now',f:1},{x:387,p:'D3',h:'L',d:'h',f:4},
+  // bar 3
+  {x:483,p:'C4',h:'R',d:'q',f:1},{x:531,p:'C4',h:'R',d:'q',f:1},{x:579,p:'D4',h:'R',d:'q',f:2},{x:627,p:'E4',h:'R',d:'q',f:3},
+  {x:483,p:'C3',h:'L',d:'w',f:5},
+  // bar 4
+  {x:675,p:'E4',h:'R',d:'q',f:3},{x:723,p:'D4',h:'R',d:'q',f:2},{x:771,p:'D4',h:'R',d:'h',f:2},
+  {x:675,p:'G3',h:'L',d:'w',f:1}
+];
+
+function note(n){
+  const y=yOf(n.p,n.h), hc=n.h==='R'?'var(--rh)':'var(--lh)';
+  const col=n.v?VCOL[n.v]:hc;
+  let s='';
+  if(n.h==='R' && y>=120) s+=`<line x1="${n.x-11}" x2="${n.x+11}" y1="120" y2="120" style="stroke:var(--staff);stroke-width:1.3"/>`;
+  if(n.s==='now') s+=`<circle cx="${n.x}" cy="${y}" r="12" style="fill:${hc};opacity:.18"/>`;
+  s+= n.d!=='q'
+    ? `<ellipse cx="${n.x}" cy="${y}" rx="6.1" ry="4.4" transform="rotate(-20 ${n.x} ${y})" style="fill:var(--sheet);stroke:${col};stroke-width:2.3"/>`
+    : `<ellipse cx="${n.x}" cy="${y}" rx="6.6" ry="4.9" transform="rotate(-20 ${n.x} ${y})" style="fill:${col}"/>`;
+  if(n.d!=='w'){
+    const down = n.h==='L' && st(n.p)>=22;
+    s+= down ? `<line x1="${n.x-6}" x2="${n.x-6}" y1="${y+1}" y2="${y+28}" style="stroke:${col};stroke-width:1.6"/>`
+             : `<line x1="${n.x+6}" x2="${n.x+6}" y1="${y-1}" y2="${y-(n.h==='R'?30:28)}" style="stroke:${col};stroke-width:1.6"/>`;
+  }
+  const ry=n.h==='R'?56:192;
+  const kind=n.v?n.v:(n.s||'up');
+  s+=chip(n.x,ry,n.h,kind,n.f);
+  return s;
+}
+
+/* ================= PLAY SCREEN ================= */
+function playSVG(P){
+  const W=874,H=402,PH=291;
+  const hatch=`url(#${P}h)`;
+  let s=`<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <pattern id="${P}h" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="2.2" height="6" fill="rgba(255,255,255,.4)"/></pattern>
+    <linearGradient id="${P}fadeL" x1="0" x2="1"><stop offset="0" style="stop-color:var(--sheet);stop-opacity:1"/><stop offset="1" style="stop-color:var(--sheet);stop-opacity:0"/></linearGradient>
+    <linearGradient id="${P}fadeR" x1="0" x2="1"><stop offset="0" style="stop-color:var(--sheet);stop-opacity:0"/><stop offset="1" style="stop-color:var(--sheet);stop-opacity:1"/></linearGradient>
+    <linearGradient id="${P}fadeT" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--fall);stop-opacity:1"/><stop offset="1" style="stop-color:var(--fall);stop-opacity:0"/></linearGradient>
+    <linearGradient id="${P}bk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--keyB2)"/><stop offset="1" style="stop-color:var(--keyB)"/></linearGradient>
+    <linearGradient id="${P}wk" x1="0" y1="0" x2="0" y2="1"><stop offset=".78" style="stop-color:var(--keyW)"/><stop offset="1" style="stop-color:var(--keyEdge);stop-opacity:.6"/></linearGradient>
+    <linearGradient id="${P}wood" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:var(--walnut2)"/><stop offset="1" style="stop-color:var(--walnut)"/></linearGradient>
+    <filter id="${P}sh" x="-20%" y="-40%" width="140%" height="190%"><feDropShadow dx="0" dy="3" stdDeviation="4" style="flood-color:var(--shadow)"/></filter>
+  </defs>`;
+
+  /* ---- surfaces ---- */
+  s+=`<rect width="${W}" height="${H}" style="fill:var(--paper)"/>
+  <rect y="44" width="${W}" height="168" style="fill:var(--sheet)"/>
+  <line x1="0" x2="${W}" y1="44.5" y2="44.5" style="stroke:var(--line)"/>
+  <rect x="124" y="45" width="${PH-124}" height="167" style="fill:var(--ink);opacity:.035"/>`;
+  // staff lines (full contrast)
+  for(let i=0;i<5;i++){
+    s+=`<line x1="66" x2="${W}" y1="${70+i*10}" y2="${70+i*10}" style="stroke:var(--staff);stroke-width:1.1"/>`;
+    s+=`<line x1="66" x2="${W}" y1="${138+i*10}" y2="${138+i*10}" style="stroke:var(--staff);stroke-width:1.1"/>`;
+  }
+  // barlines + italic numbers in the inter-staff gap
+  [88,280,472,664].forEach((bx,i)=>{
+    s+=`<line x1="${bx}" x2="${bx}" y1="70" y2="178" style="stroke:var(--staff);stroke-width:1.3"/>`;
+    if(i>1) s+=`<text x="${bx+3}" y="133" style="font:italic 12px var(--serif);fill:var(--ink2)">${i+1}</text>`;
+  });
+  // pedal lane: held, change notch at bar 2 beat 3 (387), release before bar 4
+  s+=`<path d="M134 208 H382 L387 202 L392 208 H655 V202" style="fill:none;stroke:var(--ink2);stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round"/>`;
+  // notes
+  NOTES.forEach(n=>s+=note(n));
+
+  /* ---- right edge fade ---- */
+  s+=`<rect x="800" y="45" width="74" height="167" fill="url(#${P}fadeR)"/>`;
+
+  /* ---- pinned column (ends at 124, 10 pt fade) ---- */
+  s+=`<rect x="0" y="45" width="124" height="167" style="fill:var(--sheet)"/><rect x="124" y="45" width="10" height="167" fill="url(#${P}fadeL)"/>`;
+  for(let i=0;i<5;i++) s+=`<line x1="66" x2="124" y1="${70+i*10}" y2="${70+i*10}" style="stroke:var(--staff);stroke-width:1.1"/><line x1="66" x2="124" y1="${138+i*10}" y2="${138+i*10}" style="stroke:var(--staff);stroke-width:1.1"/>`;
+  s+=`<line x1="66" x2="66" y1="70" y2="178" style="stroke:var(--staff);stroke-width:2"/>
+  <path d="M63 70 C56 76 61 116 55 124 C61 132 56 172 63 178" style="fill:none;stroke:var(--staff);stroke-width:2.4;stroke-linecap:round"/>
+  <text x="68" y="116" style="font-size:76px;fill:var(--ink);font-family:'Apple Symbols','Noto Music',serif">&#x1D11E;</text>
+  <text x="70" y="169" style="font-size:40px;fill:var(--ink);font-family:'Apple Symbols','Noto Music',serif">&#x1D122;</text>
+  ${[89,109,157,177].map(y=>`<text x="110" y="${y}" text-anchor="middle" style="font:800 21px var(--serif);fill:var(--ink)">4</text>`).join('')}
+  <text x="122" y="60" text-anchor="end" style="font:700 11px var(--sans);letter-spacing:.06em;fill:var(--ink3)">RH</text>
+  <text x="122" y="196" text-anchor="end" style="font:700 11px var(--sans);letter-spacing:.06em;fill:var(--ink3)">LH</text>
+  <text x="70" y="210" style="font:italic 12px var(--serif);fill:var(--ink2)">Ped.</text>`;
+
+  /* ---- playhead (staff band only) ---- */
+  s+=`<rect class="ph-band" x="${PH-13}" y="45" width="26" height="167" style="fill:var(--ink);fill-opacity:.07"/>
+  <line x1="${PH}" x2="${PH}" y1="45" y2="212" style="stroke:var(--ink);stroke-width:2"/>
+  <path d="M${PH-5} 45 H${PH+5} L${PH} 50.5 Z" style="fill:var(--ink)"/>`;
+  NOTES.filter(n=>n.x===PH).forEach(n=>s+=note(n));
+
+  /* ---- falling lane: 3 beats, 24 pt per beat, bottom = now ---- */
+  s+=`<rect y="212" width="${W}" height="72" style="fill:var(--fall)"/>`;
+  for(let i=0;i<=15;i++){ const x=62+i*50, c=(i%7===0); s+=`<line x1="${x}" x2="${x}" y1="212" y2="284" style="stroke:var(--line);stroke-width:${c?1.2:.7}"/>`; }
+  const bar=(p,h,y1,y2,mode)=>{
+    const x=keyX(p)+5;
+    const c=h==='R'?'var(--rh)':'var(--lh)', ck=h==='R'?'var(--rhKey)':'var(--lhKey)';
+    const hh=y2-y1-2; let o='';
+    if(mode==='now'){ o+=`<rect x="${x}" y="${y1+1}" width="40" height="${hh}" rx="7" style="fill:${ck}"/>`; if(h==='L') o+=`<rect x="${x}" y="${y1+1}" width="40" height="${hh}" rx="7" fill="${hatch}"/>`;
+      o+=`<text x="${x+20}" y="${y2-9}" text-anchor="middle" style="font:700 11px var(--round);fill:#fff">${p}</text>`; }
+    if(mode==='heard'){ o+=`<rect x="${x}" y="${y1+1}" width="40" height="${hh}" rx="7" style="fill:var(--perfect)"/><path d="${G.check}" transform="translate(${x+20} ${(y1+y2)/2})" style="fill:none;stroke:#fff;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round"/>`; }
+    if(mode==='next'){ o+=`<rect x="${x+1}" y="${y1+2}" width="38" height="${hh-2}" rx="6.5" style="fill:var(--fall);stroke:${c};stroke-width:2.2"/><text x="${x+20}" y="${y2-8}" text-anchor="middle" style="font:700 11px var(--round);fill:${c}">${p}</text>`; }
+    if(mode==='up'){ o+=`<rect x="${x}" y="${y1+1}" width="40" height="${hh}" rx="7" style="fill:${c};opacity:.5"/>`; if(h==='L') o+=`<rect x="${x}" y="${y1+1}" width="40" height="${hh}" rx="7" fill="${hatch}" opacity=".6"/>`; }
+    return o;
+  };
+  s+=bar('G3','L',236,284,'now')+bar('G4','R',260,284,'heard')+bar('F4','R',236,260,'next')+bar('E4','R',212,236,'up')+bar('D3','L',212,236,'up');
+  s+=`<rect y="212" width="${W}" height="7" fill="url(#${P}fadeT)"/>`;
+
+  // waiting chip: hand cue + per-note progress
+  s+=`<g filter="url(#${P}sh)"><rect x="316" y="229" width="192" height="34" rx="17" style="fill:var(--card);stroke:var(--line)"/></g>
+  <circle class="wait-dot" cx="331" cy="246" r="3.5" style="fill:var(--ink)"/>
+  <text x="340" y="250" style="font:600 11px var(--sans);fill:var(--ink2)">Waiting for</text>
+  <rect x="402" y="236" width="52" height="20" rx="10" style="fill:var(--rhSoft)"/>
+  <circle cx="412" cy="246" r="3.6" style="fill:var(--rh)"/>
+  <text x="419" y="250.5" style="font:700 12px var(--round);fill:var(--rh)">G4</text>
+  <path d="${G.check}" transform="translate(445 246) scale(.8)" style="fill:none;stroke:var(--perfect);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round"/>
+  <rect x="459" y="236" width="42" height="20" rx="10" style="fill:var(--lhSoft);stroke:var(--lh);stroke-width:1.2;stroke-dasharray:3 2"/>
+  <rect x="465" y="242.5" width="7" height="7" rx="1.5" style="fill:var(--lh)"/><rect x="465" y="242.5" width="7" height="7" rx="1.5" fill="${hatch}"/>
+  <text x="476" y="250.5" style="font:700 12px var(--round);fill:var(--lh)">G3</text>`;
+  // pedal countdown (ink only)
+  s+=`<g filter="url(#${P}sh)"><rect x="676" y="229" width="126" height="34" rx="17" style="fill:var(--card);stroke:var(--line)"/></g>
+  <circle cx="694" cy="246" r="10" style="fill:none;stroke:var(--line);stroke-width:2.6"/>
+  <path d="M694 236 A10 10 0 0 1 694 256" style="fill:none;stroke:var(--ink);stroke-width:2.6;stroke-linecap:round"/>
+  <text x="694" y="250.5" text-anchor="middle" style="font:700 12px var(--round);fill:var(--ink)">2</text>
+  <text x="711" y="243" style="font:italic 12px var(--serif);fill:var(--ink2)">Pedal change</text>
+  <text x="711" y="257" style="font:600 11px var(--sans);fill:var(--ink)">in 2 beats</text>`;
+
+  /* ---- keybed: felt above keys, walnut cheeks + lip ---- */
+  s+=`<rect y="284" width="${W}" height="${H-284}" fill="url(#${P}wood)"/>
+  <rect x="0" y="289" width="62" height="${H-289}" style="fill:var(--walnut2)"/><rect x="812" y="289" width="62" height="${H-289}" style="fill:var(--walnut2)"/>
+  <rect x="58" y="289" width="4" height="95" style="fill:#000;opacity:.25"/><rect x="812" y="289" width="4" height="95" style="fill:#000;opacity:.25"/>
+  <rect y="284" width="${W}" height="5" style="fill:var(--felt)"/>`;
+  const whites=['C3','D3','E3','F3','G3','A3','B3','C4','D4','E4','F4','G4','A4','B4','C5'];
+  const keyPath=(x,y,w,h,r)=>`M${x} ${y} H${x+w} V${y+h-r} Q${x+w} ${y+h} ${x+w-r} ${y+h} H${x+r} Q${x} ${y+h} ${x} ${y+h-r} Z`;
+  whites.forEach((p,i)=>{
+    const x=62+i*50+0.75, d=keyPath(x,289,48.5,95,5);
+    let fill=`url(#${P}wk)`; if(p==='G3') fill='var(--lhKey)';
+    s+=`<path d="${d}" style="fill:${fill};stroke:var(--keyEdge);stroke-width:.6"/>`;
+    if(p==='G3') s+=`<path d="${d}" fill="${hatch}"/>`;
+    if(p==='G4') s+=`<path d="${d}" style="fill:var(--perfect);opacity:.22"/><rect x="${x}" y="289" width="48.5" height="4" style="fill:var(--perfect)"/>`;
+    if(p==='F4') s+=`<rect x="${x+3.5}" y="296" width="41.5" height="83" rx="4" style="fill:none;stroke:var(--rhKey);stroke-width:3"/>`;
+    if(p[0]==='C') s+=`<text x="${x+24.25}" y="377" text-anchor="middle" style="font:600 11px var(--sans);fill:#8C8074">${p}</text>`;
+  });
+  const off={0:-4,1:4,3:-5,4:0,5:5};
+  for(let i=0;i<14;i++){ const d=i%7; if(off[d]===undefined) continue;
+    const x=62+(i+1)*50-14+off[d];
+    s+=`<path d="${keyPath(x,289,28,58,3.5)}" fill="url(#${P}bk)"/><rect x="${x+4}" y="338" width="20" height="5" rx="2" style="fill:#fff;opacity:.08"/>`; }
+  // felt shadow on key tops
+  s+=`<rect x="62" y="289" width="750" height="3" style="fill:#000;opacity:.12"/>`;
+  // finger discs on keys (round for both hands)
+  const gx=keyX('G3')+25, g4=keyX('G4')+25, fx=keyX('F4')+25;
+  s+=`<circle cx="${gx}" cy="356" r="12" style="fill:#fff"/><text x="${gx}" y="361.5" text-anchor="middle" style="font:800 15px var(--round);fill:var(--lhKey)">1</text>
+  <circle cx="${g4}" cy="356" r="12" style="fill:var(--perfect)"/><path d="${G.check}" transform="translate(${g4} 356) scale(1.3)" style="fill:none;stroke:#fff;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round"/>
+  <circle cx="${fx}" cy="356" r="11" style="fill:var(--keyW);stroke:var(--rhKey);stroke-width:2"/><text x="${fx}" y="361.5" text-anchor="middle" style="font:800 15px var(--round);fill:var(--rhKey)">4</text>`;
+  s+=`<rect x="370" y="392" width="134" height="5" rx="2.5" style="fill:#fff;opacity:.5"/>`;
+
+  /* ---- controls bar (44 pt hit, 32 pt capsules) ---- */
+  const pill=(x,w,inner,on)=>`<rect x="${x}" y="6" width="${w}" height="32" rx="16" style="fill:${on?'var(--ink)':'var(--chip)'}"/>${inner}`;
+  const t=(x,txt,c='var(--ink)',a='start')=>`<text x="${x}" y="26.5" text-anchor="${a}" style="font:600 13px var(--sans);fill:${c}">${txt}</text>`;
+  s+=`<circle cx="78" cy="22" r="16" style="fill:var(--chip)"/><path d="M81 15 L74 22 L81 29" style="fill:none;stroke:var(--ink);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round"/>
+  <text x="102" y="20" style="font:600 16px var(--serif);fill:var(--ink)">Ode to Joy</text>
+  <text x="102" y="36" style="font:600 11px var(--sans);letter-spacing:.08em;fill:var(--ink2)">WAIT · BAR 2 OF 8</text>`;
+  s+=pill(222,68,`<path d="M233 30 L237 14 H241 L245 30 Z M239 26 L247 16" style="fill:none;stroke:var(--ink2);stroke-width:1.6;stroke-linejoin:round;stroke-linecap:round"/>`+t(251,'75%'));
+  s+=`<rect x="300" y="6" width="134" height="32" rx="16" style="fill:var(--chip)"/>
+  <rect x="340" y="9" width="52" height="26" rx="13" style="fill:var(--ink)"/>
+  <rect x="309" y="18.5" width="8" height="8" rx="1.8" style="fill:var(--lh)"/><rect x="309" y="18.5" width="8" height="8" rx="1.8" fill="${hatch}"/>${t(321,'L')}
+  ${t(366,'Both','var(--paper)','middle')}
+  <circle cx="405" cy="22.5" r="4.2" style="fill:var(--rh)"/>${t(413,'R')}`;
+  s+=pill(438,70,`<path d="M448 20 a6 5 0 0 1 6 -5 h5 M457 12 l3 3 -3 3 M462 24 a6 5 0 0 1 -6 5 h-5 M453 32 l-3 -3 3 -3" style="fill:none;stroke:var(--ink2);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round"/>`+t(469,'Loop'));
+  s+=pill(516,74,t(527,'Count 4'));
+  s+=pill(598,70,t(609,'Hints 2'));
+  s+=pill(676,98,`<rect x="686" y="14" width="7" height="12" rx="3.5" style="fill:var(--ink2)"/><path d="M683 23 a6.5 6.5 0 0 0 13 0 M689.5 29.5 V32" style="fill:none;stroke:var(--ink2);stroke-width:1.5;stroke-linecap:round"/>
+   ${[4,6,8,10,12].map((h,i)=>`<rect x="${701+i*3.6}" y="${29-h}" width="2.4" height="${h}" rx="1.2" style="fill:var(--ink2);opacity:${i<4?1:.3}"/>`).join('')}
+   <text x="724" y="28" style="font:700 16px var(--round);fill:var(--ink)">G4</text><text x="749" y="27" style="font:500 11px var(--round);fill:var(--ink2)">−4¢</text>`);
+  s+=`<circle cx="796" cy="22" r="16" style="fill:var(--chip)"/><rect x="790" y="15" width="4" height="14" rx="1.5" style="fill:var(--ink)"/><rect x="798" y="15" width="4" height="14" rx="1.5" style="fill:var(--ink)"/>`;
+  return s+'</svg>';
+}
+document.getElementById('play-light').insertAdjacentHTML('beforeend',playSVG('lt'));
+document.getElementById('play-dark').insertAdjacentHTML('beforeend',playSVG('dk'));
+
+/* ================= LEGEND ================= */
+const LEG=[
+  ['R','now','3','Now','filled disc'],['R','next','4','After next','outlined ring'],['R','up','2','Upcoming','plain numeral'],
+  ['R','perfect','','Perfect','check'],['R','good','','Good','ring + check'],['R','late','','Late','arrow →'],['R','early','','Early','arrow ←'],
+  ['R','wrong','','Wrong','× on played key'],['R','miss','','Not heard','dash, grey head']
+];
+document.getElementById('legend').innerHTML=LEG.map(([h,k,l,n,d])=>
+  `<figure class="t-light"><svg width="40" height="40" viewBox="-20 -20 40 40">${chip(0,0,h,k,l,13,16)}</svg><b>${n}</b>${d}</figure>`).join('')
+ + `<figure class="t-light" style="width:120px"><svg width="96" height="40" viewBox="0 0 96 40"><defs><pattern id="lgh" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="2.2" height="6" fill="rgba(255,255,255,.4)"/></pattern></defs>
+   <rect x="2" y="4" width="28" height="34" rx="4" style="fill:var(--rh)"/><rect x="34" y="4" width="28" height="34" rx="4" style="fill:var(--lh)"/><rect x="34" y="4" width="28" height="34" rx="4" fill="url(#lgh)"/>
+   <rect x="66" y="4" width="28" height="34" rx="4" style="fill:#FFFDF7;stroke:#D3C8B7"/><rect x="69" y="7" width="22" height="28" rx="3" style="fill:none;stroke:var(--rh);stroke-width:2.5"/></svg><b>Keys & bars</b>RH solid · LH hatch · next outlined</figure>`;
+
+/* ================= HOME bits ================= */
+const star=(x,f)=>`<path transform="translate(${x} 9)" d="M0 -8 L2.4 -2.6 L8 -2.4 L3.6 1.2 L5 7 L0 3.8 L-5 7 L-3.6 1.2 L-8 -2.4 L-2.4 -2.6Z" style="fill:${f?'var(--brass)':'none'};stroke:var(--brass);stroke-width:1.4;stroke-linejoin:round"/>`;
+document.getElementById('stars').innerHTML=star(10,1)+star(33,1)+star(56,0);
+const HEAT=['perfect','perfect','good','perfect','late','wrong','good','perfect'];
+document.getElementById('heat').innerHTML=HEAT.map(v=>{
+  const ink={perfect:'#fff',good:'#1E1A17',late:'#1E1A17',wrong:'#fff'}[v];
+  const g={perfect:G.check,good:G.check,late:G.late,wrong:G.wrong}[v];
+  return `<div style="background:${VCOL[v]}"><svg width="14" height="14" viewBox="-7 -7 14 14"><path d="${g}" style="fill:none;stroke:${ink};stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round"/></svg></div>`;
+}).join('');
+</script>
+</body>
+</html>

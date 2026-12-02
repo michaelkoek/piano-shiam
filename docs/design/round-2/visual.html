@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Recital — Simple Piano visual direction (round 2)</title>
+<style>
+/* ============ THEME TOKENS ============ */
+.t-light{
+  --paper:#FAF6EE; --sheet:#FFFDF8; --past:rgba(30,26,23,.035); --fall:#F3ECDF; --card:#FFFFFF;
+  --ink:#1E1A17; --ink2:#665A50; --ink3:#9C8F83; --line:#E6DCCD; --staff:#2E2722;
+  --brass:#A8762F; --brassSoft:#F3E4C8; --walnut:#33251C; --walnut2:#46342A; --felt:#4A2A22;
+  --rh:#2563EB; --rhSoft:#E2EAFD; --lh:#8B3FD9; --lhSoft:#F0E5FC;
+  --perfect:#138A43; --good:#97CF5A; --late:#D98B00; --wrong:#D92D20; --miss:#9A9088;
+  --keyW:#FFFDF8; --keyEdge:#D8CDBD; --keyB:#1C1613; --band:rgba(30,26,23,.07);
+  --pill:#FFFFFF; --pillEdge:#E3D8C8; --shadow:rgba(60,40,20,.10);
+}
+.t-dark{
+  --paper:#15110E; --sheet:#1B1612; --past:rgba(242,234,220,.035); --fall:#110D0B; --card:#231C17;
+  --ink:#F2EADC; --ink2:#B5A898; --ink3:#7A6E63; --line:#352C25; --staff:#CFC3B1;
+  --brass:#D4A25A; --brassSoft:#3A2C1A; --walnut:#0F0C0A; --walnut2:#1C1511; --felt:#3A201A;
+  --rh:#6A97FF; --rhSoft:#1C2948; --lh:#B98AF5; --lhSoft:#2C2140;
+  --perfect:#3DD47F; --good:#B8E57A; --late:#FFB429; --wrong:#FF5A4E; --miss:#7C7168;
+  --keyW:#E9E0D0; --keyEdge:#ADA190; --keyB:#0A0807; --band:rgba(242,234,220,.08);
+  --pill:#221B16; --pillEdge:#3A3029; --shadow:rgba(0,0,0,.4);
+}
+:root{
+  --serif:"New York",ui-serif,"Iowan Old Style",Palatino,Georgia,serif;
+  --sans:-apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",Arial,sans-serif;
+  --round:ui-rounded,"SF Pro Rounded",system-ui,-apple-system,"Helvetica Neue",sans-serif;
+  --mono:ui-monospace,"SF Mono",Menlo,monospace;
+}
+*{box-sizing:border-box}
+body{margin:0;background:#EEE6D7;color:#1E1A17;font-family:var(--sans);-webkit-font-smoothing:antialiased}
+.page{max-width:1000px;margin:0 auto;padding:56px 32px 96px}
+.hero{display:grid;grid-template-columns:1fr auto;gap:24px;align-items:end;border-bottom:1px solid #D6C8B2;padding-bottom:28px;margin-bottom:36px}
+.eyebrow{font:600 11px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:#8A6A3E}
+.hero h1{font:600 64px/1 var(--serif);margin:12px 0 10px;letter-spacing:-.02em}
+.hero h1 em{font-style:italic;font-weight:400;color:#665A50}
+.hero p{font:17px/1.5 var(--serif);color:#54483F;max-width:640px;margin:0}
+h2{font:600 28px/1.15 var(--serif);margin:64px 0 6px;letter-spacing:-.01em}
+h2 small{display:block;font:600 11px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:#8A6A3E;margin-bottom:10px}
+.lede{font:15px/1.55 var(--serif);color:#54483F;margin:0 0 22px;max-width:740px}
+h3{font:600 12px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:#665A50;margin:30px 0 12px}
+.grid{display:grid;gap:12px}
+.g2{grid-template-columns:repeat(2,1fr)}.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}
+.sw{background:#FFFDF8;border:1px solid #E6DCCD;border-radius:14px;overflow:hidden}
+.sw .chips{display:grid;grid-template-columns:1fr 1fr;height:60px}
+.sw .chips div{display:flex;align-items:flex-end;padding:6px 8px;font:600 10px/1 var(--mono)}
+.sw .meta{padding:9px 10px 10px}
+.sw .meta b{display:block;font:600 13px/1.2 var(--sans)}
+.sw .meta span{font:11px/1.35 var(--sans);color:#7A6B5E}
+.card{background:#FFFDF8;border:1px solid #E6DCCD;border-radius:16px;padding:18px 20px}
+.type-row{display:grid;grid-template-columns:170px 1fr;align-items:baseline;gap:16px;padding:10px 0;border-bottom:1px solid #EFE6D8}
+.type-row:last-child{border:0}
+.type-row code{font:11px/1.3 var(--mono);color:#8A7B6D}
+.legend{display:grid;grid-template-columns:repeat(7,1fr);gap:8px}
+.legend figure{margin:0;text-align:center;font:12px/1.3 var(--sans);color:#54483F}
+.legend figure b{display:block;font-weight:600;color:#1E1A17}
+.legend svg{display:block;margin:0 auto 6px}
+.notes p,.notes li{font:15px/1.6 var(--serif);color:#3B312A}
+.notes ul{padding-left:20px}
+.notes li b{font-family:var(--sans);font-size:14px}
+code{font:12.5px var(--mono);background:rgba(30,26,23,.06);padding:1px 4px;border-radius:4px}
+pre{background:#1E1A17;color:#F2EADC;border-radius:14px;padding:16px 18px;font:12px/1.55 var(--mono);overflow:auto}
+pre code{background:none;padding:0;font-size:12px}
+pre .c{color:#9C8F83} pre .k{color:#D4A25A}
+.stage{display:flex;flex-direction:column;align-items:center;gap:12px;margin:18px 0 6px}
+.caption{font:12px/1.45 var(--sans);color:#7A6B5E;max-width:880px;text-align:center}
+.changes{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.changes div{background:#FFFDF8;border:1px solid #E6DCCD;border-radius:14px;padding:12px 14px;font:13px/1.45 var(--sans);color:#3B312A}
+.changes b{display:block;font:600 11px/1.2 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:#8A6A3E;margin-bottom:5px}
+
+/* ============ PHONE (iPhone 16 Pro, landscape, 874 x 402 pt) ============ */
+.phone{position:relative;padding:11px;border-radius:63px;
+  background:linear-gradient(135deg,#8C857C,#4C4741 30%,#6E675F 60%,#3B3732);
+  box-shadow:0 1px 0 1px rgba(255,255,255,.25) inset,0 30px 60px -20px rgba(40,25,10,.45),0 10px 20px -10px rgba(40,25,10,.3)}
+.phone::before{content:"";position:absolute;inset:4px;border-radius:59px;background:#0A0908}
+.screen{position:relative;width:874px;height:402px;border-radius:52px;overflow:hidden;background:var(--paper);color:var(--ink);font-family:var(--sans)}
+.island{position:absolute;left:11px;top:50%;width:36px;height:124px;margin-top:-62px;border-radius:18px;background:#000;z-index:20}
+.homebar{position:absolute;left:50%;bottom:8px;width:134px;height:5px;margin-left:-67px;border-radius:3px;background:var(--ink);opacity:.55;z-index:20}
+.t-dark .homebar{opacity:.7}
+.screen svg{display:block}
+.band{animation:wait 1.8s ease-in-out infinite}
+@keyframes wait{0%,100%{opacity:.55}50%{opacity:1}}
+.litkey{animation:glow 1.8s ease-in-out infinite}
+@keyframes glow{0%,100%{opacity:.88}50%{opacity:1}}
+@media (prefers-reduced-motion:reduce){.band,.litkey{animation:none}}
+
+/* ============ HOME ============ */
+.home{padding:0}
+.home .top{position:absolute;left:62px;right:62px;top:12px;height:44px;display:flex;align-items:center;justify-content:space-between}
+.wordmark{font:italic 500 22px/1 var(--serif);letter-spacing:-.01em;color:var(--ink);display:flex;align-items:center;gap:9px}
+.wordmark i{display:inline-block;width:22px;height:22px;border-radius:6px;background:var(--walnut);position:relative}
+.wordmark i::before{content:"";position:absolute;left:4px;right:4px;top:5px;height:2px;background:var(--felt);box-shadow:0 0 0 0}
+.wordmark i::after{content:"";position:absolute;left:4px;right:4px;bottom:4px;height:9px;border-radius:0 0 2px 2px;
+  background:repeating-linear-gradient(90deg,#FFFDF8 0 4px,#33251C 4px 5px)}
+.tabs{display:flex;background:var(--pill);border:1px solid var(--pillEdge);border-radius:22px;padding:3px;box-shadow:0 1px 2px var(--shadow)}
+.tabs span{font:600 14px/1 var(--sans);color:var(--ink2);padding:0 16px;height:36px;display:flex;align-items:center;border-radius:18px}
+.tabs span.on{background:var(--ink);color:var(--paper)}
+.iconbtn{width:44px;height:44px;border-radius:22px;background:var(--pill);border:1px solid var(--pillEdge);display:flex;align-items:center;justify-content:center}
+.hgrid{position:absolute;left:62px;right:62px;top:66px;bottom:22px;display:grid;grid-template-columns:432px 1fr;gap:14px}
+.workout{position:relative;border-radius:24px;background:linear-gradient(160deg,var(--walnut2),var(--walnut));color:#F4EBDD;padding:20px 22px 18px;overflow:hidden;display:flex;flex-direction:column}
+.workout::before{content:"";position:absolute;left:0;right:0;top:0;height:5px;background:var(--felt)}
+.workout .ey{font:600 11px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:#D4A25A}
+.workout h4{font:600 27px/1.08 var(--serif);margin:8px 0 12px;letter-spacing:-.01em}
+.workout h4 em{font-style:italic;font-weight:400;color:#CDBFAA}
+.step{display:grid;grid-template-columns:26px 1fr auto;gap:10px;align-items:center;padding:7px 0;border-top:1px solid rgba(244,235,221,.1)}
+.step i{width:24px;height:24px;border-radius:12px;display:flex;align-items:center;justify-content:center;font:700 12px/1 var(--round);font-style:normal}
+.step b{display:block;font:600 14px/1.2 var(--sans)}
+.step span{font:12px/1.3 var(--sans);color:#B9AA95}
+.step em{font:600 12px/1 var(--round);font-style:normal;color:#B9AA95}
+.cta{margin-top:auto;height:56px;border-radius:18px;background:linear-gradient(180deg,#C08C43,#A8762F);color:#1E1408;display:flex;align-items:center;justify-content:space-between;padding:0 8px 0 20px;
+  box-shadow:0 1px 0 rgba(255,255,255,.35) inset,0 8px 18px -8px rgba(0,0,0,.6)}
+.cta b{font:700 17px/1 var(--sans)}
+.cta small{display:block;font:500 12px/1.2 var(--sans);opacity:.75;margin-top:3px}
+.cta .play{width:42px;height:42px;border-radius:14px;background:#1E1408;display:flex;align-items:center;justify-content:center}
+.col{display:flex;flex-direction:column;gap:10px}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:13px 16px;box-shadow:0 1px 2px var(--shadow)}
+.tile .lbl{font:600 11px/1 var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--ink2)}
+.streak{display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:center}
+.streak .num{font:600 40px/1 var(--serif);color:var(--brass);letter-spacing:-.02em}
+.week{display:flex;gap:7px;margin-top:8px}
+.week span{display:flex;flex-direction:column;align-items:center;gap:4px;font:600 11px/1 var(--round);color:var(--ink3)}
+.week i{width:18px;height:18px;border-radius:9px;border:1.5px solid var(--line)}
+.week i.d{background:var(--brass);border-color:var(--brass)}
+.week i.t{border:2px solid var(--ink)}
+.xp{height:6px;border-radius:3px;background:var(--line);margin-top:8px;overflow:hidden}
+.xp i{display:block;height:100%;width:68%;background:var(--ink);border-radius:3px}
+.mini{display:flex;justify-content:space-between;font:12px/1 var(--sans);color:var(--ink2);margin-top:7px}
+.last h5{font:600 18px/1.1 var(--serif);margin:6px 0 2px}
+.heat{display:grid;grid-template-columns:repeat(8,1fr);gap:3px;margin-top:9px}
+.heat i{height:22px;border-radius:5px;display:flex;align-items:center;justify-content:center;font:800 11px/1 var(--round);font-style:normal;color:#fff}
+</style>
+</head>
+<body>
+<div class="page">
+
+<header class="hero">
+  <div>
+    <div class="eyebrow">Simple Piano · Visual direction · Round 2</div>
+    <h1>Recital <em>paper, ink &amp; walnut</em></h1>
+    <p>Round 1 split the vote between character (Nocturne) and discipline (Quiet Stand). Recital keeps Nocturne's warmth (ivory paper, warm ink, New York titles, a walnut keybed under a felt strip) and holds it to Quiet Stand's rules. Chrome is ink only. Brass never appears on the play screen. Every verdict and the left hand have a cue that does not depend on colour. The staff is engraved on a 10 pt space.</p>
+  </div>
+  <svg class="mark" width="112" height="112" viewBox="0 0 112 112" aria-hidden="true">
+    <rect x="4" y="4" width="104" height="104" rx="28" fill="#33251C"/>
+    <rect x="4" y="34" width="104" height="5" fill="#4A2A22"/>
+    <g fill="#FFFDF8"><rect x="18" y="39" width="14" height="52" rx="3"/><rect x="34" y="39" width="14" height="52" rx="3"/><rect x="50" y="39" width="14" height="52" rx="3"/><rect x="66" y="39" width="14" height="52" rx="3"/><rect x="82" y="39" width="12" height="52" rx="3"/></g>
+    <g fill="#1C1613"><rect x="27" y="39" width="10" height="30" rx="2"/><rect x="43" y="39" width="10" height="30" rx="2"/><rect x="75" y="39" width="10" height="30" rx="2"/></g>
+    <rect x="50" y="39" width="14" height="52" rx="3" fill="#2563EB"/><circle cx="57" cy="80" r="5" fill="#fff"/>
+    <text x="56" y="25" text-anchor="middle" font-family="'New York',ui-serif,Georgia,serif" font-style="italic" font-size="17" fill="#D4A25A">Recital</text>
+  </svg>
+</header>
+
+<!-- ============ WHAT CHANGED ============ -->
+<h2><small>00 · Round-2 changes</small>What the panel asked for, and where it went</h2>
+<p class="lede">Each card answers one round-1 condition. None of them changes the style. They change where colour is allowed to go.</p>
+<div class="changes">
+  <div><b>Chrome is ink, never hand colour</b>The playhead and its pulse band, the selected segments, Hints and the waiting chip are all ink. Blue and purple appear only where a hand is meant: note heads, falling bars, key lights, and a small legend dot on the L/R toggle.</div>
+  <div><b>Brass leaves the play screen</b>Bar numbers, the pedal-change notch, the beat line and the pedal countdown are ink2. Brass shows up only on Home and Results: the Continue button, the streak and stars. It can never be mistaken for Late amber next to a note.</div>
+  <div><b>Felt goes brown, not red</b>The felt strip over the keys is <code>#4A2A22</code>, a walnut brown. The only red near the keys is now the Wrong verdict.</div>
+  <div><b>10 pt staff space, 11 pt minimum</b>The staff space grows from 8 to 10 pt (as in Quiet Stand). Every label read while playing is at least 11 pt, finger numbers are 13 pt rounded, and the heard note is 16 pt.</div>
+  <div><b>A cue for every verdict, without lying about rhythm</b>Perfect gets a small filled ✓ badge, Good a ring, Late/early an arrow, Wrong an × on the key actually played, and Not heard a grey head with a slash badge. Hollow heads mean half and whole notes only, never a hand or a verdict.</div>
+  <div><b>Left hand gets a hatch</b>Left-hand key lights and falling bars carry a 45° hatch, so blue/purple confusion and glare don't hide which hand plays. The 72 pt falling lane is tall enough to read as falling.</div>
+</div>
+
+<!-- ============ TOKENS ============ -->
+<h2><small>01 · Style tokens</small>Palette</h2>
+<p class="lede">Warm neutrals carry the chrome. Saturated colour always means something: a hand before a note is played, a verdict after. Each swatch shows the light value on the left and the dark value on the right.</p>
+<h3>Surfaces &amp; chrome</h3><div class="grid g4" id="sw-brand"></div>
+<h3>Hands (before a note is judged)</h3><div class="grid g4" id="sw-hands"></div>
+<h3>Verdicts (replace the hand colour once judged)</h3><div class="grid g3" id="sw-verdict"></div>
+
+<h3>Verdict &amp; hand cues: each has a shape as well as a colour</h3>
+<div class="card"><div class="legend" id="legend"></div></div>
+
+<div class="grid g2" style="margin-top:28px">
+  <div>
+    <h3 style="margin-top:0">Type scale</h3>
+    <div class="card">
+      <div class="type-row"><code>Display · NY 34 semibold</code><span style="font:600 34px/1 var(--serif);letter-spacing:-.02em">12 days</span></div>
+      <div class="type-row"><code>Title · NY 27 semibold</code><span style="font:600 27px/1 var(--serif)">Hands together</span></div>
+      <div class="type-row"><code>Song · NY 16 semibold</code><span style="font:600 16px/1 var(--serif)">Ode to Joy</span></div>
+      <div class="type-row"><code>Marks · NY italic 12</code><span style="font:italic 12px/1 var(--serif)">Ped. &nbsp; 3 &nbsp; 4 &nbsp; rit.</span></div>
+      <div class="type-row"><code>Body · SF Pro 14 / 600</code><span style="font:600 14px/1 var(--sans)">Warm-up · C position</span></div>
+      <div class="type-row"><code>Label · SF Pro 12 (min 11)</code><span style="font:500 12px/1 var(--sans);color:#665A50">Wait · Bar 3 of 16</span></div>
+      <div class="type-row"><code>Numerals · SF Rounded 13–16 heavy</code><span style="font:800 16px/1 var(--round)">1 2 3 4 5 · 75% · D4</span></div>
+    </div>
+  </div>
+  <div>
+    <h3 style="margin-top:0">Spacing, radius, iconography</h3>
+    <div class="card" style="font:13px/1.55 var(--sans);color:#3B312A">
+      <p style="margin:0 0 8px"><b>Grid</b> is 4 pt. Paddings are 8, 12, 16 and 22. The play screen bands are a 44 pt controls bar, a 160 pt grand staff (10 pt space, 26 pt between staves, finger rows and pedal lane included), a 72 pt falling lane, a 5 pt felt strip and 93 pt keys.</p>
+      <p style="margin:0 0 8px"><b>Radius</b> uses continuous corners: 10 for pills and chips, 18 for buttons, 20–24 for cards, and 6 for the bottom of a key. Hit targets are at least 44 pt even when the visible pill is 36.</p>
+      <p style="margin:0 0 8px"><b>Icons</b> are SF Symbols, regular weight, 17 pt, in <code>ink2</code>: <code>chevron.left</code>, <code>metronome</code>, <code>repeat</code>, <code>4.circle</code>, <code>lightbulb</code>, <code>mic.fill</code>, <code>pause.fill</code>. Musical marks (clefs, <i style="font-family:var(--serif)">Ped.</i>, bar numbers) are engraved, never turned into icons.</p>
+      <p style="margin:0"><b>Brass rule:</b> brass appears only on Home and Results, for the primary button, the streak and stars. The play screen has no brass at all.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ============ PLAY SCREEN ============ -->
+<h2><small>02 · Play screen · Wait mode</small>Ode to Joy, bar 3. Waiting for D4 + G3</h2>
+<p class="lede">Three bands sit under one quiet controls bar. The engraved staff scrolls under a fixed ink playhead at one third of the width (x = 291). The falling lane lines up with the keys. The 15 C3–C5 keys are 50 pt wide. Already in bar 3, the first C4 was Perfect (✓ badge), the second C4 was Not heard (grey with a slash) and the left-hand C3 was a little late (arrow). D4 and G3 are lit now, and E4 is outlined as the following note.</p>
+<div class="stage">
+  <div class="phone"><div class="screen t-light" id="play-light"><div class="island"></div><div class="homebar"></div></div></div>
+  <div class="caption">Light, for daylight and a lamp-lit room. Safe insets are 62 pt on both sides, so the Dynamic Island sits over the clef margin, never over notes. Walnut cheeks fill the unsafe corners beside the keys.</div>
+</div>
+<div class="stage" style="margin-top:28px">
+  <div class="phone"><div class="screen t-dark" id="play-dark"><div class="island"></div><div class="homebar"></div></div></div>
+  <div class="caption">Dark, for evening practice. The ivory keys dim to <code>#E9E0D0</code> so the lit key stays the brightest thing on screen. Hand and verdict colours are lifted about one step to keep contrast on the dark sheet.</div>
+</div>
+
+<!-- ============ HOME ============ -->
+<h2><small>03 · Home</small>One thing to do today</h2>
+<p class="lede">The walnut workout card is the only dark mass on the screen, with a single brass Continue button the size of a hand. The right column answers "how am I doing?" with the streak, level and last run, including its per-bar heat strip with glyphs. Tabs are 44 pt tall so they can be tapped with the phone already on the stand.</p>
+<div class="stage">
+  <div class="phone"><div class="screen t-light home">
+    <div class="island"></div><div class="homebar"></div>
+    <div class="top">
+      <div class="wordmark"><i></i>Simple Piano</div>
+      <div class="tabs"><span class="on">Today</span><span>Course</span><span>Library</span><span>Theory</span><span>Recordings</span></div>
+      <div class="iconbtn"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="var(--ink2)" stroke-width="1.7"><circle cx="10" cy="10" r="3"/><path d="M10 1.8v2.4M10 15.8v2.4M1.8 10h2.4M15.8 10h2.4M4.2 4.2l1.7 1.7M14.1 14.1l1.7 1.7M4.2 15.8l1.7-1.7M14.1 5.9l1.7-1.7"/></svg></div>
+    </div>
+    <div class="hgrid">
+      <div class="workout">
+        <div class="ey">Today's workout · 18 min</div>
+        <h4>Hands together, <em>gently.</em></h4>
+        <div class="step"><i style="background:#D4A25A;color:#1E1408">✓</i><div><b>Warm-up · C position, both hands</b><span>Five-finger pattern, 60%</span></div><em>3 min</em></div>
+        <div class="step"><i style="border:1.5px solid #D4A25A;color:#D4A25A">2</i><div><b>Ode to Joy · bars 1–8</b><span>Wait mode · 75% · hints on</span></div><em>11 min</em></div>
+        <div class="step"><i style="border:1.5px solid rgba(244,235,221,.3);color:#B9AA95">3</i><div><b>Theory · Reading the bass clef</b><span>Six-note flash cards</span></div><em>4 min</em></div>
+        <div class="cta"><div><b>Continue</b><small>Ode to Joy · picks up at bar 3</small></div>
+          <div class="play"><svg width="16" height="18" viewBox="0 0 16 18"><path d="M2 1.5v15l13-7.5z" fill="#D4A25A"/></svg></div></div>
+      </div>
+      <div class="col">
+        <div class="tile streak">
+          <div class="num">12</div>
+          <div><div class="lbl">Day streak · best 19</div>
+            <div class="week"><span><i class="d"></i>M</span><span><i class="d"></i>T</span><span><i class="d"></i>W</span><span><i class="d"></i>T</span><span><i class="d"></i>F</span><span><i class="t"></i>S</span><span><i></i>S</span></div></div>
+        </div>
+        <div class="tile">
+          <div class="lbl">Level 2 · Hands together</div>
+          <div class="xp"><i></i></div>
+          <div class="mini"><span><b style="color:var(--ink);font-family:var(--round)">340</b> / 500 XP</span><span>Next: Frère Jacques</span></div>
+        </div>
+        <div class="tile last" style="flex:1">
+          <div style="display:flex;justify-content:space-between;align-items:center"><div class="lbl">Last run · yesterday</div>
+            <svg width="66" height="18" viewBox="0 0 66 18"><g id="st"><path d="M9 1.5l2.3 4.8 5.2.6-3.9 3.6 1 5.2L9 13.1l-4.6 2.6 1-5.2L1.5 6.9l5.2-.6z"/></g><use href="#st" fill="var(--brass)"/><use href="#st" x="22" fill="var(--brass)"/><use href="#st" x="44" fill="none" stroke="var(--brass)" stroke-width="1.3"/></svg></div>
+          <h5>Ode to Joy · bars 1–8</h5>
+          <div class="mini" style="margin-top:2px"><span>Accuracy <b style="color:var(--ink);font-family:var(--round)">86%</b></span><span>Timing <b style="color:var(--ink);font-family:var(--round)">±42 ms</b></span><span>75%</span></div>
+          <div class="heat">
+            <i style="background:var(--perfect)">✓</i><i style="background:var(--perfect)">✓</i><i style="background:var(--good);color:#1E1A17">○</i><i style="background:var(--late);color:#1E1A17">→</i><i style="background:var(--perfect)">✓</i><i style="background:var(--wrong)">×</i><i style="background:var(--good);color:#1E1A17">○</i><i style="background:var(--perfect)">✓</i>
+          </div>
+          <div class="mini" style="margin-top:5px;font-size:11px;color:var(--ink3)"><span>bar 1</span><span>bar 8</span></div>
+        </div>
+      </div>
+    </div>
+  </div></div>
+  <div class="caption">Home, light. The brass is the reward colour here (Continue, streak, stars). It never appears on the play screen, so it can't be read as Late.</div>
+</div>
+
+<!-- ============ RATIONALE ============ -->
+<h2><small>04 · Rationale</small>Why Recital fits a phone on a music stand</h2>
+<div class="notes">
+  <ul>
+    <li><b>Reads at 70 cm.</b> The 10 pt staff space puts a note head at about 13 × 9 pt, close to a printed beginner score at that distance. Clefs are pinned, the past region is tinted so the eye moves right, and the ink playhead is the darkest vertical on screen.</li>
+    <li><b>Colour is a vocabulary, not decoration.</b> Only two families of saturated colour appear while playing: hands (blue, purple) and verdicts (green, lime, amber, red, grey). Everything else is paper, ink, walnut and felt. So when something lights up, it means something.</li>
+    <li><b>Nothing depends on hue alone.</b> The left hand has a hatch. Perfect ✓, Good ○, Late/early ← →, Wrong × and Not heard ⁄ each have a shape. Amber Late (<code>#D98B00</code>) is darker than lime Good (<code>#97CF5A</code>), so the two also differ in lightness.</li>
+    <li><b>The phone looks like part of the piano.</b> The walnut cheeks, brown felt and ivory keys continue the instrument the phone is standing on, and New York titles give it the feel of a well-printed method book. That warmth is what makes a daily habit feel inviting rather than clinical. It stays in the frame and never touches the notes.</li>
+    <li><b>The spec conflict is resolved.</b> Wait mode's "grey until played" would collide with the Not-heard grey. Recital follows the Visual guidance section: notes are in hand colour until judged, and grey always means Not heard, always with a slash badge.</li>
+  </ul>
+</div>
+
+<h2><small>05 · SwiftUI build notes</small>How it is built</h2>
+<div class="notes">
+  <ul>
+    <li><b>Tokens</b>: Asset Catalog colour sets with Any/Dark appearances, plus an Increase Contrast variant (ink <code>#000</code>, staff lines 1.5 pt). Fonts are <code>.system(.title, design: .serif)</code> for titles and marks, <code>.rounded</code> for numerals, and the default for UI. No custom fonts ship.</li>
+    <li><b>Play surface</b>: one <code>Canvas</code> per band inside a <code>TimelineView(.animation(paused: isWaiting))</code>. Wait mode pauses the timeline, and only the playhead band and the lit key pulse, through <code>phaseAnimator</code>. Reduce Motion replaces the pulse with a static band.</li>
+    <li><b>Engraving</b>: note heads are a cached <code>Path</code> ellipse (rx 6.4, ry 4.7, −20°). Hollow means duration only. Stems take the head's colour. Clefs come from the SMuFL Bravura subset as glyphs (OFL, bundled), and everything else is paths.</li>
+    <li><b>Hatch</b>: <code>GraphicsContext.Shading.tiledImage</code> of a 6 pt 45° stripe at 28% white, drawn over the LH fill on keys and falling bars. It is always on, and gets heavier when Differentiate Without Colour is set.</li>
+    <li><b>Mic meter</b> sits outside the timeline as its own <code>@Observable</code> view, refreshed at 30 Hz. The heard note is 16 pt rounded heavy. The confidence dot is ink filled when the pitch is confident and hollow when it is not.</li>
+    <li><b>Safe areas</b>: content uses <code>.safeAreaPadding(.horizontal)</code>. The paper, staff lines and walnut cheeks use <code>.ignoresSafeArea()</code>, so the screen bleeds edge to edge with no notes under the Island.</li>
+  </ul>
+<pre><span class="k">enum</span> Verdict { <span class="k">case</span> perfect, good, timing(late: Bool), wrong, notHeard }
+<span class="k">struct</span> NoteStyle {                       <span class="c">// one source of truth for staff, lane and keys</span>
+  <span class="k">static func</span> fill(_ hand: Hand, _ v: Verdict?) -> Color {
+    <span class="k">guard let</span> v <span class="k">else</span> { <span class="k">return</span> hand == .right ? .rh : .lh }   <span class="c">// hand colour until judged</span>
+    <span class="k">switch</span> v { <span class="k">case</span> .perfect: .perfect; <span class="k">case</span> .good: .good; <span class="k">case</span> .timing: .late
+               <span class="k">case</span> .wrong: .wrong; <span class="k">case</span> .notHeard: .miss }          <span class="c">// replaces, never mixes</span>
+  }
+  <span class="k">static func</span> badge(_ v: Verdict?) -> Badge? {            <span class="c">// the non-colour cue</span>
+    <span class="k">switch</span> v { <span class="k">case</span> .perfect: .check; <span class="k">case</span> .good: .ring; <span class="k">case</span> .timing(<span class="k">let</span> l): .arrow(l ? .right : .left)
+               <span class="k">case</span> .wrong: .crossOnKey; <span class="k">case</span> .notHeard: .slash; <span class="k">case</span> .none: <span class="k">nil</span> }
+  }
+}</pre>
+</div>
+
+</div>
+
+<script>
+/* ---------- swatches ---------- */
+const SW={
+  brand:[["Paper","#FAF6EE","#15110E","Screen background"],["Sheet","#FFFDF8","#1B1612","Staff, cards"],["Ink","#1E1A17","#F2EADC","Text, staff, playhead, selection"],["Ink 2","#665A50","#B5A898","Icons, bar numbers, pedal"],["Walnut","#33251C","#0F0C0A","Workout card, key cheeks"],["Felt","#4A2A22","#3A201A","Strip above the keys"],["Brass","#A8762F","#D4A25A","Home/Results rewards only"],["Line","#E6DCCD","#352C25","Hairlines, pill borders"]],
+  hands:[["Right hand","#2563EB","#6A97FF","Heads, bars, key light"],["RH tint","#E2EAFD","#1C2948","Outlined-next fill"],["Left hand + hatch","#8B3FD9","#B98AF5","Heads, bars, key light"],["LH tint","#F0E5FC","#2C2140","Outlined-next fill"]],
+  verdict:[["Perfect · ✓","#138A43","#3DD47F","≤ 80 ms, check badge"],["Good · ○","#97CF5A","#B8E57A","≤ 160 ms, ring"],["Late / early · → ←","#D98B00","#FFB429","≤ 300 ms, arrow"],["Wrong · ×","#D92D20","#FF5A4E","On the key actually played"],["Not heard · ⁄","#9A9088","#7C7168","Grey head + slash badge"],["Pedal","#665A50","#B5A898","Lane bars and notches"]]
+};
+const lum=h=>{const n=parseInt(h.slice(1),16);return (0.299*(n>>16)+0.587*((n>>8)&255)+0.114*(n&255))/255};
+for(const k in SW){document.getElementById("sw-"+k).innerHTML=SW[k].map(([n,l,d,u])=>
+ `<div class="sw"><div class="chips"><div style="background:${l};color:${lum(l)>.62?'#1E1A17':'#fff'}">${l}</div><div style="background:${d};color:${lum(d)>.62?'#1E1A17':'#F2EADC'}">${d}</div></div><div class="meta"><b>${n}</b><span>${u}</span></div></div>`).join("")}
+
+/* ---------- shared drawing helpers ---------- */
+const RND="ui-rounded,'SF Pro Rounded',system-ui,-apple-system,sans-serif";
+const SER="'New York',ui-serif,Georgia,serif";
+const v=n=>`var(--${n})`;
+function head(x,y,col,hollow){ // engraved note head, hollow = duration only
+  return hollow
+   ?`<ellipse cx="${x}" cy="${y}" rx="6.4" ry="4.7" transform="rotate(-20 ${x} ${y})" fill="${v('sheet')}" stroke="${col}" stroke-width="2.3"/>`
+   :`<ellipse cx="${x}" cy="${y}" rx="6.4" ry="4.7" transform="rotate(-20 ${x} ${y})" fill="${col}"/>`;
+}
+function badge(x,y,kind){
+  const bx=x+9,by=y-9;
+  if(kind==="perfect") return `<circle cx="${bx}" cy="${by}" r="5.6" fill="${v('perfect')}" stroke="${v('sheet')}" stroke-width="1.4"/><path d="M${bx-2.6} ${by+.2}l1.8 1.9 3.4-3.6" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>`;
+  if(kind==="miss") return `<circle cx="${bx}" cy="${by}" r="5.6" fill="${v('miss')}" stroke="${v('sheet')}" stroke-width="1.4"/><path d="M${bx-2.4} ${by+2.4}l4.8-4.8" stroke="#fff" stroke-width="1.7" stroke-linecap="round"/>`;
+  if(kind==="good") return `<circle cx="${x}" cy="${y}" r="9.5" fill="none" stroke="${v('good')}" stroke-width="2"/>`;
+  if(kind==="late") return `<path d="M${x+10} ${y}h9m-3.5-3.5l3.5 3.5-3.5 3.5" fill="none" stroke="${v('late')}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>`;
+  if(kind==="early") return `<path d="M${x-10} ${y}h-9m3.5-3.5l-3.5 3.5 3.5 3.5" fill="none" stroke="${v('late')}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>`;
+  return "";
+}
+
+/* ---------- verdict legend (static, light) ---------- */
+(function(){
+  const L={rh:"#2563EB",lh:"#8B3FD9",perfect:"#138A43",good:"#97CF5A",late:"#D98B00",wrong:"#D92D20",miss:"#9A9088"};
+  const fix=s=>s.replace(/var\(--(\w+)\)/g,(m,k)=>L[k]||(k==="sheet"?"#FFFDF8":m));
+  const staff=`<g stroke="#2E2722" stroke-width=".8" opacity=".35"><path d="M4 12h52M4 22h52M4 32h52M4 42h52M4 52h52"/></g>`;
+  const key=(fill,extra="")=>`<rect x="14" y="66" width="32" height="40" rx="4" fill="${fill}" stroke="#D8CDBD"/>${extra}`;
+  const hatch=`<pattern id="lgh" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="2.2" height="6" fill="#fff" opacity=".32"/></pattern>`;
+  const items=[
+    ["Right hand","blue, solid",head(30,32,L.rh)+key(L.rh)],
+    ["Left hand","purple + hatch",head(30,32,L.lh)+key(L.lh,`<rect x="14" y="66" width="32" height="40" rx="4" fill="url(#lgh)"/>`)],
+    ["Perfect","✓ badge",head(30,32,L.perfect)+badge(30,32,"perfect")],
+    ["Good","ring",head(30,32,L.good)+badge(30,32,"good")],
+    ["Late / early","arrow shows direction",head(26,32,L.late)+badge(26,32,"late")],
+    ["Wrong","× on the key played",head(30,32,L.rh)+key(L.wrong,`<path d="M24 80l12 12M36 80l-12 12" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/>`)],
+    ["Not heard","grey + slash badge",head(30,32,L.miss)+badge(30,32,"miss")]
+  ];
+  document.getElementById("legend").innerHTML=items.map(([t,s,g])=>`<figure><svg width="60" height="110" viewBox="0 0 60 110"><defs>${hatch}</defs>${staff}${fix(g)}</svg><b>${t}</b>${s}</figure>`).join("");
+})();
+
+/* ---------- play screen ---------- */
+function playSVG(id){
+  const W=874,H=402,L=62,R=812,PH=291;
+  // vertical geometry
+  const T0=76,S=10;            // treble top line, staff space 10 pt
+  const B0=142;                // bass top line
+  const tY=n=>({F5:76,E5:81,D5:86,C5:91,B4:96,A4:101,G4:106,F4:111,E4:116,D4:121,C4:126})[n];
+  const bY=n=>({A3:142,G3:147,F3:152,E3:157,D3:162,C3:167,B2:172,A2:177,G2:182})[n];
+  const FL0=222,FL1=294;       // falling lane (72 pt)
+  const K0=299,K1=392;         // keys
+  const kx=i=>L+50*i;          // 15 white keys C3..C5
+  const KI={C3:0,D3:1,E3:2,F3:3,G3:4,A3:5,B3:6,C4:7,D4:8,E4:9,F4:10,G4:11,A4:12,B4:13,C5:14};
+  let s=`<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" font-family="-apple-system,BlinkMacSystemFont,sans-serif">
+  <defs>
+    <pattern id="h-${id}" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="2.2" height="6" fill="#fff" opacity=".3"/></pattern>
+    <linearGradient id="clef-${id}" x1="0" x2="1"><stop offset=".72" stop-color="${v('sheet')}"/><stop offset="1" stop-color="${v('sheet')}" stop-opacity="0"/></linearGradient>
+    <linearGradient id="fade-${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${v('fall')}"/><stop offset="1" stop-color="${v('fall')}" stop-opacity="0"/></linearGradient>
+    <linearGradient id="keysh-${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity=".16"/><stop offset="1" stop-color="#000" stop-opacity="0"/></linearGradient>
+    <linearGradient id="lit-${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".22"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/></linearGradient>
+    <linearGradient id="bk-${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".06"/><stop offset=".85" stop-color="#fff" stop-opacity=".14"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+    <clipPath id="lane-${id}"><rect x="${L}" y="${FL0}" width="${R-L}" height="${FL1-FL0}"/></clipPath>
+  </defs>
+  <rect width="${W}" height="${H}" fill="${v('paper')}"/>
+  <rect x="0" y="56" width="${W}" height="${FL0-56}" fill="${v('sheet')}"/>
+  <rect x="${L}" y="56" width="${PH-L}" height="${FL0-56}" fill="${v('past')}"/>
+  <line x1="0" y1="56.5" x2="${W}" y2="56.5" stroke="${v('line')}"/>`;
+
+  /* ----- controls bar ----- */
+  const pill=(x,w,inner,on)=>`<rect x="${x}" y="12" width="${w}" height="36" rx="11" fill="${on?v('ink'):v('pill')}" stroke="${on?'none':v('pillEdge')}"/>${inner}`;
+  const ic=(x,path)=>pill(x,38,`<g transform="translate(${x+10} 21)" fill="none" stroke="${v('ink2')}" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${path}</g>`);
+  s+=`
+  ${pill(L,38,`<path d="M${L+22} 22l-6 8 6 8" fill="none" stroke="${v('ink')}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>`)}
+  <text x="${L+50}" y="28" font-family="${SER}" font-weight="600" font-size="16" fill="${v('ink')}">Ode to Joy</text>
+  <text x="${L+50}" y="44" font-size="12" font-weight="500" fill="${v('ink2')}">Wait · Bar 3 of 16</text>
+  ${pill(214,86,`<g transform="translate(226 20)" fill="none" stroke="${v('ink2')}" stroke-width="1.6" stroke-linejoin="round"><path d="M3 19L7 1h4l4 18z"/><path d="M9 14l6-10" stroke-linecap="round"/></g><text x="249" y="35" font-family="${RND}" font-weight="800" font-size="15" fill="${v('ink')}">75%</text><path d="M286 27l3 3 3-3" fill="none" stroke="${v('ink3')}" stroke-width="1.6" stroke-linecap="round"/>`)}
+  <rect x="308" y="12" width="140" height="36" rx="11" fill="${v('pill')}" stroke="${v('pillEdge')}"/>
+  <rect x="352" y="15" width="52" height="30" rx="8" fill="${v('ink')}"/>
+  <circle cx="321" cy="30" r="4" fill="${v('lh')}"/><text x="335" y="35" text-anchor="middle" font-weight="700" font-size="14" fill="${v('ink2')}">L</text>
+  <text x="378" y="35" text-anchor="middle" font-weight="700" font-size="14" fill="${v('paper')}">Both</text>
+  <text x="421" y="35" text-anchor="middle" font-weight="700" font-size="14" fill="${v('ink2')}">R</text><circle cx="435" cy="30" r="4" fill="${v('rh')}"/>
+  ${ic(456,`<path d="M2 6h12a3 3 0 013 3v1M16 13H4a3 3 0 01-3-3V9"/><path d="M12 3l3 3-3 3M5 16l-3-3 3-3"/>`)}
+  ${pill(500,38,`<circle cx="519" cy="30" r="9.5" fill="none" stroke="${v('ink2')}" stroke-width="1.6"/><text x="519" y="35" text-anchor="middle" font-family="${RND}" font-weight="800" font-size="13" fill="${v('ink2')}">4</text>`)}
+  ${pill(544,66,`<g transform="translate(554 20)" fill="none" stroke="${v('ink2')}" stroke-width="1.6" stroke-linecap="round"><path d="M6 15h6M7 18h4"/><path d="M4.5 12.5A6.5 6.5 0 1113.5 12.5c-.9.8-1.5 1.6-1.5 2.5H6c0-.9-.6-1.7-1.5-2.5z"/></g><text x="577" y="35" font-family="${RND}" font-weight="800" font-size="14" fill="${v('ink')}">1–5</text>`)}
+  <rect x="618" y="12" width="150" height="36" rx="11" fill="${v('pill')}" stroke="${v('pillEdge')}"/>
+  <g transform="translate(628 20)" fill="none" stroke="${v('ink2')}" stroke-width="1.6" stroke-linecap="round"><rect x="3" y="0" width="7" height="12" rx="3.5" fill="${v('ink2')}" stroke="none"/><path d="M0 9a6.5 6.5 0 0013 0M6.5 15.5V19"/></g>
+  ${[6,9,12,15,18].map((h,i)=>`<rect x="${648+i*5}" y="${39-h}" width="3" height="${h}" rx="1.5" fill="${i<3?v('ink'):v('line')}"/>`).join("")}
+  <text x="680" y="36" font-family="${RND}" font-weight="800" font-size="16" fill="${v('ink')}">C4</text>
+  <text x="706" y="35" font-family="${RND}" font-weight="700" font-size="11" fill="${v('ink2')}">+3¢</text>
+  <circle cx="755" cy="30" r="4.5" fill="${v('ink')}"/>
+  ${pill(774,38,`<rect x="787" y="22" width="4" height="16" rx="1.5" fill="${v('ink')}"/><rect x="795" y="22" width="4" height="16" rx="1.5" fill="${v('ink')}"/>`)}`;
+
+  /* ----- staff ----- */
+  let st="";
+  for(let i=0;i<5;i++){st+=`<line x1="0" x2="${W}" y1="${T0+i*S}" y2="${T0+i*S}"/><line x1="0" x2="${W}" y1="${B0+i*S}" y2="${B0+i*S}"/>`;}
+  s+=`<g stroke="${v('staff')}" stroke-width="1" opacity=".8">${st}</g>`;
+  // bar lines + italic serif bar numbers (ink3, never brass)
+  [160,392,624].forEach((x,i)=>{s+=`<line x1="${x}" x2="${x}" y1="${T0}" y2="${B0+40}" stroke="${v('staff')}" stroke-width="1.2"/><text x="${x-4}" y="70" text-anchor="end" font-family="${SER}" font-style="italic" font-size="12" fill="${v('ink3')}">${i+3}</text>`;});
+  // notes: [x, y, hand, dur, state, finger]
+  const N=[
+    [138,tY("D4"),"rh","q","good",2],[175,tY("C4"),"rh","q","perfect",1],[233,tY("C4"),"rh","q","miss",1],
+    [291,tY("D4"),"rh","q","now",2],[349,tY("E4"),"rh","q","next",3],[407,tY("E4"),"rh","h","up",3],
+    [523,tY("D4"),"rh","h","up",2],[639,tY("E4"),"rh","q","up",3],[697,tY("E4"),"rh","q","up",3],[755,tY("F4"),"rh","q","up",4],
+    [175,bY("C3"),"lh","h","late",5],[291,bY("G3"),"lh","h","now",1],[407,bY("C3"),"lh","w","up",5],
+    [639,bY("C3"),"lh","h","up",5],[755,bY("E3"),"lh","h","up",3]
+  ];
+  const col=(hand,state)=>({perfect:v('perfect'),good:v('good'),late:v('late'),miss:v('miss')})[state]||v(hand);
+  N.forEach(([x,y,hand,dur,state,f])=>{
+    const c=col(hand,state);
+    if(y===126) s+=`<line x1="${x-11}" x2="${x+11}" y1="126" y2="126" stroke="${v('staff')}" stroke-width="1.1"/>`;
+    if(dur!=="w"){
+      const up = hand==="rh" ? y>96 : y>162;
+      s+= up?`<line x1="${x+5.7}" x2="${x+5.7}" y1="${y-1}" y2="${y-34}" stroke="${c}" stroke-width="1.5"/>`
+             :`<line x1="${x-5.7}" x2="${x-5.7}" y1="${y+1}" y2="${y+34}" stroke="${c}" stroke-width="1.5"/>`;
+    }
+    s+=head(x,y,c,dur!=="q");
+    s+=badge(x,y,state);
+    // finger numbers: RH row above treble, LH row below bass
+    const fy = hand==="rh"?66:198;
+    if(state==="now") s+=`<circle cx="${x}" cy="${fy-4.5}" r="9" fill="${c}"/><text x="${x}" y="${fy}" text-anchor="middle" font-family="${RND}" font-weight="800" font-size="13" fill="#fff">${f}</text>`;
+    else s+=`<text x="${x}" y="${fy}" text-anchor="middle" font-family="${RND}" font-weight="800" font-size="13" fill="${['perfect','good','late','miss'].includes(state)?v('ink3'):v('ink2')}" ${['perfect','good','late','miss'].includes(state)?'opacity=".7"':''}>${f}</text>`;
+  });
+  // pedal lane: press bars with change notches (ink2)
+  s+=`<g stroke="${v('ink2')}" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M160 204v8h228l4-7 4 7h224l4-7 4 7h188"/></g>`;
+  // clef margin (sticky): fades over the scrolling music
+  s+=`<rect x="0" y="58" width="122" height="${FL0-58}" fill="url(#clef-${id})"/>
+      <g stroke="${v('staff')}" stroke-width="1" opacity=".8">${[0,1,2,3,4].map(i=>`<line x1="${L}" x2="104" y1="${T0+i*S}" y2="${T0+i*S}"/><line x1="${L}" x2="104" y1="${B0+i*S}" y2="${B0+i*S}"/>`).join("")}</g>
+      <line x1="${L}" x2="${L}" y1="${T0}" y2="${B0+40}" stroke="${v('staff')}" stroke-width="2"/>
+      <path d="M${L-4} ${T0} q-7 26 0 53 q-7 27 0 53" fill="none" stroke="${v('staff')}" stroke-width="2.6" stroke-linecap="round"/>
+      <text x="${L+6}" y="${T0+45}" font-size="74" fill="${v('ink')}" font-family="'Bravura','Apple Symbols','Noto Music',serif">𝄞</text>
+      <text x="${L+8}" y="${B0+32}" font-size="46" fill="${v('ink')}" font-family="'Bravura','Apple Symbols','Noto Music',serif">𝄢</text>
+      <text x="${L+4}" y="213" font-family="${SER}" font-style="italic" font-size="12" fill="${v('ink3')}">Ped.</text>`;
+  // playhead: neutral ink band + 2 pt line + small ink cap
+  s+=`<rect class="band" x="${PH-19}" y="58" width="38" height="${FL0-58}" fill="${v('band')}"/>
+      <path d="M${PH} 71V184M${PH} 203V${FL1}" stroke="${v('ink')}" stroke-width="2"/>`;
+
+  /* ----- falling lane ----- */
+  s+=`<rect x="0" y="${FL0}" width="${W}" height="${FL1-FL0}" fill="${v('fall')}"/>
+      <line x1="0" x2="${W}" y1="${FL0+.5}" y2="${FL0+.5}" stroke="${v('line')}"/>
+      <g stroke="${v('line')}" stroke-width="1">${Array.from({length:16},(_,i)=>`<line x1="${kx(i)}" x2="${kx(i)}" y1="${FL0}" y2="${FL1}" ${[0,7,14].includes(i)?'':'opacity=".55"'}/>`).join("")}</g>
+      <g stroke="${v('ink3')}" stroke-width="1" stroke-dasharray="2 4" opacity=".7"><line x1="${L}" x2="${R}" y1="${FL1-30}" y2="${FL1-30}"/><line x1="${L}" x2="${R}" y1="${FL1-60}" y2="${FL1-60}"/></g>
+      <g clip-path="url(#lane-${id})">`;
+  const bar=(note,y0,y1,hand,mode,f)=>{
+    const x=kx(KI[note])+8,w=34,c=v(hand);
+    if(mode==="next") return `<rect x="${x+1}" y="${y0+1}" width="${w-2}" height="${y1-y0-2}" rx="7" fill="${v(hand+'Soft')}" stroke="${c}" stroke-width="2.2"/>`;
+    let r=`<rect ${mode==="now"?'class="litkey"':''} x="${x}" y="${y0}" width="${w}" height="${y1-y0}" rx="7" fill="${c}" ${mode==="up"?'opacity=".55"':''}/>`;
+    if(hand==="lh") r+=`<rect x="${x}" y="${y0}" width="${w}" height="${y1-y0}" rx="7" fill="url(#h-${id})" ${mode==="up"?'opacity=".55"':''}/>`;
+    if(f) r+=`<text x="${x+w/2}" y="${y1-8}" text-anchor="middle" font-family="${RND}" font-weight="800" font-size="13" fill="#fff">${f}</text>`;
+    return r;
+  };
+  s+= bar("D4",FL1-29,FL1-1,"rh","now",2)
+    + bar("G3",FL1-59,FL1-1,"lh","now",1)
+    + bar("E4",FL1-59,FL1-31,"rh","next")
+    + bar("E4",FL0-30,FL1-61,"rh","up")
+    + bar("C3",FL0-40,FL1-61,"lh","up");
+  s+=`</g><rect x="0" y="${FL0}" width="${W}" height="14" fill="url(#fade-${id})"/>`;
+  // chips: waiting (ink) and pedal countdown (ink2) — no brass, no hand-colour chrome
+  s+=`<rect x="${L+6}" y="${FL0+10}" width="166" height="28" rx="9" fill="${v('pill')}" stroke="${v('pillEdge')}"/>
+      <circle cx="${L+20}" cy="${FL0+24}" r="4" fill="${v('ink')}" class="band"/>
+      <text x="${L+31}" y="${FL0+28.5}" font-size="12" font-weight="600" fill="${v('ink')}">Waiting for</text>
+      <circle cx="${L+108}" cy="${FL0+24}" r="4" fill="${v('rh')}"/><text x="${L+115}" y="${FL0+28.5}" font-family="${RND}" font-weight="800" font-size="13" fill="${v('ink')}">D4</text>
+      <circle cx="${L+144}" cy="${FL0+24}" r="4" fill="${v('lh')}"/><text x="${L+151}" y="${FL0+28.5}" font-family="${RND}" font-weight="800" font-size="13" fill="${v('ink')}">G3</text>`;
+  s+=`<rect x="${R-140}" y="${FL0+10}" width="134" height="28" rx="9" fill="${v('pill')}" stroke="${v('pillEdge')}"/>
+      <text x="${R-130}" y="${FL0+28.5}" font-family="${SER}" font-style="italic" font-size="13" fill="${v('ink2')}">Ped.</text>
+      <text x="${R-100}" y="${FL0+28.5}" font-size="12" font-weight="600" fill="${v('ink2')}">change in</text>
+      <circle cx="${R-21}" cy="${FL0+24}" r="9" fill="none" stroke="${v('line')}" stroke-width="2.4"/>
+      <circle cx="${R-21}" cy="${FL0+24}" r="9" fill="none" stroke="${v('ink2')}" stroke-width="2.4" stroke-dasharray="28.3 56.5" transform="rotate(-90 ${R-21} ${FL0+24})"/>
+      <text x="${R-21}" y="${FL0+28}" text-anchor="middle" font-family="${RND}" font-weight="800" font-size="11" fill="${v('ink')}">2</text>`;
+  s+=`<line x1="0" x2="${W}" y1="${FL1}" y2="${FL1}" stroke="${v('ink')}" stroke-width="1.2" opacity=".5"/>`;
+
+  /* ----- felt + keys ----- */
+  s+=`<rect x="0" y="${FL1}" width="${W}" height="${K0-FL1}" fill="${v('felt')}"/>
+      <rect x="0" y="${K0}" width="${W}" height="${H-K0}" fill="${v('walnut')}"/>
+      <rect x="0" y="${K0}" width="${L}" height="${H-K0}" fill="${v('walnut2')}"/><rect x="${R}" y="${K0}" width="${W-R}" height="${H-K0}" fill="${v('walnut2')}"/>`;
+  const lit={D4:["rh",2],G3:["lh",1]}, outl={E4:["rh",3]};
+  Object.keys(KI).forEach(n=>{
+    const i=KI[n],x=kx(i)+.5,w=49,h=K1-K0;
+    const p=`M${x} ${K0}h${w}v${h-6}a6 6 0 01-6 6h-${w-12}a6 6 0 01-6-6z`;
+    if(lit[n]){
+      const [hd,f]=lit[n];
+      s+=`<path class="litkey" d="${p}" fill="${v(hd)}"/><path d="${p}" fill="url(#lit-${id})"/>${hd==="lh"?`<path d="${p}" fill="url(#h-${id})"/>`:""}
+          <circle cx="${x+w/2}" cy="${K1-18}" r="11.5" fill="#fff"/><text x="${x+w/2}" y="${K1-13}" text-anchor="middle" font-family="${RND}" font-weight="800" font-size="15" fill="${v(hd)}">${f}</text>`;
+    } else if(outl[n]){
+      const [hd,f]=outl[n];
+      s+=`<path d="${p}" fill="${v(hd+'Soft')}"/><path d="M${x+2} ${K0+1}h${w-4}v${h-8}a5 5 0 01-5 5h-${w-14}a5 5 0 01-5-5z" fill="none" stroke="${v(hd)}" stroke-width="3"/>
+          <text x="${x+w/2}" y="${K1-13}" text-anchor="middle" font-family="${RND}" font-weight="800" font-size="15" fill="${v(hd)}">${f}</text>`;
+    } else {
+      s+=`<path d="${p}" fill="${v('keyW')}" stroke="${v('keyEdge')}" stroke-width="1"/>`;
+      if(n[0]==="C") s+=`<text x="${x+w/2}" y="${K1-11}" text-anchor="middle" font-size="11" font-weight="600" fill="${v('ink3')}">${n}</text>`;
+    }
+  });
+  s+=`<rect x="${L}" y="${K0}" width="${R-L}" height="10" fill="url(#keysh-${id})"/>`;
+  ["C3","D3","F3","G3","A3","C4","D4","F4","G4","A4"].forEach(n=>{
+    const x=kx(KI[n]+1)-15;
+    s+=`<rect x="${x}" y="${K0}" width="30" height="56" rx="3.5" fill="${v('keyB')}"/><rect x="${x+3}" y="${K0+2}" width="24" height="50" rx="2.5" fill="url(#bk-${id})"/>`;
+  });
+  s+=`<rect x="0" y="${K0}" width="${W}" height="2" fill="#000" opacity=".25"/></svg>`;
+  document.getElementById(id).insertAdjacentHTML("afterbegin",s);
+}
+playSVG("play-light");
+playSVG("play-dark");
+</script>
+</body>
+</html>
