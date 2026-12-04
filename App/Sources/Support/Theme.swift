@@ -14,6 +14,7 @@ enum Theme {
     static let ink2 = Color(light: 0x5E544B, dark: 0xB9AC9B)
     static let ink3 = Color(light: 0x978B7F, dark: 0x7A6E62)
     static let line = Color(light: 0xE2D9C9, dark: 0x362E27)
+    static let staff = Color(light: 0x26201B, dark: 0xD8CDBC)
     static let walnut = Color(light: 0x2E2119, dark: 0x0F0B09)
     static let walnut2 = Color(light: 0x3D2C21, dark: 0x1B140F)
     static let felt = Color(light: 0x4A2A22, dark: 0x3A211B)

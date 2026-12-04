@@ -93,7 +93,11 @@ final class AnalysisEngine: @unchecked Sendable {
             sampleBase = Int64(capture.ring.totalRead)
             attackCount = 0
             if let session, session.isRunning { session.start(at: session.stepIndex, pipeline: p) }
-            if let mapper { mapper.expect(mapper.expected, pipeline: p) } // new pipeline after a pause
+            if let mapper { // new pipeline after a pause: same expectation, new clock base
+                mapper.expect(mapper.expected, pipeline: p)
+                let base = sampleBase, clock = capture.clock, sr = p.sampleRate
+                mapper.clock = { s in clock.hostSeconds(forSampleIndex: s + base, sampleRate: sr) ?? Double(s) / sr }
+            }
             let t = DispatchSource.makeTimerSource(queue: queue)
             t.schedule(deadline: .now(), repeating: .milliseconds(5), leeway: .milliseconds(1))
             t.setEventHandler { [weak self] in self?.tick() }
@@ -154,6 +158,11 @@ final class AnalysisEngine: @unchecked Sendable {
     func startPlay(expected: [Int]) {
         queue.async { [self] in
             let m = MicEventMapper(latency: calibration.latency, config: config)
+            // Events in host time, the clock the transport and the touch keys use.
+            if let capture, let sr = pipeline?.sampleRate {
+                let base = sampleBase, clock = capture.clock
+                m.clock = { s in clock.hostSeconds(forSampleIndex: s + base, sampleRate: sr) ?? Double(s) / sr }
+            }
             mapper = m
             if let p = pipeline { m.expect(expected, pipeline: p) }
         }

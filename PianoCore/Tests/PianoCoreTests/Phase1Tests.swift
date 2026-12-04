@@ -8,7 +8,8 @@ enum Songs {
     static func load(_ id: String) throws -> Song {
         try Song.load(from: Data(contentsOf: dir.appending(path: "\(id).json")))
     }
-    static let all = ["hot-cross-buns", "ode-to-joy"]
+    static let all = ["hot-cross-buns", "ode-to-joy", "minuet-in-g", "gymnopedie-1"]
+    static let level1 = ["hot-cross-buns", "ode-to-joy"]
 }
 
 func on(_ midi: Int, _ t: Double, _ source: NoteEvent.Source = .touch, confidence: Double = 1) -> NoteEvent {
@@ -22,11 +23,13 @@ func on(_ midi: Int, _ t: Double, _ source: NoteEvent.Source = .touch, confidenc
         #expect(s.id == id)
         #expect(s.validationErrors().isEmpty, "\(s.validationErrors())")
         #expect(s.license == .publicDomain)
-        #expect(s.level == 1)
-        // Level 1: right hand in C position, a finger on every note, whole bars.
-        let notes = try #require(s.tracks.first { $0.hand == .right }).notes
-        #expect(notes.allSatisfy { (60...67).contains($0.midi) && $0.finger != nil })
         #expect(s.lengthInBeats.truncatingRemainder(dividingBy: s.beatsPerBar) == 0)
+        if Songs.level1.contains(id) {
+            // Level 1: right hand in C position, a finger on every note.
+            #expect(s.level == 1)
+            let notes = try #require(s.tracks.first { $0.hand == .right }).notes
+            #expect(notes.allSatisfy { (60...67).contains($0.midi) && $0.finger != nil })
+        }
     }
 
     @Test func stepsGroupNotesByBeatAndHand() {
@@ -198,7 +201,7 @@ func on(_ midi: Int, _ t: Double, _ source: NoteEvent.Source = .touch, confidenc
         return summary
     }
 
-    @Test(arguments: Songs.all)
+    @Test(arguments: Songs.level1)
     func legatoPerformanceCompletes(id: String) throws {
         let song = try Songs.load(id)
         let s = try #require(play(song, secondsPerBeat: 0.6, overlap: 0.25), "song did not finish: notes were missed")

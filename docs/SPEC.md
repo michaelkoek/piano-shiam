@@ -213,6 +213,11 @@ Calibration (first run, and from settings)
     Runs or waits
     Play pop-style: melody right, chords left
     Per song the order is Listen, Wait, Practice, Game, Sheet only. This is a change from your brief, where the game came last. Falling notes are the easiest view to follow and sheet music the hardest, so a reading course has to end on the sheet. The game stays as the scored, fun run in between and is replayable any time.
+    Stages (added 2026-12-03, owner request, D34)
+    • Each song is learned in three stages: Part 1, Part 2, Full song. With two or more sections the song splits into two halves by section; otherwise at the bar line nearest the middle.
+    • A stage is played on the sheet alone (no keys, no falling notes), in Wait mode: the step to play has a coloured band and its notes in hand colour, every other note is plain ink, played notes turn green, a wrong key shows a red chip at the step.
+    • The result is the % of steps played right first time. The best % per stage is stored and shown on the song's stage screen. All modes (Listen, Wait, Practice) stay one tap away.
+    • This is a waiting version of the Sheet-only view in the table above, which still runs at tempo in a later phase.
     Controls on the play screen
     • Tempo: 50, 60, 75, 90, 100%.
     • Hands: right, left, both. The other hand is played by the app in Practice mode when headphones are on.
@@ -408,6 +413,7 @@ Calibration (first run, and from settings)
     • Scored note range: C2–C6 (MIDI 36–84) for scoring. C6–C7 is detected and shown on the input meter but not scored until tested. A0–B1 and D7–C8 are ignored (D19). Arrangements stay inside C2–C6.
     • Block chords: yes, with the softer verdict already in this spec. The verifier checks that each expected note is present: all present = Good, some missing = the missing ones Not heard. It cannot see an extra wrong note, so chords never show Wrong. Basic Pitch is kept only for the after-the-run report.
     • Hit windows: keep 80 / 160 / 300 ms. Timing uses the attack sample, so detection delay does not move a note's time. A note without a detected attack is timed up to ~85 ms late, so it can earn at most Good. Phase 1 (Wait mode) does not score timing; retune in Phase 3.
+    Phase 3 (built 2026-12-04, D36): Game mode with falling notes, verdict pops, result card with stars, timing, streak and per-bar heat strip. Stars only in the Game at 100% tempo, whole song, all hands. Every Practice and Game run is logged in Documents/Runs for retuning the hit windows. At-piano check: docs/PHASE3-TEST.md.
     Phase 1 result (2026-12-02): passed. The owner played Hot Cross Buns and Ode to Joy start to finish in Wait mode with the microphone on the iPhone 16 Pro; both worked without problems. MIDI input is built but untested (no keyboard).
     Notes for Claude Code
     • Keep the Xcode project defined in text (a project generator file or a package-based layout), so it can be created and changed from the command line.

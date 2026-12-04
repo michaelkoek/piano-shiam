@@ -7,6 +7,9 @@ import Foundation
 public final class MicEventMapper {
     public private(set) var expected: [Int] = []
     public var latency: Double
+    /// Maps a pipeline sample to clock seconds. The app sets this to host time (CACurrentMediaTime),
+    /// so microphone, touch, MIDI and the transport share one clock. Default: pipeline seconds.
+    public var clock: (@Sendable (Int64) -> Double)?
     private let config: DetectorConfig
     private var pendingChordChecks: [Int64] = []
     private var lastChordAttack: Int64?
@@ -24,7 +27,7 @@ public final class MicEventMapper {
 
     public func map(_ step: PipelineStep, pipeline p: DetectionPipeline) -> [NoteEvent] {
         let sr = p.sampleRate
-        func time(_ s: Int64) -> Double { Double(s) / sr - latency }
+        func time(_ s: Int64) -> Double { (clock?(s) ?? Double(s) / sr) - latency }
         var out = step.notes.map { n in
             NoteEvent(kind: n.kind, midi: n.midi, time: time(n.noteSample), confidence: n.kind == .on ? n.clarity : 1, source: .mic)
         }

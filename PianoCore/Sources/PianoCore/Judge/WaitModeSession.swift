@@ -39,6 +39,8 @@ public final class WaitModeSession {
     public private(set) var summary = Summary()
     private var wrongThisStep = 0
     private var lastAdvance: (time: TimeInterval, notes: Set<Int>, source: NoteEvent.Source?)?
+    /// Keeps microphone mistakes (ringing notes, overtones) from showing as wrong keys.
+    public var wrongFilter = MicWrongFilter()
 
     public init(steps: [PlayStep], config: Config = Config()) {
         self.steps = steps
@@ -54,6 +56,7 @@ public final class WaitModeSession {
         guard e.kind == .on, let step = current, config.scoredRange.contains(e.midi) else { return [] }
         let notes = step.midiNotes
         if notes.contains(e.midi) {
+            wrongFilter.record(e)
             guard played.insert(e.midi).inserted else { return [] }
             var out: [Output] = [.correct(midi: e.midi, step: step.id)]
             if played.count == Set(notes).count { out += advance(at: e.time, source: e.source, skipped: false) }
@@ -61,6 +64,8 @@ public final class WaitModeSession {
         }
         if let last = lastAdvance, e.source == .mic, last.source == .mic, last.notes.contains(e.midi), e.time - last.time < config.previousStepGrace { return [] }
         if e.source == .mic, notes.count > 1 || e.confidence < config.wrongConfidence { return [] }
+        let around = steps[max(0, stepIndex - 2)...min(steps.count - 1, stepIndex + 1)].flatMap(\.midiNotes)
+        guard wrongFilter.allowsWrong(e, nearby: around) else { return [] }
         wrongThisStep += 1
         summary.wrongPresses += 1
         return [.wrong(midi: e.midi, step: step.id)]
@@ -73,7 +78,7 @@ public final class WaitModeSession {
     }
 
     public func restart() {
-        stepIndex = 0; played = []; summary = Summary(); wrongThisStep = 0; lastAdvance = nil
+        stepIndex = 0; played = []; summary = Summary(); wrongThisStep = 0; lastAdvance = nil; wrongFilter.reset()
     }
 
     private func advance(at time: TimeInterval, source: NoteEvent.Source?, skipped: Bool) -> [Output] {

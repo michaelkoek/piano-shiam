@@ -67,7 +67,18 @@ public struct Song: Sendable, Codable, Equatable, Identifiable {
                 if let f = n.finger, !(1...5).contains(f) { e.append("finger \(f) at beat \(n.start)") }
             }
             if zip(t.notes, t.notes.dropFirst()).contains(where: { $0.start > $1.start }) { e.append("\(t.hand.rawValue) notes not sorted") }
+            // One voice per staff, no ties yet (Phase 2 notation): notes must not cross a bar line,
+            // must use a supported value, and may only overlap as a chord (same start and length).
+            for n in t.notes {
+                let barEnd = ((n.start / beatsPerBar + 1e-9).rounded(.down) + 1) * beatsPerBar
+                if n.start + n.dur > barEnd + 1e-9 { e.append("\(t.hand.rawValue) note at beat \(n.start) crosses a bar line") }
+                if Notation.Value.of(beats: n.dur) == nil { e.append("\(t.hand.rawValue) note at beat \(n.start): length \(n.dur) has no note value") }
+            }
+            for (a, b) in zip(t.notes, t.notes.dropFirst()) where b.start < a.start + a.dur - 1e-9 {
+                if abs(a.start - b.start) > 1e-9 || abs(a.dur - b.dur) > 1e-9 { e.append("\(t.hand.rawValue) notes at beats \(a.start) and \(b.start) overlap") }
+            }
         }
+        if KeySignature(name: keySignature) == nil { e.append("unknown key \(keySignature)") }
         return e
     }
 
@@ -81,6 +92,10 @@ public struct PlayStep: Sendable, Equatable, Identifiable {
         public var hand: Song.Hand
         public var finger: Int?
         public var dur: Double
+        public var key: NoteKey?
+        public init(midi: Int, hand: Song.Hand, finger: Int?, dur: Double, key: NoteKey? = nil) {
+            self.midi = midi; self.hand = hand; self.finger = finger; self.dur = dur; self.key = key
+        }
     }
     public var id: Int
     public var beat: Double
@@ -95,8 +110,8 @@ extension Song {
     public func steps(hands: Set<Hand> = Set(Hand.allCases)) -> [PlayStep] {
         var byBeat: [Double: [PlayStep.Item]] = [:]
         for t in tracks where hands.contains(t.hand) {
-            for n in t.notes {
-                byBeat[n.start, default: []].append(.init(midi: n.midi, hand: t.hand, finger: n.finger, dur: n.dur))
+            for (i, n) in t.notes.enumerated() {
+                byBeat[n.start, default: []].append(.init(midi: n.midi, hand: t.hand, finger: n.finger, dur: n.dur, key: NoteKey(hand: t.hand, index: i)))
             }
         }
         return byBeat.keys.sorted().enumerated().map { i, beat in

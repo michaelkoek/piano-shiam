@@ -93,6 +93,21 @@ final class AudioClock: @unchecked Sendable {
         sequence.store(seq + 2, ordering: .releasing)
     }
 
+    /// Host seconds (CACurrentMediaTime clock) of a ring sample index. Inverse of `sampleIndex`.
+    func hostSeconds(forSampleIndex index: Int64, sampleRate: Double) -> Double? {
+        for _ in 0..<8 {
+            let s1 = sequence.load(ordering: .acquiring)
+            if s1 == 0 { return nil }
+            if s1 & 1 == 1 { continue }
+            let h = hostTime.load(ordering: .relaxed)
+            let s = sample.load(ordering: .relaxed)
+            if sequence.load(ordering: .acquiring) == s1 {
+                return AVAudioTime.seconds(forHostTime: h) + Double(index - Int64(s)) / sampleRate
+            }
+        }
+        return nil
+    }
+
     /// Sample index corresponding to `hostSeconds` (same clock as CACurrentMediaTime).
     func sampleIndex(forHostSeconds seconds: Double, sampleRate: Double) -> Int64? {
         for _ in 0..<8 {

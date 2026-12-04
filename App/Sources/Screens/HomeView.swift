@@ -14,7 +14,7 @@ struct HomeView: View {
                     VStack(alignment: .leading, spacing: 4) {
                         Text("Piano \(Text("Shiam").italic().foregroundStyle(Theme.brass))")
                             .font(Theme.serif(34, weight: .bold)).foregroundStyle(Theme.ink)
-                        Text("Pick a song. In Wait mode it waits for you on every note.")
+                        Text("Pick a song and learn it in three stages. Each one waits for you on every note.")
                             .font(.system(size: 15)).foregroundStyle(Theme.ink2)
                     }
                     if !model.calibration.isCalibrated {
@@ -27,7 +27,7 @@ struct HomeView: View {
                     }
                     LazyVGrid(columns: [GridItem(.adaptive(minimum: 230), spacing: 14)], spacing: 14) {
                         ForEach(songs) { song in
-                            NavigationLink { PlayView(song: song) } label: { SongCard(song: song) }
+                            NavigationLink { SongStagesView(song: song) } label: { SongCard(song: song) }
                                 .buttonStyle(.plain)
                         }
                     }
@@ -41,7 +41,10 @@ struct HomeView: View {
             .background(Theme.paper.ignoresSafeArea())
             .toolbar(.hidden, for: .navigationBar)
             .navigationDestination(for: String.self) { id in
-                if let song = songs.first(where: { $0.id == id }) { PlayView(song: song) }
+                if let song = songs.first(where: { $0.id == id }) {
+                    // `-openMode` (Listen/Practice screenshots) goes to the play screen; otherwise the stages.
+                    if UserDefaults.standard.string(forKey: "openMode") != nil { PlayView(song: song) } else { SongStagesView(song: song) }
+                }
             }
         }
         .tint(Theme.ink)

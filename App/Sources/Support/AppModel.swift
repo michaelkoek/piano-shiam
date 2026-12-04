@@ -40,6 +40,8 @@ final class AppModel {
     @ObservationIgnored private var basicPitch: BasicPitchModel?
     @ObservationIgnored private let basicPitchQueue = DispatchQueue(label: "piano.basicpitch", qos: .userInitiated)
     @ObservationIgnored let storage = Storage()
+    /// Best % per song stage.
+    let progress = ProgressStore()
 
     init() {
         calibration = storage.loadCalibration() ?? .uncalibrated

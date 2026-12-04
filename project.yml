@@ -28,7 +28,7 @@ targets:
       path: App/Info.plist
       properties:
         CFBundleDisplayName: Piano Shiam
-        NSMicrophoneUsageDescription: Piano Trainer listens to your piano through the microphone to check each note you play.
+        NSMicrophoneUsageDescription: Piano Shiam listens to your piano through the microphone to check each note you play.
         UISupportedInterfaceOrientations: [UIInterfaceOrientationLandscapeLeft, UIInterfaceOrientationLandscapeRight]
         UILaunchScreen: {}
         UIFileSharingEnabled: true
@@ -40,6 +40,7 @@ targets:
         PRODUCT_BUNDLE_IDENTIFIER: com.example.pianotrainer
         PRODUCT_NAME: PianoTrainer
         TARGETED_DEVICE_FAMILY: "1"
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
         CODE_SIGN_STYLE: Automatic
         DEVELOPMENT_TEAM: ""
         COREML_CODEGEN_LANGUAGE: None

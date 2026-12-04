@@ -36,11 +36,12 @@ struct KeyLayout {
         return whites.indices.contains(i) ? whites[i] : nil
     }
 
-    /// 2 to 3 octaves from a C, covering `notes` with some room around them (SPEC "Key view").
+    /// Whole octaves from a C that cover every note of the song: at least 2, at most 4
+    /// (SPEC "Key view": 2 to 3 octaves; a two-hand piece like the Minuet needs 4).
     static func range(for notes: ClosedRange<Int>) -> ClosedRange<Int> {
         var lo = (notes.lowerBound / 12) * 12
         if notes.upperBound - lo < 12 { lo -= 12 } // short span: centre it in two octaves
-        let octaves = notes.upperBound - lo >= 24 ? 3 : 2
+        let octaves = max(2, min(4, (notes.upperBound - lo) / 12 + 1))
         lo = max(21, lo)
         return lo...min(108, lo + 12 * octaves)
     }
